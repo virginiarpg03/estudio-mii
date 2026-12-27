@@ -12,7 +12,7 @@ Web de estudio del Máster en Ingeniería Industrial, con todas las asignaturas 
 | `datos/<asignatura>/` | Un archivo por tema (lecciones, preguntas, problemas y tarjetas) y, si los hay, noticias y guía rápida |
 | `datos/<asignatura>/privado/` | Preguntas que no se pueden publicar. Git no las sube y la web funciona igual sin ellas |
 | `js/`, `css/` | El motor de la web, común a todas |
-| `img/` | Figuras |
+| `img/` | Logo, dibujo de la cúpula y figuras |
 | `herramientas/` | Comprobador, servidor local y prueba del motor |
 
 **Ver la versión pública en el ordenador:** añade `?publica` a la dirección, detrás de `index.html`.

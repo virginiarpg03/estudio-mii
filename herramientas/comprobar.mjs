@@ -3,7 +3,8 @@
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { fileURLToPath } from 'node:url';
 const raiz = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), solo = process.argv.slice(2).find(x => !x.startsWith('--')), publico = process.argv.includes('--publico'), err = [], avi = [], asig = [], temas = [], exam = [], noti = [], guias = [], priv = [], sinPorque = {};
 let privado = false; // true mientras se revisa la parte que no se publica
-const ctx = vm.createContext({ ASIGNATURA: a => asig.push(a), TEMA: t => temas.push(t), EXAMEN: x => exam.push(x), NOTICIA: x => noti.push(x), GUIA: x => guias.push(x), PRIVADO: x => priv.push(x), console });
+const portadas = [];
+const ctx = vm.createContext({ ASIGNATURA: a => asig.push(a), TEMA: t => temas.push(t), EXAMEN: x => exam.push(x), NOTICIA: x => noti.push(x), GUIA: x => guias.push(x), PORTADA: x => portadas.push(x), PRIVADO: x => priv.push(x), console });
 const correr = f => { try { vm.runInContext(fs.readFileSync(path.join(raiz, f), 'utf8'), ctx, { filename: f }); } catch (e) { err.push(`${f}: no se puede leer. ${e.message} ${(e.stack || '').split('\n')[0]}`); } };
 correr('datos/asignaturas.js');
 for (const a of asig) { for (const k of ['id', 'nombre', 'corto', 'siglas', 'color', 'descripcion', 'archivos', 'simulacro']) if (!a[k]) err.push(`asignatura ${a.id}: falta ${k}`); if (!solo || a.id === solo) { (a.archivos || []).forEach(f => correr(`datos/${a.id}/${f}`)); (a.privados || []).forEach(f => { if (!f.startsWith('privado/')) err.push(`asignatura ${a.id}: ${f} tiene que estar en privado/`); if (publico) return; if (fs.existsSync(path.join(raiz, 'datos', a.id, f))) correr(`datos/${a.id}/${f}`); else avi.push(`asignatura ${a.id}: no está ${f}; la web funciona, pero sin esas preguntas`); }); } }
@@ -61,6 +62,9 @@ for (const t of temas) {
 // Noticias y guia
 for (const x of noti) { const d = 'noticia ' + x.id; unico(x.id, d); for (const k of ['asignatura', 'titulo', 'empresa', 'fecha', 'fuente']) if (!x[k]) err.push(`${d}: falta ${k}`); if (!/^https:\/\//.test(x.enlace || '')) avi.push(`${d}: sin enlace al original`); [x.titulo, x.subtitulo, x.cuidado, ...x.parrafos, ...x.datos.flat(), ...(x.calculos || []).flatMap(c => [c.que, c.cuenta, c.resultado, c.nota])].filter(y => y != null).forEach(y => html(y, d)); for (const p of x.preguntas) { unico(p.id, d); [p.texto, p.pista, ...p.respuesta, ...p.lista].filter(y => y != null).forEach(y => html(y, p.id)); if (!p.respuesta.length || !p.lista.length) err.push(`${p.id}: falta la respuesta o la lista de revision`); } }
 for (const g of guias) { const vistos = new Set(); for (const f of g.fichas) { const d = 'ficha ' + f.id; if (vistos.has(f.id)) err.push(`${d}: repetida`); vistos.add(f.id); for (const k of ['titulo', 'grupo', 'texto']) if (!f[k]) err.push(`${d}: falta ${k}`); [f.titulo, f.texto, f.formula, f.ejemplo, f.cuidado].filter(y => y != null).forEach(y => html(y, d)); if (f.leccion && !lecciones[g.asignatura]?.has(f.leccion)) err.push(`${d}: la leccion ${f.leccion} no existe`); } (g.secciones || []).forEach(s => html(s.html, 'guia, ' + s.titulo)); }
+const dibujos = fs.readFileSync(path.join(raiz, 'js/iconos.js'), 'utf8');
+for (const a of asig) if (a.icono && !new RegExp(`^  ${a.icono}: `, 'm').test(dibujos)) err.push(`asignatura ${a.id}: el icono «${a.icono}» no está en js/iconos.js`);
+for (const p of portadas) for (const l of new Set([...p.enlaces.map(x => x[1]), ...[...p.svg(x => '@' + x + '@').matchAll(/@([^@]+)@/g)].map(m => m[1])])) if (!temas.some(t => t.lecciones.some(x => x.id === l))) err.push(`portada ${p.id}: no existe la lección ${l}`);
 if (noti.length || guias.length) console.log(`${noti.length} noticias con ${noti.flatMap(x => x.preguntas).length} preguntas y ${guias.flatMap(g => g.fichas).length} fichas de guia`);
 // Parte privada: mismas reglas, y ademas nada de ella puede aparecer en un archivo que se publica
 privado = true;

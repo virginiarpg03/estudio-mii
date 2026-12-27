@@ -3,13 +3,14 @@
    Lo que no se puede publicar va en datos/<asignatura>/privado/ con PRIVADO(): Git lo ignora y solo se carga en este ordenador. */
 (() => {
 'use strict';
-const E = window.E = { asignaturas: [], temas: {}, examenes: {}, noticias: {}, guias: {}, privado: [], pasos: {}, listas: {}, cargadas: {} };
+const E = window.E = { asignaturas: [], temas: {}, examenes: {}, noticias: {}, guias: {}, portadas: {}, privado: [], pasos: {}, listas: {}, cargadas: {} };
 
 window.ASIGNATURA = a => E.asignaturas.push(a);
 window.TEMA = t => (E.temas[t.asignatura] ??= []).push(t);
 window.EXAMEN = x => (E.examenes[x.asignatura] ??= []).push(x);
 window.NOTICIA = x => (E.noticias[x.asignatura] ??= []).push(x);
 window.GUIA = g => { E.guias[g.asignatura] = g; };
+window.PORTADA = p => { E.portadas[p.id] = p; }; // dibujo del inicio
 window.PRIVADO = x => E.privado.push(x);
 /* La parte privada solo se busca al abrir la web en el ordenador. Con ?publica en la dirección se ve como la verán los demás. */
 E.local = (location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname)) && !/[?&]publica\b/.test(location.search);
