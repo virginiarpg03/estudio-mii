@@ -1,7 +1,7 @@
 /* VISTAS: qué se pinta en cada dirección (#/asignatura/seccion/...). */
 (() => {
 'use strict';
-const E = window.E, esc = E.esc, main = document.getElementById('main'), cab = document.getElementById('cabecera'), movil = document.getElementById('barra-movil');
+const E = window.E, esc = E.esc, main = document.getElementById('main'), cab = document.getElementById('cabecera'), movil = document.getElementById('barra-movil'), lat = document.getElementById('lateral'), velo = document.getElementById('velo');
 const ico = n => ICONO(n), pieza = n => `<span class="pieza">${ico(n)}</span>`;
 const DIB = { '': 'inicio', aprender: 'leccion', examenes: 'examen', progreso: 'progreso', buscar: 'buscar', temario: 'temario', resumenes: 'resumen', guia: 'guia', definiciones: 'definicion', problemas: 'problema', noticias: 'noticia', tarjetas: 'tarjetas', diferenciar: 'diferenciar', test: 'test' }; // dibujo de cada sección
 const SECC = [['', 'Inicio'], ['aprender', 'Aprendizaje'], ['examenes', 'Exámenes'], ['progreso', 'Progreso'], ['buscar', 'Buscar']];
@@ -15,15 +15,35 @@ const icono = a => `<span class="icono" style="--c:${a.color}" aria-hidden="true
 const vacia = t => `<div class="tarjeta vacia"><p>${t}</p></div>`;
 const fechaLarga = f => new Date(f + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
 
-function cabecera(a, s) {
-  document.documentElement.style.setProperty('--c', a?.color || '#3f51c4');
+/* Menú: a la izquierda en el ordenador; en el móvil, barra abajo y el mismo menú detrás del botón «Índice» */
+function cabecera(a, s, donde = {}) {
+  document.documentElement.style.setProperty('--c', a?.color || '#3f51c4'); document.body.classList.toggle('con-lateral', !!a);
   document.title = a ? a.nombre + ' · Estudio MII' : 'Estudio MII';
   const act = k => k === s || (k === 'aprender' && deAprender(s)) || (k === 'examenes' && ['examen', 'simulacro'].includes(s));
   const enl = a ? SECC.map(([k, n]) => `<a href="#/${a.id}${k ? '/' + k : ''}" ${act(k) ? 'aria-current="page"' : ''}>${ico(DIB[k])}<span>${n}</span></a>`).join('') : '';
-  cab.innerHTML = `<div class="ancho"><a class="marca" href="#/${a ? a.id : ''}">${a ? icono(a) : '<img src="img/logo.svg" alt="" width="34" height="34">'}<span><b>${a ? esc(a.corto) : 'Estudio MII'}</b><small>${a ? esc(a.nombre) : 'Máster en Ingeniería Industrial'}</small></span></a>${a ? `<nav aria-label="Secciones"><a class="cambiar" href="#/">${ico('asignaturas')}<span>Asignaturas</span></a>${enl}</nav>` : ''}</div>`;
-  movil.innerHTML = enl; movil.hidden = !a;
+  const marca = `<a class="marca" href="#/${a ? a.id : ''}">${a ? icono(a) : '<img src="img/logo.svg" alt="" width="34" height="34">'}<span><b>${a ? esc(a.corto) : 'Estudio MII'}</b><small>${a ? esc(a.nombre) : 'Máster en Ingeniería Industrial'}</small></span></a>`;
+  cab.innerHTML = `<div class="ancho">${marca}${a ? '<button class="btn sec" data-indice aria-controls="lateral" aria-expanded="false">' + ico('temario') + 'Índice</button>' : ''}</div>`;
+  movil.innerHTML = enl; movil.hidden = !a; lat.hidden = !a; cerrarMenu();
+  cab.querySelector('[data-indice]')?.addEventListener('click', e => { document.body.classList.add('menu-abierto'); e.currentTarget.setAttribute('aria-expanded', 'true'); lat.querySelector('a').focus(); });
+  if (!a) { lat.innerHTML = ''; return; }
+  const alto = lat.scrollTop;
+  lat.innerHTML = marca + `<nav aria-label="Secciones">${enl}</nav><a class="cambiar" href="#/">${ico('asignaturas')}Cambiar de asignatura</a>${deAprender(s) && E.listas[a.id] ? formas(a, s) + arbol(a, s, donde) : ''}`;
+  lat.scrollTop = alto; const y = lat.querySelector('.arbol [aria-current]'); if (y) { const c = y.getBoundingClientRect(), l = lat.getBoundingClientRect(); if (c.top < l.top + 60 || c.bottom > l.bottom - 60) lat.scrollTop += c.top - l.top - l.height / 2; }
 }
-const pestanas = s => a => `<h1>Aprendizaje</h1><div class="pestanas" role="navigation" aria-label="Formas de estudiar">${pest(a).map(([k, n]) => `<a href="#/${a.id}/${k}" ${k === s ? 'aria-current="page"' : ''}>${ico(DIB[k])}${n}</a>`).join('')}</div>`;
+const cerrarMenu = () => { document.body.classList.remove('menu-abierto'); cab.querySelector('[data-indice]')?.setAttribute('aria-expanded', 'false'); };
+velo.onclick = cerrarMenu; lat.addEventListener('click', e => { if (e.target.closest('a')) cerrarMenu(); const m = e.target.closest('summary')?.parentElement; if (m?.dataset.r) abiertos.set(m.dataset.r, !m.open); });
+addEventListener('keydown', e => { if (e.key === 'Escape') cerrarMenu(); });
+
+/* Índice del temario: tema > lección > pasos, resumen y test. Recuerda lo que se abre y se cierra a mano. */
+const abiertos = new Map();
+const plegable = (r, abierto, cab, dentro) => `<details data-r="${r}" ${(abierto || abiertos.get(r)) ? 'open' : ''}><summary>${cab}</summary><div>${dentro}</div></details>`;
+const formas = (a, s) => plegable('formas-' + a.id, false, 'Otras formas de estudiar', pest(a).filter(p => p[0] !== 'aprender').map(([k, n]) => `<a href="#/${a.id}/${k}" ${k === s || (k === 'noticias' && s === 'noticia') ? 'aria-current="page"' : ''}>${ico(DIB[k])}${n}</a>`).join('')).replace('<details', '<details class="formas"' + (pest(a).some(p => p[0] === s && s !== 'aprender') || s === 'noticia' ? ' open' : ''));
+function arbol(a, s, { lec, parte, tema: tem }) {
+  const id = a.id, sig = E.siguiente(id), aqui = lec?.tema || E.temas[id].find(t => t.id === tem) || (s === 'aprender' ? sig?.tema : null), enl = (h, t, si) => `<a href="#/${id}/${h}" ${si ? 'aria-current="true"' : ''}>${t}</a>`;
+  return `<nav class="arbol" aria-label="Índice del temario"><h2>Índice del temario</h2>${E.temas[id].map(t => plegable(t.id, t === aqui, `${esc(t.numero)}. ${esc(t.titulo)}`, enl('tema/' + t.id, 'El tema de un vistazo', tem === t.id && parte !== 'test') + t.lecciones.map(l => plegable(l.id, l === lec, `<span>${esc(l.titulo)}</span>${E.hecha(id, l) ? `<span class="ya" title="Hecha">${ico('hecha')}</span>` : ''}`,
+    partes(l).map(p => enl(`leccion/${l.id}/${p.ruta}`, esc(p.titulo), l === lec && String(p.ruta) === String(parte))).join('') + (testDe(id, l).length ? enl(`leccion/${l.id}/test`, 'Test de la lección', l === lec && parte === 'test') : ''))).join('') + enl(`tema/${t.id}/test`, 'Test del tema', tem === t.id && parte === 'test'))).join('')}</nav>`;
+}
+const pestanas = s => a => `<h1>${s === 'aprender' ? 'Aprendizaje' : pest(a).find(x => x[0] === s)?.[1] || 'Aprendizaje'}</h1><div class="pestanas" role="navigation" aria-label="Formas de estudiar">${pest(a).map(([k, n]) => `<a href="#/${a.id}/${k}" ${k === s ? 'aria-current="page"' : ''}>${ico(DIB[k])}${n}</a>`).join('')}</div>`;
 
 /* ---------- Elegir asignatura ---------- */
 function elegir() {
@@ -77,23 +97,43 @@ function lecciones(a) {
 /* Orden para practicar: primero lo fallado, luego lo no visto y al final lo ya acertado */
 const porHacer = (id, l) => { const p = E.leer(id).preg, orden = q => !p[q.id] ? 1 : p[q.id].racha ? 2 : 0; return E.mezclar(l).sort((x, y) => orden(x) - orden(y)); };
 const MAX_TEST = 12; // preguntas del test que cierra una lección
+const testDe = (id, l) => E.listas[id].filter(q => q.leccion === l.id && !q.problema && !l.pasos.some(s => s.comprueba.includes(q)));
+const partes = l => [...l.pasos.map((s, i) => ({ s, titulo: s.titulo, ruta: i + 1 })), ...(l.cierre ? [{ titulo: 'Resumen de la lección', ruta: 'resumen' }] : [])];
+/* Reparte un texto en tarjetas que quepan en la pantalla. Cada h3 empieza tarjeta y una frase que acaba en dos puntos no se separa de lo que sigue. */
+function trocear(html) {
+  const caja = document.createElement('article'); caja.className = 'tarjeta carta medir'; caja.innerHTML = '<div class="texto"></div>'; const d = caja.firstChild; d.innerHTML = html;
+  [...d.childNodes].forEach(n => { if (n.nodeType === 3) { if (n.textContent.trim()) { const x = document.createElement('div'); n.replaceWith(x); x.append(n); } else n.remove(); } });
+  const orig = [...d.children].map(n => n.outerHTML); main.append(caja); E.mates(caja);
+  const m = [...d.children].map(n => { const b = n.getBoundingClientRect(); return [b.top, b.bottom]; }), tit = [...d.children].map(n => n.tagName === 'H3'), pega = [...d.children].map(n => n.tagName === 'H3' || (n.tagName === 'P' && /:\s*$/.test(n.textContent))); caja.remove();
+  const tope = Math.max(240, Math.min(400, innerHeight - (innerWidth < 1000 ? 400 : 340))), R = []; let ini = 0;
+  for (let i = 1; i < orig.length; i++) if (i > ini && !pega[i - 1] && (tit[i] || m[i][1] - m[ini][0] > tope)) { R.push([ini, i]); ini = i; }
+    else if (i > ini + 1 && pega[i - 1] && m[i][1] - m[ini][0] > tope) { R.push([ini, i - 1]); ini = i - 1; }
+  R.push([ini, orig.length]); return R.map(([x, y]) => orig.slice(x, y).join(''));
+}
+const puntos = (n, k, nombre) => `<div class="puntos" aria-label="Paso ${k + 1} de ${n}">${Array.from({ length: n }, (_, i) => `<button data-p="${i}" class="${i <= k ? 'v' : ''}" aria-label="${nombre(i)}"></button>`).join('')}</div>`;
+/* Lección: una idea por tarjeta, cada comprobación en la suya, el resumen y el test */
 function leccion(a, lid, n) {
   const id = a.id, l = E.lecciones(id).find(x => x.id === lid); if (!l) return noEsta(a);
-  const p = E.leer(id), r = p.lec[l.id] ??= {}; let k = +n >= 1 && +n <= l.pasos.length ? n - 1 : r.hecha ? 0 : Math.min(r.paso || 0, l.pasos.length - 1);
-  const t = l.tema, sigL = E.lecciones(id)[E.lecciones(id).indexOf(l) + 1], deTest = E.listas[id].filter(q => q.leccion === l.id && !q.problema && !l.pasos.some(s => s.comprueba.includes(q)));
-  const pinta = () => { const s = l.pasos[k], ult = k === l.pasos.length - 1, C = s.comprueba;
-    main.innerHTML = `<p class="migas"><a href="#/${id}/aprender">Aprendizaje</a> › <a href="#/${id}/tema/${t.id}">Tema ${esc(t.numero)}</a> › Lección ${l.n} de ${t.lecciones.length}</p><div class="tit-lec"><h1>${esc(l.titulo)}</h1><div class="puntos" aria-label="Paso ${k + 1} de ${l.pasos.length}">${l.pasos.map((_, i) => `<button data-p="${i}" class="${i <= k ? 'v' : ''}" aria-label="Ir al paso ${i + 1}"></button>`).join('')}</div></div>${l.objetivo && !k ? `<p>${l.objetivo}</p>` : ''}
-      <article class="tarjeta paso"><p class="sobre">Paso ${k + 1} de ${l.pasos.length}</p><h2>${esc(s.titulo)}</h2><div class="texto">${E.cuerpo(s)}</div>${s.montar ? '<div class="interactivo"></div>' : ''}${s.fuente ? `<p class="fuente">Fuente: ${esc(s.fuente)}.</p>` : ''}${C.length ? `<div class="comprueba"><h3>Compruébalo</h3>${C.map(() => '<div class="preg"></div>').join('')}</div>` : ''}${ult && l.cierre ? `<div class="comprueba texto"><h3>Lo que te llevas de esta lección</h3><ul>${l.cierre.map(c => `<li>${c}</li>`).join('')}</ul></div>` : ''}
-      <div class="acciones">${k ? '<button class="btn sec" data-a>Anterior</button>' : ''}<button class="btn" data-s>${ult ? (deTest.length ? 'Hacer el test' + (deTest.length > MAX_TEST ? `: ${MAX_TEST} preguntas de ${deTest.length}` : '') : 'Terminar') : 'Continuar'}</button></div></article>`;
-    E.mates(main); E.alSalir?.(); E.alSalir = s.montar ? s.montar(main.querySelector('.interactivo'), E) || null : null;
-    main.querySelectorAll('.preg').forEach((el, i) => E.pregunta(el, C[i], { teoria: false, alResponder: b => E.responder(id, C[i], b) }));
-    const ir = n => { k = n; if (!r.hecha) r.paso = k; E.guardar(id); pinta(); scrollTo(0, 0); };
-    main.querySelectorAll('[data-p]').forEach(b => b.onclick = () => ir(+b.dataset.p)); main.querySelector('[data-a]')?.addEventListener('click', () => ir(k - 1));
-    main.querySelector('[data-s]').onclick = () => { if (!ult) return ir(k + 1); r.hecha = E.hoy(); delete r.paso; E.apuntarDia(id); E.guardar(id); scrollTo(0, 0);
-      const v = sigL ? `#/${id}/leccion/${sigL.id}` : `#/${id}/aprender`;
-      if (deTest.length) E.test(main, id, { titulo: 'Test: ' + l.titulo, preguntas: porHacer(id, deTest).slice(0, MAX_TEST), volver: v, textoVolver: sigL ? 'Siguiente lección' : 'Volver a las lecciones' }); else location.hash = v; }; };
-  pinta();
+  const p = E.leer(id), r = p.lec[l.id] ??= {}, t = l.tema, P = partes(l), sigL = E.lecciones(id)[E.lecciones(id).indexOf(l) + 1], deTest = testDe(id, l), base = `#/${id}/leccion/${l.id}`, luego = sigL ? `#/${id}/leccion/${sigL.id}` : `#/${id}/aprender`;
+  if (n === 'test' && deTest.length) { cabecera(a, 'leccion', { lec: l, parte: 'test' }); return E.test(main, id, { titulo: 'Test: ' + l.titulo, preguntas: porHacer(id, deTest).slice(0, MAX_TEST), volver: luego, textoVolver: sigL ? 'Siguiente lección' : 'Volver a las lecciones' }); }
+  let k = P.findIndex(x => String(x.ruta) === n), c = 0, C; if (k < 0) k = r.hecha ? 0 : Math.min(r.paso || 0, P.length - 1);
+  const prepara = () => { const s = P[k].s; if (!s) { C = [{ h: li(l.cierre) }]; return; }
+    C = trocear(s.html).map(h => ({ h })); if (s.montar) C.push({ sim: true }); if (s.confusion) C.push({ h: `<h3>Confusión frecuente</h3><p>${s.confusion}</p>` }); s.comprueba.forEach(q => C.push({ q })); };
+  const pinta = () => { const { s, titulo } = P[k], x = C[c], ult = k === P.length - 1 && c === C.length - 1;
+    const fin = deTest.length ? 'Hacer el test' : 'Terminar', texto = ult ? fin : 'Continuar';
+    main.innerHTML = `<div class="cab-lec"><p class="migas"><a href="#/${id}/tema/${t.id}">Tema ${esc(t.numero)}</a> › Lección ${l.n} de ${t.lecciones.length}</p><div class="tit-lec"><h1>${esc(l.titulo)}</h1>${puntos(P.length, k, i => 'Ir a: ' + esc(P[i].titulo))}</div>${l.objetivo && !k && !c ? `<p>${l.objetivo}</p>` : ''}</div>
+      <article class="tarjeta paso carta"><div class="fila-carta"><p class="sobre">${s ? `Paso ${k + 1} de ${l.pasos.length}` : 'Para terminar'}</p><p class="sobre">Tarjeta ${c + 1} de ${C.length}</p></div><h2>${x.q ? 'Compruébalo' : esc(titulo)}</h2>${x.h ? `<div class="texto">${x.h}</div>` : x.sim ? '<div class="interactivo"></div>' : '<div class="preg"></div>'}${s?.fuente && x.h && !C[c + 1]?.h ? `<p class="fuente">Fuente: ${esc(s.fuente)}.</p>` : ''}
+      <div class="acciones">${k || c ? '<button class="btn sec" data-a>Anterior</button>' : ''}<button class="btn ${x.q ? 'sec' : ''}" data-s>${x.q && !ult ? 'Saltar' : texto}</button></div></article>`;
+    E.mates(main); E.alSalir?.(); E.alSalir = x.sim ? s.montar(main.querySelector('.interactivo'), E) || null : null;
+    const b = main.querySelector('[data-s]');
+    if (x.q) E.pregunta(main.querySelector('.preg'), x.q, { teoria: false, alResponder: bien => { E.responder(id, x.q, bien); b.classList.remove('sec'); b.textContent = texto; b.focus({ preventScroll: true }); main.querySelector('.resultado').scrollIntoView({ block: 'nearest' }); } });
+    main.querySelectorAll('[data-p]').forEach(b => b.onclick = () => ir(+b.dataset.p, 0)); main.querySelector('[data-a]')?.addEventListener('click', () => c ? ir(k, c - 1) : ir(k - 1, -1));
+    b.onclick = () => { if (!ult) return c + 1 < C.length ? ir(k, c + 1) : ir(k + 1, 0); r.hecha = E.hoy(); delete r.paso; E.apuntarDia(id); E.guardar(id); location.hash = deTest.length ? base + '/test' : luego; }; };
+  const ir = (nk, nc) => { if (nk !== k) { k = nk; if (!r.hecha) r.paso = k; E.guardar(id); prepara(); history.replaceState(null, '', `${base}/${P[k].ruta}`); cabecera(a, 'leccion', { lec: l, parte: P[k].ruta }); } c = nc < 0 ? C.length - 1 : nc; pinta(); scrollTo(0, 0); };
+  cabecera(a, 'leccion', { lec: l, parte: P[k].ruta }); main.innerHTML = ''; prepara(); pinta();
 }
+/* Flechas del teclado para pasar tarjetas */
+addEventListener('keydown', e => { if (e.ctrlKey || e.altKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; const b = main.querySelector(e.key === 'ArrowRight' ? '.carta [data-s]' : e.key === 'ArrowLeft' ? '.carta [data-a]' : 'nada'); if (b) { e.preventDefault(); b.click(); } });
 const indice = (a, base) => `<div class="chips">${E.temas[a.id].map(t => `<a class="chip" href="#/${a.id}/${base}/${t.id}">${esc(t.numero)}. ${esc(t.corto || t.titulo)}</a>`).join('')}</div>`;
 const irA = x => { if (x) document.getElementById(x)?.scrollIntoView(); };
 const leer = (a, t) => t.lecciones.map(l => `<article class="tarjeta paso"><h2>${esc(l.titulo)}</h2>${l.pasos.map(s => `<h3>${esc(s.titulo)}</h3><div class="texto">${E.cuerpo(s)}</div>${s.montar ? `<p><a href="#/${a.id}/leccion/${l.id}/${s.n}">Abrir el simulador de este paso</a></p>` : ''}`).join('')}</article>`).join('');
@@ -125,14 +165,14 @@ function problemas(a) {
 function tema(a, x, y = 'lecciones', z) {
   const id = a.id, t = E.temas[id].find(k => k.id === x); if (!t) return noEsta(a);
   const Q = E.delTema(id, t), T = Q.filter(q => !q.problema), P = Q.filter(q => q.problema), base = `#/${id}/tema/${t.id}`, nom = `Tema ${t.numero}. ${t.titulo}`, h = t.lecciones.filter(l => E.hecha(id, l)).length;
-  if (y === 'test') return E.test(main, id, { titulo: `Test del tema ${t.numero}`, preguntas: z === 'todas' ? E.mezclar(T) : porHacer(id, T).slice(0, CORTO), volver: base, textoVolver: 'Volver al tema' });
+  cabecera(a, 'tema', { tema: t.id, parte: y }); if (y === 'test') return E.test(main, id, { titulo: `Test del tema ${t.numero}`, preguntas: z === 'todas' ? E.mezclar(T) : porHacer(id, T).slice(0, CORTO), volver: base, textoVolver: 'Volver al tema' });
   const V = { lecciones: ['Lecciones', 'leccion', () => `<section class="tarjeta">${camino(id, t)}</section>`], leer: ['Leer entero', 'temario', () => leer(a, t)] };
   if (hayResumen(t)) V.resumen = ['Resumen', 'resumen', () => resumen(a, t)]; if (t.definiciones.length) V.definiciones = ['Definiciones', 'definicion', () => defs(t)];
   if (P.length) V.problemas = ['Problemas', 'problema', () => `<section class="tarjeta"><ul class="camino">${filasProblema(id, P)}</ul></section>`];
   if (!V[y]) return noEsta(a);
   const botones = T.length ? `<a class="btn" href="${base}/test">${ico('test')}Test del tema${T.length > CORTO ? `: ${CORTO} preguntas` : ''}</a>${T.length > CORTO ? `<a class="btn sec" href="${base}/test/todas">Todas: ${T.length}</a>` : ''}` : '';
   main.innerHTML = `<p class="migas"><a href="#/${id}/aprender">Aprendizaje</a> › Tema ${esc(t.numero)}</p><section class="tarjeta cab-tema">${anillo(E.dominio(id, Q), '', 84)}<div><p class="sobre">Tema ${esc(t.numero)}</p><h1>${esc(t.titulo)}</h1><p>${h}/${t.lecciones.length} lecciones hechas, ${E.plural(T.length, 'pregunta', 'preguntas')}${P.length ? ` y ${E.plural(P.length, 'problema', 'problemas')}` : ''}.</p><div class="acciones izq">${botones}</div></div></section>${seguirTest(id)}
-    <div class="pestanas" role="navigation" aria-label="Partes del tema">${Object.entries(V).map(([k, [n, i]]) => `<a href="${base}${k === 'lecciones' ? '' : '/' + k}" ${k === y ? 'aria-current="page"' : ''}>${ico(i)}${n}</a>`).join('')}</div>${V[y][2]()}${y === 'leer' && botones ? `<div class="acciones izq">${botones}</div>` : ''}`;
+    <div class="pestanas partes" role="navigation" aria-label="Partes del tema">${Object.entries(V).map(([k, [n, i]]) => `<a href="${base}${k === 'lecciones' ? '' : '/' + k}" ${k === y ? 'aria-current="page"' : ''}>${ico(i)}${n}</a>`).join('')}</div>${V[y][2]()}${y === 'leer' && botones ? `<div class="acciones izq">${botones}</div>` : ''}`;
   E.mates(main); document.title = nom + ' · Estudio MII';
 }
 const CORTO = 15; // preguntas del test corto de un tema
@@ -146,21 +186,25 @@ function noticias(a) {
 }
 const datosNoticia = n => `<table><thead><tr><th>Dato</th><th>Valor</th><th>Aclaración</th></tr></thead><tbody>${n.datos.map(([d, v, x]) => `<tr><td>${d}</td><td class="n">${v}</td><td>${x || ''}</td></tr>`).join('')}</tbody></table>`;
 const palabras = t => (t.trim().match(/\S+/g) || []).length;
+/* Noticia: leer, redactar y revisar, con una cosa por tarjeta */
 function noticia(a, nid) {
   const id = a.id, n = E.noticias[id].find(x => x.id === nid); if (!n) return noEsta(a);
-  const r = E.leer(id).not[n.id] ??= {}; r.borr ??= {}; r.lista ??= {}; let k = 0; const T = ['Lee y sitúa', 'Redacta', 'Revisa'];
-  const lee = () => n.parrafos.map(x => `<p>${x}</p>`).join('') + '<h3>Datos</h3>' + datosNoticia(n) + `<p>${n.cuidado}</p>`;
-  const redacta = () => `<details><summary>Volver a ver la noticia y sus datos</summary>${lee()}</details>${n.preguntas.map((q, i) => `<div class="redactar"><label for="b${i}">${q.texto}</label><textarea id="b${i}" rows="6" data-b="${q.id}">${esc(r.borr[q.id] || '')}</textarea><p class="ayuda" data-n="${q.id}">${E.plural(palabras(r.borr[q.id] || ''), 'palabra', 'palabras')}</p><details><summary>Pista</summary><p>${q.pista}</p></details></div>`).join('')}`;
-  const revisa = () => n.preguntas.map(q => { const m = r.lista[q.id] ??= []; return `<section class="redactar"><h3>${q.texto}</h3><p><b>Tu respuesta:</b> ${r.borr[q.id]?.trim() ? esc(r.borr[q.id]).replace(/\n+/g, '<br>') : 'no has escrito nada todavía.'}</p><p><b>Una respuesta orientativa:</b></p>${q.respuesta.map(x => `<p>${x}</p>`).join('')}<p><b>Marca lo que hayas incluido:</b></p><div class="lista-rev">${q.lista.map((x, j) => `<label><input type="checkbox" data-q="${q.id}" data-j="${j}" ${m[j] ? 'checked' : ''}><span>${x}</span></label>`).join('')}</div></section>`; }).join('') + `<h3>Cálculos</h3><table><thead><tr><th>Qué</th><th>Cuenta</th><th>Resultado</th><th>Cómo se lee</th></tr></thead><tbody>${n.calculos.map(c => `<tr><td>${c.que}</td><td>${c.cuenta}</td><td class="n">${c.resultado}</td><td>${c.nota || ''}</td></tr>`).join('')}</tbody></table>`;
-  const pinta = () => {
-    main.innerHTML = `<p class="migas"><a href="#/${id}/noticias">Noticias</a> › ${esc(n.empresa)}</p><div class="tit-lec"><h1>${esc(n.titulo)}</h1><div class="puntos" aria-label="Paso ${k + 1} de 3">${T.map((t, i) => `<button data-p="${i}" class="${i <= k ? 'v' : ''}" aria-label="${t}"></button>`).join('')}</div></div><p>${esc(n.subtitulo)}</p>
-      <article class="tarjeta paso"><p class="sobre">Paso ${k + 1} de 3</p><h2>${T[k]}</h2><div class="texto">${[lee, redacta, revisa][k]()}</div><p class="fuente">Texto resumido y adaptado de <a href="${n.enlace}" target="_blank" rel="noopener noreferrer">${esc(n.fuente)}</a>, ${esc(n.fecha)}.</p>
-      <div class="acciones">${k ? '<button class="btn sec" data-a>Anterior</button>' : ''}<button class="btn" data-s>${['Redactar mis respuestas', 'Comparar y revisar', 'Terminar'][k]}</button></div></article>`;
+  const r = E.leer(id).not[n.id] ??= {}; r.borr ??= {}; r.lista ??= {}; const FASES = ['Lee y sitúa', 'Redacta', 'Revisa'];
+  const lee = n.parrafos.map(x => `<p>${x}</p>`).join(''), datos = datosNoticia(n) + `<p>${n.cuidado}</p>`;
+  const redacta = (q, i) => `<div class="redactar"><label for="b${i}">${q.texto}</label><textarea id="b${i}" rows="6" data-b="${q.id}">${esc(r.borr[q.id] || '')}</textarea><p class="ayuda" data-n="${q.id}">${E.plural(palabras(r.borr[q.id] || ''), 'palabra', 'palabras')}</p><details><summary>Pista</summary><p>${q.pista}</p></details><details><summary>Volver a ver la noticia y sus datos</summary>${lee}${datos}</details></div>`;
+  const mia = q => `<h3>${q.texto}</h3><p><b>Tu respuesta:</b> ${r.borr[q.id]?.trim() ? esc(r.borr[q.id]).replace(/\n+/g, '<br>') : 'no has escrito nada todavía.'}</p>`;
+  const revisa = q => { const m = r.lista[q.id] ??= []; return `${mia(q)}<p><b>Una respuesta orientativa:</b></p>${q.respuesta.map(x => `<p>${x}</p>`).join('')}<p><b>Marca lo que hayas incluido:</b></p><div class="lista-rev">${q.lista.map((x, j) => `<label><input type="checkbox" data-q="${q.id}" data-j="${j}" ${m[j] ? 'checked' : ''}><span>${x}</span></label>`).join('')}</div>`; };
+  const calculos = `<h3>Cálculos</h3><table><thead><tr><th>Qué</th><th>Cuenta</th><th>Resultado</th><th>Cómo se lee</th></tr></thead><tbody>${n.calculos.map(c => `<tr><td>${c.que}</td><td>${c.cuenta}</td><td class="n">${c.resultado}</td><td>${c.nota || ''}</td></tr>`).join('')}</tbody></table>`;
+  main.innerHTML = ''; const C = [...trocear(lee).map(h => [0, () => h]), [0, () => '<h3>Datos</h3>' + datos], ...n.preguntas.map((q, i) => [1, () => redacta(q, i)]), ...n.preguntas.map(q => [2, () => revisa(q)]), [2, () => calculos]]; let k = 0;
+  const pinta = () => { const [f, h] = C[k], deF = C.filter(c => c[0] === f), ini = C.findIndex(c => c[0] === f), sig = C[k + 1];
+    main.innerHTML = `<div class="cab-lec"><p class="migas"><a href="#/${id}/noticias">Noticias</a> › ${esc(n.empresa)}</p><div class="tit-lec"><h1>${esc(n.titulo)}</h1>${puntos(3, f, i => FASES[i])}</div>${k ? '' : `<p>${esc(n.subtitulo)}</p>`}</div>
+      <article class="tarjeta paso carta"><div class="fila-carta"><p class="sobre">Paso ${f + 1} de 3</p><p class="sobre">Tarjeta ${k - ini + 1} de ${deF.length}</p></div><h2>${FASES[f]}</h2><div class="texto">${h()}</div>${f ? '' : `<p class="fuente">Texto resumido y adaptado de <a href="${n.enlace}" target="_blank" rel="noopener noreferrer">${esc(n.fuente)}</a>, ${esc(n.fecha)}.</p>`}
+      <div class="acciones">${k ? '<button class="btn sec" data-a>Anterior</button>' : ''}<button class="btn" data-s>${!sig ? 'Terminar' : sig[0] === f ? 'Continuar' : ['', 'Redactar mis respuestas', 'Comparar y revisar'][sig[0]]}</button></div></article>`;
     E.mates(main); const ir = i => { k = i; pinta(); scrollTo(0, 0); };
-    main.querySelectorAll('[data-p]').forEach(b => b.onclick = () => ir(+b.dataset.p)); main.querySelector('[data-a]')?.addEventListener('click', () => ir(k - 1));
+    main.querySelectorAll('[data-p]').forEach(b => b.onclick = () => ir(C.findIndex(c => c[0] === +b.dataset.p))); main.querySelector('[data-a]')?.addEventListener('click', () => ir(k - 1));
     main.querySelectorAll('textarea').forEach(t => t.oninput = () => { r.borr[t.dataset.b] = t.value; E.guardar(id); main.querySelector(`[data-n="${t.dataset.b}"]`).textContent = E.plural(palabras(t.value), 'palabra', 'palabras'); });
     main.querySelectorAll('[data-j]').forEach(c => c.onchange = () => { r.lista[c.dataset.q][+c.dataset.j] = c.checked; E.guardar(id); });
-    main.querySelector('[data-s]').onclick = () => { if (k < 2) return ir(k + 1); r.fin = E.hoy(); E.apuntarDia(id); E.guardar(id); location.hash = `#/${id}/noticias`; }; };
+    main.querySelector('[data-s]').onclick = () => { if (sig) return ir(k + 1); r.fin = E.hoy(); E.apuntarDia(id); E.guardar(id); location.hash = `#/${id}/noticias`; }; };
   pinta();
 }
 
@@ -276,7 +320,7 @@ async function ruta() {
   if (!id) { elegir(); return scrollTo(0, 0); }
   const a = E.asig(id); if (!a) { cabecera(null); return noEsta(); }
   cabecera(a, s); try { await E.cargar(id); } catch (e) { main.innerHTML = vacia(esc(e.message)); return; }
-  if (yo !== turno) return; scrollTo(0, 0); (V[s] || noEsta)(a, x, y, z);
+  if (yo !== turno) return; cabecera(a, s); scrollTo(0, 0); (V[s] || noEsta)(a, x, y, z);
 }
 addEventListener('hashchange', ruta); ruta();
 })();
