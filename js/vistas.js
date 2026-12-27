@@ -24,14 +24,17 @@ function cabecera(a, s, donde = {}) {
   const marca = `<a class="marca" href="#/${a ? a.id : ''}">${a ? icono(a) : '<img src="img/logo.svg" alt="" width="34" height="34">'}<span><b>${a ? esc(a.corto) : 'Estudio MII'}</b><small>${a ? esc(a.nombre) : 'Máster en Ingeniería Industrial'}</small></span></a>`;
   cab.innerHTML = `<div class="ancho">${marca}${a ? '<button class="btn sec" data-indice aria-controls="lateral" aria-expanded="false">' + ico('temario') + 'Índice</button>' : ''}</div>`;
   movil.innerHTML = enl; movil.hidden = !a; lat.hidden = !a; cerrarMenu();
-  cab.querySelector('[data-indice]')?.addEventListener('click', e => { document.body.classList.add('menu-abierto'); e.currentTarget.setAttribute('aria-expanded', 'true'); lat.querySelector('a').focus(); });
+  cab.querySelector('[data-indice]')?.addEventListener('click', e => { if (ancha.matches) return conIndice(true); document.body.classList.add('menu-abierto'); e.currentTarget.setAttribute('aria-expanded', 'true'); lat.querySelector('a').focus(); });
   if (!a) { lat.innerHTML = ''; return; }
   const alto = lat.scrollTop;
-  lat.innerHTML = marca + `<nav aria-label="Secciones">${enl}</nav><a class="cambiar" href="#/">${ico('asignaturas')}Cambiar de asignatura</a>${deAprender(s) && E.listas[a.id] ? formas(a, s) + arbol(a, s, donde) : ''}`;
+  lat.innerHTML = marca + `<button class="enlace ocultar" data-ocultar>${ico('ocultar')}Ocultar el índice</button><nav aria-label="Secciones">${enl}</nav><a class="cambiar" href="#/">${ico('asignaturas')}Cambiar de asignatura</a>${deAprender(s) && E.listas[a.id] ? formas(a, s) + arbol(a, s, donde) : ''}`;
   lat.scrollTop = alto; const y = lat.querySelector('.arbol [aria-current]'); if (y) { const c = y.getBoundingClientRect(), l = lat.getBoundingClientRect(); if (c.top < l.top + 60 || c.bottom > l.bottom - 60) lat.scrollTop += c.top - l.top - l.height / 2; }
 }
+/* En el ordenador el índice se puede ocultar para tener toda la pantalla; se recuerda */
+const ancha = matchMedia('(min-width:1000px)'), conIndice = si => { document.body.classList.toggle('sin-indice', !si); try { localStorage.setItem('estudio-mii:indice', si ? '1' : '0'); } catch {} dispatchEvent(new Event('hashchange')); };
+try { document.body.classList.toggle('sin-indice', localStorage.getItem('estudio-mii:indice') === '0'); } catch {}
 const cerrarMenu = () => { document.body.classList.remove('menu-abierto'); cab.querySelector('[data-indice]')?.setAttribute('aria-expanded', 'false'); };
-velo.onclick = cerrarMenu; lat.addEventListener('click', e => { if (e.target.closest('a')) cerrarMenu(); const m = e.target.closest('summary')?.parentElement; if (m?.dataset.r) abiertos.set(m.dataset.r, !m.open); });
+velo.onclick = cerrarMenu; lat.addEventListener('click', e => { if (e.target.closest('[data-ocultar]')) return conIndice(false); if (e.target.closest('a')) cerrarMenu(); const m = e.target.closest('summary')?.parentElement; if (m?.dataset.r) abiertos.set(m.dataset.r, !m.open); });
 addEventListener('keydown', e => { if (e.key === 'Escape') cerrarMenu(); });
 
 /* Índice del temario: tema > lección > pasos, resumen y test. Recuerda lo que se abre y se cierra a mano. */
@@ -49,7 +52,7 @@ const pestanas = s => a => `<h1>${s === 'aprender' ? 'Aprendizaje' : pest(a).fin
 function elegir() {
   cabecera(null);
   main.innerHTML = `<section class="portada"><img class="cupula" src="img/cupula.svg" alt="Dibujo de la cúpula de la Escuela" width="440" height="246"><p class="sobre">Estudio MII</p><h1>¿Qué asignatura quieres estudiar?</h1><p>Cada asignatura guarda su propio progreso.</p>
-    <div class="lista-asig">${E.asignaturas.map(a => { const p = E.leer(a.id), f = p.fecha && p.fecha >= E.hoy() ? E.dias(E.hoy(), p.fecha) : null, h = Object.values(p.lec).filter(l => l.hecha).length; return `<a class="tarjeta asig" style="--c:${a.color}" href="#/${a.id}">${icono(a)}<span><b>${esc(a.nombre)}</b><span>${esc(a.descripcion)}</span>${h ? `<span class="chip ok">${E.plural(h, 'lección hecha', 'lecciones hechas')}</span> ` : ''}${f != null ? `<span class="chip">Examen: ${f ? 'faltan ' + E.plural(f, 'día', 'días') : 'es hoy'}</span>` : ''}</span>${ico('flecha')}</a>`; }).join('') || vacia('Aún no hay asignaturas. Se añaden en datos/asignaturas.js.')}</div></section>`;
+    <div class="lista-asig">${E.asignaturas.map(a => { const p = E.leer(a.id), f = p.fecha && p.fecha >= E.hoy() ? E.dias(E.hoy(), p.fecha) : null, h = Object.values(p.lec).filter(l => l.hecha).length; return `<a class="tarjeta asig" style="--c:${a.color}" href="#/${a.id}">${icono(a)}<span><b>${esc(a.nombre)}</b><span>${esc(a.descripcion)}</span>${a.enObras ? '<span class="chip">En obras: solo se ve aquí</span> ' : ''}${h ? `<span class="chip ok">${E.plural(h, 'lección hecha', 'lecciones hechas')}</span> ` : ''}${f != null ? `<span class="chip">Examen: ${f ? 'faltan ' + E.plural(f, 'día', 'días') : 'es hoy'}</span>` : ''}</span>${ico('flecha')}</a>`; }).join('') || vacia('Aún no hay asignaturas. Se añaden en datos/asignaturas.js.')}</div></section>`;
 }
 
 /* ---------- Inicio de la asignatura ---------- */
@@ -59,12 +62,12 @@ function inicio(a) {
   if (rep.length) plan.push([`practicar/repaso`, 'Repasar preguntas', `${E.plural(Math.min(rep.length, 20), 'pregunta', 'preguntas')} que toca refrescar hoy`, 'repasar']);
   if (tar.length) plan.push(['tarjetas', 'Tarjetas', E.plural(tar.length, 'tarjeta', 'tarjetas') + ' para hoy', 'tarjetas']);
   if (sig) plan.push([`leccion/${sig.id}`, 'Lección: ' + sig.titulo, `Tema ${sig.tema.numero}, ${E.plural(sig.pasos.length, 'paso', 'pasos')} y ${E.plural(E.deLeccion(id, sig).length, 'pregunta', 'preguntas')}`, 'leccion']);
-  if (!sig && !plan.length) plan.push(['simulacro', 'Simulacro de examen', 'Ya has visto todas las lecciones: ponte a prueba', 'examen']);
+  if (!sig && !plan.length && E.listas[id].length) plan.push(['simulacro', 'Simulacro de examen', 'Ya has visto todas las lecciones: ponte a prueba', 'examen']);
   const falta = p.fecha ? E.dias(E.hoy(), p.fecha) : null, pend = L.filter(l => !E.hecha(id, l)).length;
   const notas = p.exam.map(x => x.nota), con = Object.values(p.preg), n = con.reduce((s, r) => s + r.n, 0), ok = con.reduce((s, r) => s + r.ok, 0);
   main.innerHTML = `<section class="tarjeta hoy"><div><p class="sobre">${new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}</p><h1>Tu plan de hoy</h1>
       <div class="plan">${plan.map(([h, t, s, i]) => `<a href="#/${id}/${h}">${pieza(i)}<span><b>${esc(t)}</b><span>${esc(s)}</span></span>${ico('flecha')}</a>`).join('')}</div>
-      <a class="btn grande" href="#/${id}/${plan[0][0]}">${ico('empezar')}${med ? 'Seguir el test' : 'Empezar a estudiar'}</a>${med ? ' <button class="enlace" data-des>Descartar el test a medias</button>' : ''}
+      ${plan.length ? `<a class="btn grande" href="#/${id}/${plan[0][0]}">${ico('empezar')}${med ? 'Seguir el test' : 'Empezar a estudiar'}</a>` : '<p>Aún no hay nada para estudiar.</p>'}${med ? ' <button class="enlace" data-des>Descartar el test a medias</button>' : ''}
       <p class="fecha-ex"><label>Mi examen es el <input type="date" id="fecha" value="${p.fecha}"></label> ${falta > 0 && pend ? `<span>Quedan ${E.plural(falta, 'día', 'días')}: ${pend <= falta ? 'con una lección cada ' + (Math.floor(falta / pend) === 1 ? 'día' : Math.floor(falta / pend) + ' días') + ' llegas' : 'haz ' + Math.ceil(pend / falta) + ' lecciones al día'}.</span>` : falta > 0 ? `<span>Quedan ${E.plural(falta, 'día', 'días')}.</span>` : ''}</p></div>
     <div class="resumen-dom">${anillo(E.dominio(id, E.listas[id]))}<dl><div><dt>lecciones</dt><dd>${L.length - pend}/${L.length}</dd></div><div><dt>aciertos</dt><dd>${n ? E.pct(ok / n) : '—'}</dd></div><div><dt>mejor nota</dt><dd>${notas.length ? E.num(Math.max(...notas), 1) : '—'}</dd></div></dl></div></section>${dibujo(id)}
     <div class="dos"><section class="tarjeta"><h2 class="con-ico">${ico('tema')}Dominio por tema</h2><div class="dom">${E.temas[id].map(t => { const l = E.delTema(id, t), d = E.dominio(id, l); return `<a href="#/${id}/tema/${t.id}"><span>${esc(t.numero)}. ${esc(t.corto || t.titulo)}</span>${barra(d)}<b>${E.pct(d)}</b></a>`; }).join('')}</div><p class="ayuda">Toca un tema para verlo entero o hacer su test.</p></section>
@@ -99,36 +102,47 @@ const porHacer = (id, l) => { const p = E.leer(id).preg, orden = q => !p[q.id] ?
 const MAX_TEST = 12; // preguntas del test que cierra una lección
 const testDe = (id, l) => E.listas[id].filter(q => q.leccion === l.id && !q.problema && !l.pasos.some(s => s.comprueba.includes(q)));
 const partes = l => [...l.pasos.map((s, i) => ({ s, titulo: s.titulo, ruta: i + 1 })), ...(l.cierre ? [{ titulo: 'Resumen de la lección', ruta: 'resumen' }] : [])];
-/* Reparte un texto en tarjetas que quepan en la pantalla. Cada h3 empieza tarjeta y una frase que acaba en dos puntos no se separa de lo que sigue. */
+/* Coloca lo de una tarjeta para aprovechar el ancho: el gráfico o la tabla al lado de su texto y los párrafos seguidos, en dos columnas. En pantallas estrechas el CSS lo deja uno debajo de otro. No cambia el orden. */
+function compon(L) {
+  const es = (h, r) => r.test(h.slice(0, 60)), dibujo = h => es(h, /^<(figure|table)/), parrafos = l => { const h = l.map((x, k) => es(x, /^<h3/) ? k : -1).filter(k => k >= 0); if (h.length > 1) return parrafos(l.slice(0, h[0])) + `<div class="dos-col">${h.map((k, i) => `<div>${l.slice(k, h[i + 1]).join('')}</div>`).join('')}</div>`; let s = ''; for (let k = 0; k < l.length; k++) { let n = k; while (es(l[n] || '', /^<p>/)) n++; if (n - k > 1) { s += `<div class="dos-col">${l.slice(k, n).join('')}</div>`; k = n - 1; } else s += l[k]; } return s; };
+  let ini = 0; while (es(L[ini] || '', /^<div class="(esquema|masas)/)) ini++;
+  const antes = L.slice(0, ini).join(''), R = L.slice(ini), d = R.findIndex(dibujo); if (d < 0 || R.length < 2) return antes + parrafos(R);
+  const fin = d ? d + 1 : (() => { let n = 1; while (n < R.length && !dibujo(R[n])) n++; return n; })(), uno = d ? R.slice(0, d) : [R[0]], otro = d ? [R[d]] : R.slice(1, fin);
+  return antes + (otro.length ? `<div class="lado"><div>${uno.join('')}</div><div>${otro.join('')}</div></div>` : uno.join('')) + (fin < R.length ? compon(R.slice(fin)) : '');
+}
+/* Reparte un texto en tarjetas que quepan en la pantalla. En el móvil cada h3 empieza tarjeta; en el ordenador, solo si no cabe. Una frase que acaba en dos puntos no se separa de lo que sigue. */
 function trocear(html) {
   const caja = document.createElement('article'); caja.className = 'tarjeta carta medir'; caja.innerHTML = '<div class="texto"></div>'; const d = caja.firstChild; d.innerHTML = html;
   [...d.childNodes].forEach(n => { if (n.nodeType === 3) { if (n.textContent.trim()) { const x = document.createElement('div'); n.replaceWith(x); x.append(n); } else n.remove(); } });
   const orig = [...d.children].map(n => n.outerHTML); main.append(caja); E.mates(caja);
-  const m = [...d.children].map(n => { const b = n.getBoundingClientRect(); return [b.top, b.bottom]; }), tit = [...d.children].map(n => n.tagName === 'H3'), pega = [...d.children].map(n => n.tagName === 'H3' || (n.tagName === 'P' && /:\s*$/.test(n.textContent))); caja.remove();
-  const tope = Math.max(240, Math.min(400, innerHeight - (innerWidth < 1000 ? 400 : 340))), R = []; let ini = 0;
-  for (let i = 1; i < orig.length; i++) if (i > ini && !pega[i - 1] && (tit[i] || m[i][1] - m[ini][0] > tope)) { R.push([ini, i]); ini = i; }
-    else if (i > ini + 1 && pega[i - 1] && m[i][1] - m[ini][0] > tope) { R.push([ini, i - 1]); ini = i - 1; }
-  R.push([ini, orig.length]); return R.map(([x, y]) => orig.slice(x, y).join(''));
+  const H = [...d.children], hecho = H.map(n => n.outerHTML), tit = H.map(n => n.tagName === 'H3'), pega = H.map(n => n.tagName === 'H3' || (n.tagName === 'P' && /:\s*$/.test(n.textContent)));
+  const alto = (x, y) => { d.innerHTML = compon(hecho.slice(x, y)); return d.offsetHeight; }, tope = Math.max(240, Math.min(560, innerHeight - (innerWidth < 1000 ? 435 : 390))), R = []; let ini = 0;
+  for (let i = 1; i < orig.length; i++) { if (i === ini) continue; const corta = tit[i] && innerWidth < 1000, pasa = !corta && alto(ini, Math.min(i + (pega[i] ? 2 : 1), orig.length)) > tope; if (!pega[i - 1] && (corta || pasa)) { R.push([ini, i]); ini = i; } else if (i > ini + 1 && pega[i - 1] && pasa) { R.push([ini, i - 1]); ini = i - 1; } }
+  caja.remove(); R.push([ini, orig.length]); return R.map(([x, y]) => compon(orig.slice(x, y)));
 }
-const puntos = (n, k, nombre) => `<div class="puntos" aria-label="Paso ${k + 1} de ${n}">${Array.from({ length: n }, (_, i) => `<button data-p="${i}" class="${i <= k ? 'v' : ''}" aria-label="${nombre(i)}"></button>`).join('')}</div>`;
+/* Barra de recuadros para saber en qué parte se está e ir a cualquiera. l: [{ titulo, icono, si, hecho, href }]; sin href, lleva data-p con su posición */
+const tramos = (l, nombre) => `<nav class="tramos" aria-label="${nombre}">${l.map((x, i) => { const d = `${x.icono ? ico(x.icono) : `<b>${i + 1}</b>`}<span>${esc(x.titulo)}</span>${x.hecho ? `<span class="ya" title="Visto">${ico('hecha')}</span>` : ''}`, at = `class="${x.icono ? 'corto' : ''}" ${x.si ? 'aria-current="step"' : ''}`; return x.href ? `<a href="${x.href}" ${at}>${d}</a>` : `<button data-p="${i}" ${at}>${d}</button>`; }).join('')}</nav>`;
+const centra = () => { const b = main.querySelector('.tramos [aria-current]'); if (b) b.parentElement.scrollLeft = b.offsetLeft - (b.parentElement.clientWidth - b.offsetWidth) / 2; };
 /* Lección: una idea por tarjeta, cada comprobación en la suya, el resumen y el test */
 function leccion(a, lid, n) {
   const id = a.id, l = E.lecciones(id).find(x => x.id === lid); if (!l) return noEsta(a);
   const p = E.leer(id), r = p.lec[l.id] ??= {}, t = l.tema, P = partes(l), sigL = E.lecciones(id)[E.lecciones(id).indexOf(l) + 1], deTest = testDe(id, l), base = `#/${id}/leccion/${l.id}`, luego = sigL ? `#/${id}/leccion/${sigL.id}` : `#/${id}/aprender`;
-  if (n === 'test' && deTest.length) { cabecera(a, 'leccion', { lec: l, parte: 'test' }); return E.test(main, id, { titulo: 'Test: ' + l.titulo, preguntas: porHacer(id, deTest).slice(0, MAX_TEST), volver: luego, textoVolver: sigL ? 'Siguiente lección' : 'Volver a las lecciones' }); }
+  const barra = test => tramos([...P.map((x, i) => ({ titulo: x.s ? x.titulo : 'Resumen', icono: x.s ? '' : 'leccion', si: !test && i === k, hecho: !!(r.hecha || r.vistos?.includes(x.ruta)), href: test ? `${base}/${x.ruta}` : '' })), ...(deTest.length ? [{ titulo: 'Test', icono: 'test', si: test, href: base + '/test' }] : [])], 'Partes de la lección');
+  if (n === 'test' && deTest.length) { cabecera(a, 'leccion', { lec: l, parte: 'test' }); main.innerHTML = `<div class="cab-lec"><p class="migas"><a href="#/${id}/tema/${t.id}">Tema ${esc(t.numero)}</a> › Lección ${l.n} de ${t.lecciones.length}</p>${barra(true)}</div><div class="zona"></div>`; centra(); return E.test(main.lastElementChild, id, { titulo: 'Test: ' + l.titulo, preguntas: porHacer(id, deTest).slice(0, MAX_TEST), volver: luego, textoVolver: sigL ? 'Siguiente lección' : 'Volver a las lecciones' }); }
   let k = P.findIndex(x => String(x.ruta) === n), c = 0, C; if (k < 0) k = r.hecha ? 0 : Math.min(r.paso || 0, P.length - 1);
   const prepara = () => { const s = P[k].s; if (!s) { C = [{ h: li(l.cierre) }]; return; }
-    C = trocear(s.html).map(h => ({ h })); if (s.montar) C.push({ sim: true }); if (s.confusion) C.push({ h: `<h3>Confusión frecuente</h3><p>${s.confusion}</p>` }); s.comprueba.forEach(q => C.push({ q })); };
-  const pinta = () => { const { s, titulo } = P[k], x = C[c], ult = k === P.length - 1 && c === C.length - 1;
+    C = trocear(s.html + (s.confusion ? `<h3>Confusión frecuente</h3><p>${s.confusion}</p>` : '')).map(h => ({ h })); if (s.montar) C.splice(1, 0, { sim: true }); // el gráfico interactivo, pronto
+     s.comprueba.forEach(q => C.push({ q })); };
+  const pinta = () => { const { s, titulo } = P[k], preg = C.findIndex(x => x.q), x = C[c], ult = k === P.length - 1 && c === C.length - 1;
     const fin = deTest.length ? 'Hacer el test' : 'Terminar', texto = ult ? fin : 'Continuar';
-    main.innerHTML = `<div class="cab-lec"><p class="migas"><a href="#/${id}/tema/${t.id}">Tema ${esc(t.numero)}</a> › Lección ${l.n} de ${t.lecciones.length}</p><div class="tit-lec"><h1>${esc(l.titulo)}</h1>${puntos(P.length, k, i => 'Ir a: ' + esc(P[i].titulo))}</div>${l.objetivo && !k && !c ? `<p>${l.objetivo}</p>` : ''}</div>
-      <article class="tarjeta paso carta"><div class="fila-carta"><p class="sobre">${s ? `Paso ${k + 1} de ${l.pasos.length}` : 'Para terminar'}</p><p class="sobre">Tarjeta ${c + 1} de ${C.length}</p></div><h2>${x.q ? 'Compruébalo' : esc(titulo)}</h2>${x.h ? `<div class="texto">${x.h}</div>` : x.sim ? '<div class="interactivo"></div>' : '<div class="preg"></div>'}${s?.fuente && x.h && !C[c + 1]?.h ? `<p class="fuente">Fuente: ${esc(s.fuente)}.</p>` : ''}
+    main.innerHTML = `<div class="cab-lec"><p class="migas"><a href="#/${id}/tema/${t.id}">Tema ${esc(t.numero)}</a> › Lección ${l.n} de ${t.lecciones.length}</p><div class="tit-lec"><h1>${esc(l.titulo)}</h1></div>${barra(false)}<div class="fila-paso"><p>${s ? `Paso ${k + 1} de ${l.pasos.length}` : 'Para terminar'}</p>${preg > 0 ? `<div class="modo" role="group" aria-label="Qué quieres hacer en este paso"><button data-ir="0" aria-pressed="${!x.q}">${ico('leccion')}Entender</button><button data-ir="${preg}" aria-pressed="${!!x.q}">${ico('comprobar')}Comprobar</button></div>` : ''}</div></div>
+      <article class="tarjeta paso carta"><div class="fila-carta"><h2>${x.q ? 'Compruébalo' : esc(titulo)}</h2><p class="sobre">Tarjeta ${c + 1} de ${C.length}</p></div>${x.h ? `<div class="texto">${x.h}</div>` : x.sim ? '<div class="interactivo"></div>' : '<div class="preg"></div>'}${s?.fuente && x.h && !C[c + 1]?.h ? `<p class="fuente">Fuente: ${esc(s.fuente)}.</p>` : ''}
       <div class="acciones">${k || c ? '<button class="btn sec" data-a>Anterior</button>' : ''}<button class="btn ${x.q ? 'sec' : ''}" data-s>${x.q && !ult ? 'Saltar' : texto}</button></div></article>`;
     E.mates(main); E.alSalir?.(); E.alSalir = x.sim ? s.montar(main.querySelector('.interactivo'), E) || null : null;
     const b = main.querySelector('[data-s]');
     if (x.q) E.pregunta(main.querySelector('.preg'), x.q, { teoria: false, alResponder: bien => { E.responder(id, x.q, bien); b.classList.remove('sec'); b.textContent = texto; b.focus({ preventScroll: true }); main.querySelector('.resultado').scrollIntoView({ block: 'nearest' }); } });
-    main.querySelectorAll('[data-p]').forEach(b => b.onclick = () => ir(+b.dataset.p, 0)); main.querySelector('[data-a]')?.addEventListener('click', () => c ? ir(k, c - 1) : ir(k - 1, -1));
-    b.onclick = () => { if (!ult) return c + 1 < C.length ? ir(k, c + 1) : ir(k + 1, 0); r.hecha = E.hoy(); delete r.paso; E.apuntarDia(id); E.guardar(id); location.hash = deTest.length ? base + '/test' : luego; }; };
+    main.querySelectorAll('[data-p]').forEach(b => b.onclick = () => ir(+b.dataset.p, 0)); main.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => ir(k, +b.dataset.ir)); centra(); main.querySelector('[data-a]')?.addEventListener('click', () => c ? ir(k, c - 1) : ir(k - 1, -1));
+    b.onclick = () => { if (c === C.length - 1 && !r.vistos?.includes(P[k].ruta)) { (r.vistos ??= []).push(P[k].ruta); E.guardar(id); } if (!ult) return c + 1 < C.length ? ir(k, c + 1) : ir(k + 1, 0); r.hecha = E.hoy(); delete r.paso; delete r.vistos; E.apuntarDia(id); E.guardar(id); location.hash = deTest.length ? base + '/test' : luego; }; };
   const ir = (nk, nc) => { if (nk !== k) { k = nk; if (!r.hecha) r.paso = k; E.guardar(id); prepara(); history.replaceState(null, '', `${base}/${P[k].ruta}`); cabecera(a, 'leccion', { lec: l, parte: P[k].ruta }); } c = nc < 0 ? C.length - 1 : nc; pinta(); scrollTo(0, 0); };
   cabecera(a, 'leccion', { lec: l, parte: P[k].ruta }); main.innerHTML = ''; prepara(); pinta();
 }
@@ -197,8 +211,8 @@ function noticia(a, nid) {
   const calculos = `<h3>Cálculos</h3><table><thead><tr><th>Qué</th><th>Cuenta</th><th>Resultado</th><th>Cómo se lee</th></tr></thead><tbody>${n.calculos.map(c => `<tr><td>${c.que}</td><td>${c.cuenta}</td><td class="n">${c.resultado}</td><td>${c.nota || ''}</td></tr>`).join('')}</tbody></table>`;
   main.innerHTML = ''; const C = [...trocear(lee).map(h => [0, () => h]), [0, () => '<h3>Datos</h3>' + datos], ...n.preguntas.map((q, i) => [1, () => redacta(q, i)]), ...n.preguntas.map(q => [2, () => revisa(q)]), [2, () => calculos]]; let k = 0;
   const pinta = () => { const [f, h] = C[k], deF = C.filter(c => c[0] === f), ini = C.findIndex(c => c[0] === f), sig = C[k + 1];
-    main.innerHTML = `<div class="cab-lec"><p class="migas"><a href="#/${id}/noticias">Noticias</a> › ${esc(n.empresa)}</p><div class="tit-lec"><h1>${esc(n.titulo)}</h1>${puntos(3, f, i => FASES[i])}</div>${k ? '' : `<p>${esc(n.subtitulo)}</p>`}</div>
-      <article class="tarjeta paso carta"><div class="fila-carta"><p class="sobre">Paso ${f + 1} de 3</p><p class="sobre">Tarjeta ${k - ini + 1} de ${deF.length}</p></div><h2>${FASES[f]}</h2><div class="texto">${h()}</div>${f ? '' : `<p class="fuente">Texto resumido y adaptado de <a href="${n.enlace}" target="_blank" rel="noopener noreferrer">${esc(n.fuente)}</a>, ${esc(n.fecha)}.</p>`}
+    main.innerHTML = `<div class="cab-lec"><p class="migas"><a href="#/${id}/noticias">Noticias</a> › ${esc(n.empresa)}</p><div class="tit-lec"><h1>${esc(n.titulo)}</h1></div>${tramos(FASES.map((t, i) => ({ titulo: t, si: i === f })), 'Partes de la noticia')}${k ? '' : `<p>${esc(n.subtitulo)}</p>`}</div>
+      <article class="tarjeta paso carta"><div class="fila-carta"><h2>${FASES[f]}</h2><p class="sobre">Tarjeta ${k - ini + 1} de ${deF.length}</p></div><div class="texto">${h()}</div>${f ? '' : `<p class="fuente">Texto resumido y adaptado de <a href="${n.enlace}" target="_blank" rel="noopener noreferrer">${esc(n.fuente)}</a>, ${esc(n.fecha)}.</p>`}
       <div class="acciones">${k ? '<button class="btn sec" data-a>Anterior</button>' : ''}<button class="btn" data-s>${!sig ? 'Terminar' : sig[0] === f ? 'Continuar' : ['', 'Redactar mis respuestas', 'Comparar y revisar'][sig[0]]}</button></div></article>`;
     E.mates(main); const ir = i => { k = i; pinta(); scrollTo(0, 0); };
     main.querySelectorAll('[data-p]').forEach(b => b.onclick = () => ir(C.findIndex(c => c[0] === +b.dataset.p))); main.querySelector('[data-a]')?.addEventListener('click', () => ir(k - 1));
@@ -247,23 +261,24 @@ function practicar(a, que) {
 }
 
 /* ---------- Exámenes ---------- */
-const ajustes = a => ({ n: a.simulacro.preguntas, min: a.simulacro.minutos, mal: Math.abs(a.simulacro.puntos.mal || 0), temas: E.temas[a.id].map(t => t.id), ...E.leer(a.id).sim });
+const ajustes = a => ({ n: a.simulacro.preguntas, min: a.simulacro.minutos, mal: a.simulacro.puntos.mal === 'opciones' ? 'opciones' : Math.abs(a.simulacro.puntos.mal || 0), temas: E.temas[a.id].map(t => t.id), ...E.leer(a.id).sim });
 function examenes(a) {
   const id = a.id, p = E.leer(id).exam, s = ajustes(a), chip = (g, v, t, on) => `<button class="chip sel" data-${g}="${v}" aria-pressed="${on}">${t}</button>`, hay = E.listas[id].filter(q => (a.simulacro.problemas || !q.problema) && s.temas.includes(q.tema.id)).length;
-  main.innerHTML = `<h1>Exámenes</h1><a class="tarjeta continua" href="#/${id}/simulacro">${pieza('examen')}<span><span class="sobre">Simulacro</span><b>${E.plural(Math.min(s.n, hay), 'pregunta', 'preguntas')} al azar en ${s.min} minutos</b><span>Sin ayudas. Cada fallo resta ${E.num(s.mal)}. La corrección sale al entregar.</span></span>${ico('flecha')}</a>
-    <section class="tarjeta"><details ${examenes.abierto ? 'open' : ''}><summary>Cambiar el simulacro</summary>${a.simulacro.supuesto ? `<p>${a.simulacro.supuesto}</p>` : ''}<h3>Preguntas</h3><div class="chips">${[5, 10, 20, 30, 40, 50].map(x => chip('n', x, x, x === s.n)).join('')}</div><h3>Minutos</h3><div class="chips">${[10, 15, 20, 30, 45, 60, 90, 120].map(x => chip('m', x, x, x === s.min)).join('')}</div><h3>Cada fallo resta</h3><div class="chips">${[0, 0.25, 1 / 3, 0.5, 1].map(x => chip('r', x, x === 1 / 3 ? '1/3' : E.num(x), Math.abs(x - s.mal) < 1e-9)).join('')}</div>${E.temas[id].length > 1 ? `<h3>Temas</h3><div class="chips">${E.temas[id].map(t => chip('t', t.id, esc(t.numero + '. ' + (t.corto || t.titulo)), s.temas.includes(t.id))).join('')}</div>` : ''}</details></section>` +
+  main.innerHTML = `<h1>Exámenes</h1><a class="tarjeta continua" href="#/${id}/simulacro">${pieza('examen')}<span><span class="sobre">Simulacro</span><b>${E.plural(Math.min(s.n, hay), 'pregunta', 'preguntas')} al azar en ${s.min} minutos</b><span>Sin ayudas. ${s.mal === 'opciones' ? 'Un fallo resta 1/3 con cuatro opciones y 1/2 con tres.' : `Cada fallo resta ${E.num(s.mal)}.`} La corrección sale al entregar.</span></span>${ico('flecha')}</a>
+    <section class="tarjeta"><details ${examenes.abierto ? 'open' : ''}><summary>Cambiar el simulacro</summary>${a.simulacro.supuesto ? `<p>${a.simulacro.supuesto}</p>` : ''}<h3>Preguntas</h3><div class="chips">${[5, 10, 20, 30, 40, 50].map(x => chip('n', x, x, x === s.n)).join('')}</div><h3>Minutos</h3><div class="chips">${[10, 15, 20, 30, 45, 60, 90, 120].map(x => chip('m', x, x, x === s.min)).join('')}</div><h3>Cada fallo resta</h3><div class="chips">${[0, 0.25, 1 / 3, 0.5, 1].map(x => chip('r', x, x === 1 / 3 ? '1/3' : E.num(x), Math.abs(x - s.mal) < 1e-9)).join('')}${chip('r', 'opciones', 'Según las opciones', s.mal === 'opciones')}</div>${E.temas[id].length > 1 ? `<h3>Temas</h3><div class="chips">${E.temas[id].map(t => chip('t', t.id, esc(t.numero + '. ' + (t.corto || t.titulo)), s.temas.includes(t.id))).join('')}</div>` : ''}</details></section>${a.evaluacion ? `<section class="tarjeta texto"><h2 class="con-ico">${ico('guia')}Cómo se evalúa</h2>${a.evaluacion}</section>` : ''}` +
     (E.examenes[id].length ? `<div class="rejilla">${E.examenes[id].map(x => { const m = p.filter(y => y.id === x.id).map(y => y.nota); return `<a class="tarjeta ir" href="#/${id}/examen/${x.id}"><h2>${esc(x.titulo)}</h2><p>${E.plural(x.preguntas.length, 'pregunta', 'preguntas')}, ${x.minutos} min</p><span class="chip ${x.oficial ? 'ok' : ''}">${x.oficial ? 'Solución oficial' : 'Solución propuesta'}</span><p>${m.length ? 'Mejor nota: ' + E.num(Math.max(...m), 1) : 'Sin intentos'}</p></a>`; }).join('')}</div>` : vacia('Aún no hay exámenes de otros años. Puedes ir haciendo simulacros.')) +
     (p.length ? `<section class="tarjeta"><h2 class="con-ico">${ico('progreso')}Tus intentos</h2><table class="tabla"><thead><tr><th>Fecha</th><th>Examen</th><th>Tiempo</th><th>Nota</th></tr></thead><tbody>${[...p].reverse().slice(0, 12).map(x => `<tr><td>${fechaLarga(x.fecha)}</td><td>${esc(x.titulo)}</td><td>${x.min} min</td><td><b>${E.num(x.nota, 1)}</b></td></tr>`).join('')}</tbody></table></section>` : '');
   const pon = c => { Object.assign(E.leer(id).sim, c); E.guardar(id); examenes.abierto = true; examenes(a); };
   main.querySelector('details').ontoggle = e => { examenes.abierto = e.target.open; };
-  [['n', 'n'], ['m', 'min'], ['r', 'mal']].forEach(([d, c]) => main.querySelectorAll(`[data-${d}]`).forEach(b => b.onclick = () => pon({ [c]: +b.dataset[d] })));
+  [['n', 'n'], ['m', 'min'], ['r', 'mal']].forEach(([d, c]) => main.querySelectorAll(`[data-${d}]`).forEach(b => b.onclick = () => pon({ [c]: b.dataset[d] === 'opciones' ? 'opciones' : +b.dataset[d] })));
   main.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const t = b.dataset.t, l = s.temas.includes(t) ? s.temas.filter(x => x !== t) : [...s.temas, t]; if (l.length) pon({ temas: l }); });
 }
 function simulacro(a) {
   const s = ajustes(a), id = a.id, pool = E.listas[id].filter(q => a.simulacro.problemas || !q.problema);
   // se reparte entre los temas para que no caiga todo de uno
   const g = E.mezclar(E.temas[id].filter(t => s.temas.includes(t.id))).map(t => E.mezclar(pool.filter(q => q.tema === t))), l = []; while (l.length < s.n && g.some(x => x.length)) for (const x of g) if (x.length && l.length < s.n) l.push(x.pop());
-  E.examen(main, id, { id: 'simulacro', titulo: 'Simulacro', minutos: s.min, puntos: { ...a.simulacro.puntos, mal: 0 - s.mal }, preguntas: E.mezclar(l) });
+  if (!l.length) { main.innerHTML = vacia('Aún no hay preguntas para hacer un simulacro.'); return; }
+  E.examen(main, id, { id: 'simulacro', titulo: 'Simulacro', minutos: s.min, puntos: { ...a.simulacro.puntos, mal: s.mal === 'opciones' ? s.mal : 0 - s.mal }, preguntas: E.mezclar(l) });
 }
 function examen(a, x) { const e = E.examenes[a.id].find(y => y.id === x); if (!e) return noEsta(a);
   e.preguntas.forEach((q, i) => { q.id ??= e.id + '-' + (i + 1); if (typeof q.tema !== 'object') q.tema = E.temas[a.id].find(t => t.id === q.tema) || { numero: '—' }; });

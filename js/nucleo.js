@@ -5,7 +5,7 @@
 'use strict';
 const E = window.E = { asignaturas: [], temas: {}, examenes: {}, noticias: {}, guias: {}, portadas: {}, privado: [], pasos: {}, listas: {}, cargadas: {} };
 
-window.ASIGNATURA = a => E.asignaturas.push(a);
+window.ASIGNATURA = a => { if (!a.enObras || E.local) E.asignaturas.push(a); }; // «enObras»: solo se ve en el ordenador hasta que se quite
 window.TEMA = t => (E.temas[t.asignatura] ??= []).push(t);
 window.EXAMEN = x => (E.examenes[x.asignatura] ??= []).push(x);
 window.NOTICIA = x => (E.noticias[x.asignatura] ??= []).push(x);

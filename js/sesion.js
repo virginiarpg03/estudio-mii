@@ -39,7 +39,7 @@ E.pregunta = (el, q, { examen = false, previa = null, teoria = true, alResponder
   const nums = (q.opciones || []).map((_, i) => i), orden = q.orden && examen ? q.orden : q.fijo ? nums : q.ultima ? [...E.mezclar(nums.slice(0, -1)), nums.length - 1] : E.mezclar(nums); // «ultima» deja al final «Ninguna de las anteriores»
   if (examen) q.orden = orden;
   let elegidas = previa ? [...previa] : [], lista = false;
-  const letras = 'ABCDEFGH', id = q.tema.asignatura, marca = () => id && E.leer(id).guard[q.id];
+  const letras = 'ABCDEFGHIJKLMNO', id = q.tema.asignatura, marca = () => id && E.leer(id).guard[q.id];
   el.innerHTML = `<div class="etiquetas"><span class="chip">Tema ${esc(q.tema.numero)}</span>${q.nivel ? `<span class="chip suave">${['', 'Básica', 'Media', 'Difícil'][q.nivel]}</span>` : ''}${q.bloque ? `<span class="chip suave">${esc(q.bloque)}</span>` : ''}${id ? `<button class="enlace guardar" aria-pressed="${!!marca()}">${marca() ? 'Guardada' : 'Guardar'}</button>` : ''}</div>
     ${q.problema && q.titulo ? `<h2>${esc(q.titulo)}</h2>` : ''}<div class="enunciado ${q.problema ? 'largo' : ''}">${q.texto}</div>${q.pista && !examen ? `<details class="pista"><summary>Pista</summary><p>${q.pista}</p></details>` : ''}${q.tipo === 'varias' ? '<p class="ayuda">Puede haber más de una correcta.</p>' : ''}
     ${q.tipo === 'num'
@@ -104,6 +104,8 @@ E.examen = (el, id, x) => {
   const resp = x.preguntas.map(() => null), ini = Date.now(), fin = ini + x.minutos * 6e4; let k = 0, reloj, hecho = false;
   x.preguntas.forEach(q => delete q.orden);
   const R = Object.assign({ bien: 1, mal: 0, blanco: 0 }, x.puntos);
+  // mal: 'opciones' es la penalización de examen 1/(n − 1); los problemas no restan
+  const suma = (q, e) => e === 'mal' && R.mal === 'opciones' ? (q.problema || !q.opciones ? 0 : -R.bien / (q.opciones.length - 1)) : R[e];
   const contestada = i => hay(resp[i]);
   const tiempo = () => { const s = Math.max(0, Math.round((fin - Date.now()) / 1000)), t = el.querySelector('.reloj'); if (t) t.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (!s) acabar(); };
   const pinta = () => {
@@ -119,10 +121,10 @@ E.examen = (el, id, x) => {
   };
   const acabar = () => { if (hecho) return; hecho = true; clearInterval(reloj);
     let pts = 0; const c = { bien: 0, mal: 0, blanco: 0 };
-    const filas = x.preguntas.map((q, i) => { const r = E.corregir(q, contestada(i) ? resp[i] : null), e = r == null ? 'blanco' : r ? 'bien' : 'mal'; c[e]++; pts += R[e]; if (e !== 'blanco') E.responder(id, q, r); return [q, e, resp[i]]; });
+    const filas = x.preguntas.map((q, i) => { const r = E.corregir(q, contestada(i) ? resp[i] : null), e = r == null ? 'blanco' : r ? 'bien' : 'mal'; c[e]++; pts += suma(q, e); if (e !== 'blanco') E.responder(id, q, r); return [q, e, resp[i]]; });
     const nota = Math.max(0, 10 * pts / (R.bien * resp.length)), p = E.leer(id);
     p.exam.push({ id: x.id, titulo: x.titulo, nota: +nota.toFixed(2), fecha: E.hoy(), min: Math.max(1, Math.round((Date.now() - ini) / 6e4)) }); E.guardar(id);
-    el.innerHTML = `<section class="tarjeta final"><p class="sobre">${esc(x.titulo)}</p><h2>Nota: ${E.num(nota, 1)} sobre 10</h2><p>${E.plural(c.bien, 'acierto', 'aciertos')}, ${E.plural(c.mal, 'fallo', 'fallos')} y ${c.blanco} en blanco. Cada acierto suma ${E.num(R.bien)}, cada fallo ${E.num(R.mal)} y en blanco ${E.num(R.blanco)}.</p><div class="acciones"><a class="btn" href="#/${id}/examenes">Volver a exámenes</a></div></section>
+    el.innerHTML = `<section class="tarjeta final"><p class="sobre">${esc(x.titulo)}</p><h2>Nota: ${E.num(nota, 1)} sobre 10</h2><p>${E.plural(c.bien, 'acierto', 'aciertos')}, ${E.plural(c.mal, 'fallo', 'fallos')} y ${c.blanco} en blanco. Cada acierto suma ${E.num(R.bien)}, ${R.mal === 'opciones' ? 'cada fallo resta 1/(n − 1) con n opciones, salvo en los problemas,' : 'cada fallo ' + E.num(R.mal)} y en blanco ${E.num(R.blanco)}.</p><div class="acciones"><a class="btn" href="#/${id}/examenes">Volver a exámenes</a></div></section>
       <h2 class="sep">Corrección</h2>${filas.map(([q, e, r], i) => `<section class="tarjeta corr ${e}"><p class="sobre">Pregunta ${i + 1}. ${{ bien: 'Bien', mal: 'Mal', blanco: 'En blanco' }[e]}</p><div class="enunciado ${q.problema ? 'largo' : ''}">${q.texto}</div>
         ${q.tipo === 'num' ? (hay(r) ? `<p>Tu respuesta: ${campos(q).map((c, j) => esc(r[j] || 'en blanco') + (r[j] && c.unidad ? ' ' + esc(c.unidad) : '')).join('; ')}</p>` : '') : `<ul class="ops-corr">${q.opciones.map((o, j) => `<li class="${buenas(q).includes(j) ? 'bien' : (r || []).includes(j) ? 'mal' : ''}">${o}${(r || []).includes(j) ? ' <b>(la tuya)</b>' : ''}</li>`).join('')}</ul>`}${E.solucion(q, Array.isArray(r) ? r : null)}</section>`).join('')}`;
     E.mates(el); scrollTo(0, 0); };
