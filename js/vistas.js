@@ -8,7 +8,7 @@ const SECC = [['', 'Inicio'], ['aprender', 'Aprendizaje'], ['examenes', 'Exámen
 const PEST = [['aprender', 'Lecciones'], ['temario', 'Temario'], ['resumenes', 'Resúmenes'], ['guia', 'Guía'], ['definiciones', 'Definiciones'], ['problemas', 'Problemas'], ['noticias', 'Noticias'], ['tarjetas', 'Tarjetas'], ['diferenciar', 'Diferenciar'], ['test', 'Test libre']];
 /* Noticias y Guía solo salen en las asignaturas que las tienen */
 const pest = a => PEST.filter(([k]) => k === 'noticias' ? E.noticias[a.id]?.length : k === 'guia' ? E.guias[a.id] : true);
-const deAprender = s => PEST.some(p => p[0] === s) || ['leccion', 'practicar', 'ejercicio', 'problema', 'noticia'].includes(s);
+const deAprender = s => PEST.some(p => p[0] === s) || ['leccion', 'tema', 'seguir', 'practicar', 'ejercicio', 'problema', 'noticia'].includes(s);
 const anillo = (x, texto = 'dominio', t = 110) => `<svg class="anillo" viewBox="0 0 100 100" width="${t}" height="${t}" role="img" aria-label="${texto}: ${E.pct(x)}"><circle cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" pathLength="100" stroke-dasharray="${100 * x} 100"/><text x="50" y="${texto ? 50 : 57}">${E.pct(x)}</text>${texto ? `<text class="s" x="50" y="66">${texto}</text>` : ''}</svg>`;
 const barra = x => `<span class="barra"><i style="width:${100 * x}%"></i></span>`;
 const icono = a => `<span class="icono" style="--c:${a.color}" aria-hidden="true">${ico(a.icono) || esc(a.siglas)}</span>`;
@@ -34,7 +34,8 @@ function elegir() {
 
 /* ---------- Inicio de la asignatura ---------- */
 function inicio(a) {
-  const id = a.id, p = E.leer(id), L = E.lecciones(id), sig = E.siguiente(id), rep = E.paraRepasar(id), tar = E.tarjetasHoy(id), plan = [];
+  const id = a.id, p = E.leer(id), L = E.lecciones(id), sig = E.siguiente(id), rep = E.paraRepasar(id), tar = E.tarjetasHoy(id), med = E.medias(id), plan = [];
+  if (med) plan.push(['seguir', 'Seguir: ' + med.titulo, `Lo dejaste a medias, en la pregunta ${med.k + 1} de ${med.cola.length}`, 'empezar']);
   if (rep.length) plan.push([`practicar/repaso`, 'Repasar preguntas', `${E.plural(Math.min(rep.length, 20), 'pregunta', 'preguntas')} que toca refrescar hoy`, 'repasar']);
   if (tar.length) plan.push(['tarjetas', 'Tarjetas', E.plural(tar.length, 'tarjeta', 'tarjetas') + ' para hoy', 'tarjetas']);
   if (sig) plan.push([`leccion/${sig.id}`, 'Lección: ' + sig.titulo, `Tema ${sig.tema.numero}, ${E.plural(sig.pasos.length, 'paso', 'pasos')} y ${E.plural(E.deLeccion(id, sig).length, 'pregunta', 'preguntas')}`, 'leccion']);
@@ -43,12 +44,13 @@ function inicio(a) {
   const notas = p.exam.map(x => x.nota), con = Object.values(p.preg), n = con.reduce((s, r) => s + r.n, 0), ok = con.reduce((s, r) => s + r.ok, 0);
   main.innerHTML = `<section class="tarjeta hoy"><div><p class="sobre">${new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}</p><h1>Tu plan de hoy</h1>
       <div class="plan">${plan.map(([h, t, s, i]) => `<a href="#/${id}/${h}">${pieza(i)}<span><b>${esc(t)}</b><span>${esc(s)}</span></span>${ico('flecha')}</a>`).join('')}</div>
-      <a class="btn grande" href="#/${id}/${plan[0][0]}">${ico('empezar')}Empezar a estudiar</a>
+      <a class="btn grande" href="#/${id}/${plan[0][0]}">${ico('empezar')}${med ? 'Seguir el test' : 'Empezar a estudiar'}</a>${med ? ' <button class="enlace" data-des>Descartar el test a medias</button>' : ''}
       <p class="fecha-ex"><label>Mi examen es el <input type="date" id="fecha" value="${p.fecha}"></label> ${falta > 0 && pend ? `<span>Quedan ${E.plural(falta, 'día', 'días')}: ${pend <= falta ? 'con una lección cada ' + (Math.floor(falta / pend) === 1 ? 'día' : Math.floor(falta / pend) + ' días') + ' llegas' : 'haz ' + Math.ceil(pend / falta) + ' lecciones al día'}.</span>` : falta > 0 ? `<span>Quedan ${E.plural(falta, 'día', 'días')}.</span>` : ''}</p></div>
     <div class="resumen-dom">${anillo(E.dominio(id, E.listas[id]))}<dl><div><dt>lecciones</dt><dd>${L.length - pend}/${L.length}</dd></div><div><dt>aciertos</dt><dd>${n ? E.pct(ok / n) : '—'}</dd></div><div><dt>mejor nota</dt><dd>${notas.length ? E.num(Math.max(...notas), 1) : '—'}</dd></div></dl></div></section>${dibujo(id)}
-    <div class="dos"><section class="tarjeta"><h2 class="con-ico">${ico('tema')}Dominio por tema</h2><div class="dom">${E.temas[id].map(t => { const l = E.delTema(id, t), d = E.dominio(id, l); return `<a href="#/${id}/practicar/${t.id}"><span>${esc(t.numero)}. ${esc(t.corto || t.titulo)}</span>${barra(d)}<b>${E.pct(d)}</b></a>`; }).join('')}</div><p class="ayuda">Toca un tema para practicar lo que te falta.</p></section>
+    <div class="dos"><section class="tarjeta"><h2 class="con-ico">${ico('tema')}Dominio por tema</h2><div class="dom">${E.temas[id].map(t => { const l = E.delTema(id, t), d = E.dominio(id, l); return `<a href="#/${id}/tema/${t.id}"><span>${esc(t.numero)}. ${esc(t.corto || t.titulo)}</span>${barra(d)}<b>${E.pct(d)}</b></a>`; }).join('')}</div><p class="ayuda">Toca un tema para verlo entero o hacer su test.</p></section>
     <section class="tarjeta"><h2 class="con-ico">${ico('actividad')}Actividad</h2>${calor(p.dia)}</section></div>
     <div class="rejilla accesos"><a class="tarjeta ir" href="#/${id}/aprender">${pieza('leccion')}<span><h2>Aprendizaje</h2><p>${E.plural(L.length, 'lección', 'lecciones')}, ${E.plural(E.listas[id].length, 'pregunta', 'preguntas')} y ${E.plural(E.temas[id].flatMap(t => t.tarjetas).length, 'tarjeta', 'tarjetas')}.</p></span></a><a class="tarjeta ir" href="#/${id}/examenes">${pieza('examen')}<span><h2>Exámenes</h2><p>${E.examenes[id].length ? E.plural(E.examenes[id].length, 'examen', 'exámenes') + ' y s' : 'S'}imulacros con tiempo y nota.</p></span></a>${E.noticias[id].length ? `<a class="tarjeta ir" href="#/${id}/noticias">${pieza('noticia')}<span><h2>Noticias</h2><p>${E.plural(E.noticias[id].length, 'noticia real', 'noticias reales')} para comentar con lo que has estudiado.</p></span></a>` : ''}${E.guias[id] ? `<a class="tarjeta ir" href="#/${id}/guia">${pieza('guia')}<span><h2>Guía rápida</h2><p>${E.plural(E.guias[id].fichas.length, 'ficha', 'fichas')} para repasar antes del examen.</p></span></a>` : ''}</div>`;
+  main.querySelector('[data-des]')?.addEventListener('click', () => { E.descartar(id); inicio(a); });
   document.getElementById('fecha').onchange = e => { p.fecha = e.target.value; E.guardar(id); inicio(a); };
 }
 /* Dibujo de la asignatura: cada parte lleva a su lección. En el móvil las etiquetas no se leerían, así que salen como botones debajo. */
@@ -63,12 +65,14 @@ function calor(dia) {
 }
 
 /* ---------- Aprendizaje ---------- */
+const seguirTest = id => { const m = E.medias(id); return m ? `<a class="tarjeta continua" href="#/${id}/seguir">${pieza('test')}<span><span class="sobre">Test a medias</span><b>${esc(m.titulo)}</b><span>Vas por la pregunta ${m.k + 1} de ${m.cola.length}</span></span>${ico('flecha')}</a>` : ''; };
+const camino = (id, t, sig = E.siguiente(id)) => `<ul class="camino">${t.lecciones.map(l => `<li class="${E.hecha(id, l) ? 'hecha' : l === sig ? 'sig' : ''}"><a href="#/${id}/leccion/${l.id}"><span><b>${esc(l.titulo)}</b><span>${E.plural(l.pasos.length, 'paso', 'pasos')} y ${E.plural(E.deLeccion(id, l).length, 'pregunta', 'preguntas')}${l.minutos ? `. Unos ${l.minutos} min de lectura` : ''}</span></span>${E.hecha(id, l) ? `<span class="chip ok">${ico('hecha')}Hecha</span>` : l === sig ? '<span class="chip">Siguiente</span>' : ''}</a></li>`).join('')}
+      ${t.resumen.length || t.lecciones.some(l => l.cierre) ? `<li><a href="#/${id}/tema/${t.id}/resumen"><span><b>Resumen del tema</b><span>Ideas clave y confusiones frecuentes</span></span></a></li>` : ''}</ul>`;
 function lecciones(a) {
   const id = a.id, sig = E.siguiente(id);
-  main.innerHTML = pestanas('aprender')(a) + (sig ? `<a class="tarjeta continua" href="#/${id}/leccion/${sig.id}">${pieza('empezar')}<span><span class="sobre">Continúa por aquí</span><b>${esc(sig.titulo)}</b><span>Tema ${esc(sig.tema.numero)}. ${esc(sig.tema.titulo)}</span></span>${ico('flecha')}</a>` : '') +
-    `<div class="temas">${E.temas[id].map(t => { const d = E.dominio(id, E.delTema(id, t)), h = t.lecciones.filter(l => E.hecha(id, l)).length; return `<section class="tarjeta tema"><header>${anillo(d, '', 58)}<div><p class="sobre">Tema ${esc(t.numero)}</p><h2>${esc(t.titulo)}</h2><p>${h}/${t.lecciones.length} lecciones. <a href="#/${id}/practicar/${t.id}">Practicar lo que falta</a></p></div></header>
-      <ul class="camino">${t.lecciones.map(l => `<li class="${E.hecha(id, l) ? 'hecha' : l === sig ? 'sig' : ''}"><a href="#/${id}/leccion/${l.id}"><span><b>${esc(l.titulo)}</b><span>${E.plural(l.pasos.length, 'paso', 'pasos')} y ${E.plural(E.deLeccion(id, l).length, 'pregunta', 'preguntas')}${l.minutos ? `. Unos ${l.minutos} min de lectura` : ''}</span></span>${E.hecha(id, l) ? `<span class="chip ok">${ico('hecha')}Hecha</span>` : l === sig ? '<span class="chip">Siguiente</span>' : ''}</a></li>`).join('')}
-      ${t.resumen.length || t.lecciones.some(l => l.cierre) ? `<li><a href="#/${id}/resumenes/${t.id}"><span><b>Resumen del tema</b><span>Ideas clave y confusiones frecuentes</span></span></a></li>` : ''}</ul></section>`; }).join('')}</div>${a.pendiente ? `<p class="ayuda">Todavía sin hacer: ${esc(a.pendiente)}.</p>` : ''}`;
+  main.innerHTML = pestanas('aprender')(a) + seguirTest(id) + (sig ? `<a class="tarjeta continua" href="#/${id}/leccion/${sig.id}">${pieza('empezar')}<span><span class="sobre">Continúa por aquí</span><b>${esc(sig.titulo)}</b><span>Tema ${esc(sig.tema.numero)}. ${esc(sig.tema.titulo)}</span></span>${ico('flecha')}</a>` : '') +
+    `<div class="temas">${E.temas[id].map(t => { const d = E.dominio(id, E.delTema(id, t)), h = t.lecciones.filter(l => E.hecha(id, l)).length; return `<section class="tarjeta tema"><header>${anillo(d, '', 58)}<div><p class="sobre">Tema ${esc(t.numero)}</p><h2><a href="#/${id}/tema/${t.id}">${esc(t.titulo)}</a></h2><p>${h}/${t.lecciones.length} lecciones. <a href="#/${id}/tema/${t.id}">Ver el tema y su test</a></p></div></header>
+      ${camino(id, t, sig)}</section>`; }).join('')}</div>${a.pendiente ? `<p class="ayuda">Todavía sin hacer: ${esc(a.pendiente)}.</p>` : ''}`;
 }
 /* Orden para practicar: primero lo fallado, luego lo no visto y al final lo ya acertado */
 const porHacer = (id, l) => { const p = E.leer(id).preg, orden = q => !p[q.id] ? 1 : p[q.id].racha ? 2 : 0; return E.mezclar(l).sort((x, y) => orden(x) - orden(y)); };
@@ -78,7 +82,7 @@ function leccion(a, lid, n) {
   const p = E.leer(id), r = p.lec[l.id] ??= {}; let k = +n >= 1 && +n <= l.pasos.length ? n - 1 : r.hecha ? 0 : Math.min(r.paso || 0, l.pasos.length - 1);
   const t = l.tema, sigL = E.lecciones(id)[E.lecciones(id).indexOf(l) + 1], deTest = E.listas[id].filter(q => q.leccion === l.id && !q.problema && !l.pasos.some(s => s.comprueba.includes(q)));
   const pinta = () => { const s = l.pasos[k], ult = k === l.pasos.length - 1, C = s.comprueba;
-    main.innerHTML = `<p class="migas"><a href="#/${id}/aprender">Aprendizaje</a> › Tema ${esc(t.numero)} › Lección ${l.n} de ${t.lecciones.length}</p><div class="tit-lec"><h1>${esc(l.titulo)}</h1><div class="puntos" aria-label="Paso ${k + 1} de ${l.pasos.length}">${l.pasos.map((_, i) => `<button data-p="${i}" class="${i <= k ? 'v' : ''}" aria-label="Ir al paso ${i + 1}"></button>`).join('')}</div></div>${l.objetivo && !k ? `<p>${l.objetivo}</p>` : ''}
+    main.innerHTML = `<p class="migas"><a href="#/${id}/aprender">Aprendizaje</a> › <a href="#/${id}/tema/${t.id}">Tema ${esc(t.numero)}</a> › Lección ${l.n} de ${t.lecciones.length}</p><div class="tit-lec"><h1>${esc(l.titulo)}</h1><div class="puntos" aria-label="Paso ${k + 1} de ${l.pasos.length}">${l.pasos.map((_, i) => `<button data-p="${i}" class="${i <= k ? 'v' : ''}" aria-label="Ir al paso ${i + 1}"></button>`).join('')}</div></div>${l.objetivo && !k ? `<p>${l.objetivo}</p>` : ''}
       <article class="tarjeta paso"><p class="sobre">Paso ${k + 1} de ${l.pasos.length}</p><h2>${esc(s.titulo)}</h2><div class="texto">${E.cuerpo(s)}</div>${s.montar ? '<div class="interactivo"></div>' : ''}${s.fuente ? `<p class="fuente">Fuente: ${esc(s.fuente)}.</p>` : ''}${C.length ? `<div class="comprueba"><h3>Compruébalo</h3>${C.map(() => '<div class="preg"></div>').join('')}</div>` : ''}${ult && l.cierre ? `<div class="comprueba texto"><h3>Lo que te llevas de esta lección</h3><ul>${l.cierre.map(c => `<li>${c}</li>`).join('')}</ul></div>` : ''}
       <div class="acciones">${k ? '<button class="btn sec" data-a>Anterior</button>' : ''}<button class="btn" data-s>${ult ? (deTest.length ? 'Hacer el test' + (deTest.length > MAX_TEST ? `: ${MAX_TEST} preguntas de ${deTest.length}` : '') : 'Terminar') : 'Continuar'}</button></div></article>`;
     E.mates(main); E.alSalir?.(); E.alSalir = s.montar ? s.montar(main.querySelector('.interactivo'), E) || null : null;
@@ -92,25 +96,48 @@ function leccion(a, lid, n) {
 }
 const indice = (a, base) => `<div class="chips">${E.temas[a.id].map(t => `<a class="chip" href="#/${a.id}/${base}/${t.id}">${esc(t.numero)}. ${esc(t.corto || t.titulo)}</a>`).join('')}</div>`;
 const irA = x => { if (x) document.getElementById(x)?.scrollIntoView(); };
+const leer = (a, t) => t.lecciones.map(l => `<article class="tarjeta paso"><h2>${esc(l.titulo)}</h2>${l.pasos.map(s => `<h3>${esc(s.titulo)}</h3><div class="texto">${E.cuerpo(s)}</div>${s.montar ? `<p><a href="#/${a.id}/leccion/${l.id}/${s.n}">Abrir el simulador de este paso</a></p>` : ''}`).join('')}</article>`).join('');
 function temario(a, x) {
-  main.innerHTML = pestanas('temario')(a) + '<p>Todo el temario seguido, sin preguntas por medio.</p>' + indice(a, 'temario') + E.temas[a.id].map(t => `<section id="${t.id}"><h2 class="sep">Tema ${esc(t.numero)}. ${esc(t.titulo)}</h2>${t.lecciones.map(l => `<article class="tarjeta paso"><h2>${esc(l.titulo)}</h2>${l.pasos.map(s => `<h3>${esc(s.titulo)}</h3><div class="texto">${E.cuerpo(s)}</div>${s.montar ? `<p><a href="#/${a.id}/leccion/${l.id}/${s.n}">Abrir el simulador de este paso</a></p>` : ''}`).join('')}</article>`).join('')}</section>`).join(''); E.mates(main); irA(x);
+  main.innerHTML = pestanas('temario')(a) + '<p>Todo el temario seguido, sin preguntas por medio.</p>' + indice(a, 'temario') + E.temas[a.id].map(t => `<section id="${t.id}"><h2 class="sep">Tema ${esc(t.numero)}. ${esc(t.titulo)}</h2>${leer(a, t)}</section>`).join(''); E.mates(main); irA(x);
 }
+const li = l => `<ul>${l.map(r => `<li>${r}</li>`).join('')}</ul>`, conf = t => [...t.confusiones, ...t.lecciones.flatMap(l => l.pasos).map(p => p.confusion).filter(Boolean)];
+const hayResumen = t => t.resumen.length || conf(t).length || t.lecciones.some(l => l.cierre);
+const resumen = (a, t) => `<article class="tarjeta texto" id="${t.id}"><h2>Tema ${esc(t.numero)}. ${esc(t.titulo)}</h2>${t.resumen.length ? li(t.resumen) : ''}${t.lecciones.filter(l => l.cierre).map(l => `<h3><a href="#/${a.id}/leccion/${l.id}">${esc(l.titulo)}</a></h3>${li(l.cierre)}`).join('')}${conf(t).length ? `<h3>No confundir</h3>${li(conf(t))}` : ''}</article>`;
 function resumenes(a, x) {
-  const li = l => `<ul>${l.map(r => `<li>${r}</li>`).join('')}</ul>`, conf = t => [...t.confusiones, ...t.lecciones.flatMap(l => l.pasos).map(p => p.confusion).filter(Boolean)];
-  const c = E.temas[a.id].filter(t => t.resumen.length || conf(t).length || t.lecciones.some(l => l.cierre));
-  main.innerHTML = pestanas('resumenes')(a) + '<div class="fila"><p>Ideas clave y lo que no hay que confundir.</p><button class="btn sec" onclick="print()">Imprimir o PDF</button></div>' + (c.map(t => `<article class="tarjeta texto" id="${t.id}"><h2>Tema ${esc(t.numero)}. ${esc(t.titulo)}</h2>${t.resumen.length ? li(t.resumen) : ''}${t.lecciones.filter(l => l.cierre).map(l => `<h3><a href="#/${a.id}/leccion/${l.id}">${esc(l.titulo)}</a></h3>${li(l.cierre)}`).join('')}${conf(t).length ? `<h3>No confundir</h3>${li(conf(t))}` : ''}</article>`).join('') || vacia('Aún no hay resúmenes.')); E.mates(main); irA(x);
+  const c = E.temas[a.id].filter(hayResumen);
+  main.innerHTML = pestanas('resumenes')(a) + '<div class="fila"><p>Ideas clave y lo que no hay que confundir.</p><button class="btn sec" onclick="print()">Imprimir o PDF</button></div>' + (c.map(t => resumen(a, t)).join('') || vacia('Aún no hay resúmenes.')); E.mates(main); irA(x);
 }
+const defs = t => `<section class="tarjeta"><h2>Tema ${esc(t.numero)}. ${esc(t.titulo)}</h2><dl class="defs">${t.definiciones.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>`;
 function definiciones(a) {
-  main.innerHTML = pestanas('definiciones')(a) + (E.temas[a.id].filter(t => t.definiciones.length).map(t => `<section class="tarjeta"><h2>Tema ${esc(t.numero)}. ${esc(t.titulo)}</h2><dl class="defs">${t.definiciones.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>`).join('') || vacia('Aún no hay definiciones.')); E.mates(main);
+  main.innerHTML = pestanas('definiciones')(a) + (E.temas[a.id].filter(t => t.definiciones.length).map(defs).join('') || vacia('Aún no hay definiciones.')); E.mates(main);
 }
+const filasProblema = (id, l) => { const p = E.leer(id).preg; return l.map(q => { const r = p[q.id]; return `<li class="${E.nivel(id, q) === 1 ? 'hecha' : ''}"><a href="#/${id}/problema/${q.id}"><span><b>${esc(q.titulo || 'Problema')}</b><span>${[q.nivel && ['', 'Básico', 'Medio', 'Difícil'][q.nivel], q.bloque && esc(q.bloque), q.apartados && E.plural(q.apartados.length, 'apartado', 'apartados')].filter(Boolean).join('. ')}</span></span><span class="chip ${r?.racha ? 'ok' : ''}">${!r ? 'Sin hacer' : r.racha ? 'Bien' : 'Repetir'}</span></a></li>`; }).join(''); };
 function problemas(a) {
-  const id = a.id, P = E.listas[id].filter(q => q.problema), p = E.leer(id).preg, B = E.bloques(P); let bl = '', solo = false;
+  const id = a.id, P = E.listas[id].filter(q => q.problema), B = E.bloques(P); let bl = '', solo = false;
   if (!P.length) { main.innerHTML = pestanas('problemas')(a) + vacia('Aún no hay problemas.'); return; }
   const pinta = () => { const v = P.filter(q => (!bl || q.bloque === bl) && (!solo || E.nivel(id, q) < 1));
-    main.innerHTML = pestanas('problemas')(a) + `<div class="fila"><p>Hazlos con papel y calculadora. Al responder sale la solución completa.</p><a class="btn" href="#/${id}/practicar/problemas">Practicar los que faltan</a></div><div class="chips">${(B.length > 1 ? ['', ...B] : []).map(b => `<button class="chip sel" data-b="${esc(b)}" aria-pressed="${b === bl}">${esc(b || 'Todos')}</button>`).join('')}<button class="chip sel" data-solo aria-pressed="${solo}">Solo pendientes</button></div>` + (E.temas[id].map(t => [t, v.filter(q => q.tema === t)]).filter(x => x[1].length).map(([t, l]) => `<section class="tarjeta"><h2>Tema ${esc(t.numero)}. ${esc(t.titulo)}</h2><ul class="camino">${l.map(q => { const r = p[q.id]; return `<li class="${E.nivel(id, q) === 1 ? 'hecha' : ''}"><a href="#/${id}/problema/${q.id}"><span><b>${esc(q.titulo || 'Problema')}</b><span>${[q.nivel && ['', 'Básico', 'Medio', 'Difícil'][q.nivel], q.bloque && esc(q.bloque), q.apartados && E.plural(q.apartados.length, 'apartado', 'apartados')].filter(Boolean).join('. ')}</span></span><span class="chip ${r?.racha ? 'ok' : ''}">${!r ? 'Sin hacer' : r.racha ? 'Bien' : 'Repetir'}</span></a></li>`; }).join('')}</ul></section>`).join('') || vacia('No queda ninguno con ese filtro.'));
+    main.innerHTML = pestanas('problemas')(a) + `<div class="fila"><p>Hazlos con papel y calculadora. Al responder sale la solución completa.</p><a class="btn" href="#/${id}/practicar/problemas">Practicar los que faltan</a></div><div class="chips">${(B.length > 1 ? ['', ...B] : []).map(b => `<button class="chip sel" data-b="${esc(b)}" aria-pressed="${b === bl}">${esc(b || 'Todos')}</button>`).join('')}<button class="chip sel" data-solo aria-pressed="${solo}">Solo pendientes</button></div>` + (E.temas[id].map(t => [t, v.filter(q => q.tema === t)]).filter(x => x[1].length).map(([t, l]) => `<section class="tarjeta"><h2>Tema ${esc(t.numero)}. ${esc(t.titulo)}</h2><ul class="camino">${filasProblema(id, l)}</ul></section>`).join('') || vacia('No queda ninguno con ese filtro.'));
     main.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { bl = b.dataset.b; pinta(); }); main.querySelector('[data-solo]').onclick = () => { solo = !solo; pinta(); }; };
   pinta();
 }
+
+/* ---------- Un tema: todo lo suyo en un sitio (#/asignatura/tema/t1/leer) ---------- */
+function tema(a, x, y = 'lecciones', z) {
+  const id = a.id, t = E.temas[id].find(k => k.id === x); if (!t) return noEsta(a);
+  const Q = E.delTema(id, t), T = Q.filter(q => !q.problema), P = Q.filter(q => q.problema), base = `#/${id}/tema/${t.id}`, nom = `Tema ${t.numero}. ${t.titulo}`, h = t.lecciones.filter(l => E.hecha(id, l)).length;
+  if (y === 'test') return E.test(main, id, { titulo: `Test del tema ${t.numero}`, preguntas: z === 'todas' ? E.mezclar(T) : porHacer(id, T).slice(0, CORTO), volver: base, textoVolver: 'Volver al tema' });
+  const V = { lecciones: ['Lecciones', 'leccion', () => `<section class="tarjeta">${camino(id, t)}</section>`], leer: ['Leer entero', 'temario', () => leer(a, t)] };
+  if (hayResumen(t)) V.resumen = ['Resumen', 'resumen', () => resumen(a, t)]; if (t.definiciones.length) V.definiciones = ['Definiciones', 'definicion', () => defs(t)];
+  if (P.length) V.problemas = ['Problemas', 'problema', () => `<section class="tarjeta"><ul class="camino">${filasProblema(id, P)}</ul></section>`];
+  if (!V[y]) return noEsta(a);
+  const botones = T.length ? `<a class="btn" href="${base}/test">${ico('test')}Test del tema${T.length > CORTO ? `: ${CORTO} preguntas` : ''}</a>${T.length > CORTO ? `<a class="btn sec" href="${base}/test/todas">Todas: ${T.length}</a>` : ''}` : '';
+  main.innerHTML = `<p class="migas"><a href="#/${id}/aprender">Aprendizaje</a> › Tema ${esc(t.numero)}</p><section class="tarjeta cab-tema">${anillo(E.dominio(id, Q), '', 84)}<div><p class="sobre">Tema ${esc(t.numero)}</p><h1>${esc(t.titulo)}</h1><p>${h}/${t.lecciones.length} lecciones hechas, ${E.plural(T.length, 'pregunta', 'preguntas')}${P.length ? ` y ${E.plural(P.length, 'problema', 'problemas')}` : ''}.</p><div class="acciones izq">${botones}</div></div></section>${seguirTest(id)}
+    <div class="pestanas" role="navigation" aria-label="Partes del tema">${Object.entries(V).map(([k, [n, i]]) => `<a href="${base}${k === 'lecciones' ? '' : '/' + k}" ${k === y ? 'aria-current="page"' : ''}>${ico(i)}${n}</a>`).join('')}</div>${V[y][2]()}${y === 'leer' && botones ? `<div class="acciones izq">${botones}</div>` : ''}`;
+  E.mates(main); document.title = nom + ' · Estudio MII';
+}
+const CORTO = 15; // preguntas del test corto de un tema
+/* Seguir el test que se quedó a medias */
+function seguir(a) { const m = E.medias(a.id); if (!m) { location.replace(`#/${a.id}`); return; } E.test(main, a.id, { titulo: m.titulo, volver: m.volver, textoVolver: m.textoVolver, retomar: m }); }
 
 /* ---------- Noticias: leer, redactar y revisar ---------- */
 function noticias(a) {
@@ -240,16 +267,16 @@ function revision(a) {
 const noEsta = a => { main.innerHTML = `<div class="tarjeta vacia"><h2>Esta página no existe</h2><a class="btn" href="#/${a ? a.id : ''}">Ir al inicio</a></div>`; };
 
 /* ---------- Rutas ---------- */
-const V = { '': inicio, aprender: lecciones, leccion, temario, resumenes, definiciones, problemas, tarjetas, diferenciar, noticias, noticia, guia, test, practicar, examenes, simulacro, examen, progreso, buscar, revision,
+const V = { '': inicio, aprender: lecciones, leccion, tema, seguir, temario, resumenes, definiciones, problemas, tarjetas, diferenciar, noticias, noticia, guia, test, practicar, examenes, simulacro, examen, progreso, buscar, revision,
   problema: (a, x) => { const q = E.listas[a.id].find(y => y.id === x); q ? E.test(main, a.id, { titulo: 'Problema', preguntas: [q], volver: `#/${a.id}/problemas`, textoVolver: 'Volver a los problemas' }) : noEsta(a); },
   ejercicio: (a, x) => { const d = E.temas[a.id].flatMap(t => t.diferenciar).find(y => y.id === x); d ? E.clasificar(main, a.id, d, `#/${a.id}/diferenciar`) : noEsta(a); } };
 let turno = 0;
 async function ruta() {
-  E.alSalir?.(); E.alSalir = null; const yo = ++turno, [id, s = '', x, y] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  E.alSalir?.(); E.alSalir = null; const yo = ++turno, [id, s = '', x, y, z] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
   if (!id) { elegir(); return scrollTo(0, 0); }
   const a = E.asig(id); if (!a) { cabecera(null); return noEsta(); }
   cabecera(a, s); try { await E.cargar(id); } catch (e) { main.innerHTML = vacia(esc(e.message)); return; }
-  if (yo !== turno) return; scrollTo(0, 0); (V[s] || noEsta)(a, x, y);
+  if (yo !== turno) return; scrollTo(0, 0); (V[s] || noEsta)(a, x, y, z);
 }
 addEventListener('hashchange', ruta); ruta();
 })();

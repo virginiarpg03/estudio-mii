@@ -74,10 +74,11 @@ E.pregunta = (el, q, { examen = false, previa = null, teoria = true, alResponder
   if (f) { f.onsubmit = e => { e.preventDefault(); if (examen) return; const falta = cajas.find(c => !E.numeros(c.value).length); if (falta) falta.focus(); else cerrar(valores()); }; if (examen) cajas.forEach(c => c.oninput = () => alCambiar?.(valores())); }
 };
 
-/* Test de aprendizaje: corrige al momento y al final repite las falladas */
-E.test = (el, id, { titulo, preguntas, volver, textoVolver = 'Volver', alAcabar }) => {
-  if (!preguntas.length) { el.innerHTML = `<div class="tarjeta vacia"><h2>${esc(titulo)}</h2><p>No hay preguntas con esa selección.</p><a class="btn" href="${volver}">${esc(textoVolver)}</a></div>`; return; }
-  const cola = preguntas.map(q => ({ q, vez: 1 })); let k = 0, ok = 0; const falladas = []; const total = preguntas.length;
+/* Test de aprendizaje: corrige al momento y al final repite las falladas. Tras cada respuesta guarda por dónde vas; «retomar» es lo que devuelve E.medias() */
+E.test = (el, id, { titulo, preguntas, volver, textoVolver = 'Volver', alAcabar, retomar }) => {
+  if (!retomar && !preguntas.length) { el.innerHTML = `<div class="tarjeta vacia"><h2>${esc(titulo)}</h2><p>No hay preguntas con esa selección.</p><a class="btn" href="${volver}">${esc(textoVolver)}</a></div>`; return; }
+  const cola = retomar ? retomar.cola : preguntas.map(q => ({ q, vez: 1 })), falladas = retomar ? retomar.falladas : [], total = retomar ? retomar.total : preguntas.length; let k = retomar?.k || 0, ok = retomar?.ok || 0;
+  const apuntar = () => { if (total < 2) return; E.leer(id).medias = k + 1 < cola.length ? { titulo, volver, textoVolver, total, ok, k: k + 1, cola: cola.map(c => [c.q.id, c.vez]), falladas: falladas.map(q => q.id) } : null; E.guardar(id); };
   const paso = () => {
     if (k >= cola.length) return final();
     const { q, vez } = cola[k];
@@ -86,6 +87,7 @@ E.test = (el, id, { titulo, preguntas, volver, textoVolver = 'Volver', alAcabar 
     E.pregunta(el.querySelector('.preg'), q, { alResponder: bien => {
       E.responder(id, q, bien);
       if (vez === 1) { if (bien) ok++; else { falladas.push(q); cola.push({ q, vez: 2 }); } }
+      apuntar();
       const a = el.querySelector('.acciones'); a.innerHTML = `<button class="btn" data-sig>${k + 1 < cola.length ? 'Siguiente' : 'Ver resultado'}</button>`;
       const b = a.firstChild; b.onclick = () => { k++; paso(); scrollTo(0, 0); }; b.focus({ preventScroll: true });
     } });

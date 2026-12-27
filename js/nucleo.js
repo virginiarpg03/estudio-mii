@@ -54,7 +54,7 @@ E.cargar = id => E.cargadas[id] ??= (async () => {
 /* ---------- Progreso (se guarda en este navegador) ---------- */
 const CLAVE = 'estudio-mii:v1:', CAJAS = [0, 1, 3, 7, 16, 35];
 E.CAJAS = CAJAS;
-const vacio = () => ({ lec: {}, preg: {}, tarj: {}, dif: {}, exam: [], dia: {}, fecha: '', guard: {}, not: {}, sim: {} });
+const vacio = () => ({ lec: {}, preg: {}, tarj: {}, dif: {}, exam: [], dia: {}, fecha: '', guard: {}, not: {}, sim: {}, medias: null });
 const memoria = {};
 E.leer = id => { if (!memoria[id]) { try { memoria[id] = Object.assign(vacio(), JSON.parse(localStorage.getItem(CLAVE + id) || '{}')); } catch { memoria[id] = vacio(); } } return memoria[id]; };
 E.guardar = id => { try { localStorage.setItem(CLAVE + id, JSON.stringify(memoria[id])); } catch { E.avisoGuardado = true; } };
@@ -73,6 +73,10 @@ E.tarjeta = (id, c, nota) => { const p = E.leer(id), r = p.tarj[c.id] ??= { caja
 
 /* Preguntas marcadas para volver a ellas */
 E.marcar = (id, q) => { const g = E.leer(id).guard; if (g[q.id]) delete g[q.id]; else g[q.id] = E.hoy(); E.guardar(id); return !!g[q.id]; };
+
+/* Test a medias: se guarda el último que se dejó sin terminar. cola es [[id de pregunta, vez], …] y k, la siguiente por contestar */
+E.medias = id => { const m = E.leer(id).medias; if (!m) return null; const Q = new Map(E.listas[id].map(q => [q.id, q])); return m.cola.every(c => Q.has(c[0])) ? { ...m, cola: m.cola.map(([q, vez]) => ({ q: Q.get(q), vez })), falladas: m.falladas.map(q => Q.get(q)) } : null; };
+E.descartar = id => { E.leer(id).medias = null; E.guardar(id); };
 
 /* Dominio: una pregunta cuenta entera con dos aciertos seguidos y a medias con uno */
 E.nivel = (id, q) => Math.min(1, (E.leer(id).preg[q.id]?.racha || 0) / 2);
