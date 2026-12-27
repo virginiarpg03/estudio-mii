@@ -1,0 +1,11 @@
+trabajo/
+# Preguntas y ejercicios que no se pueden publicar
+datos/*/privado/
+*.pdf
+*.doc*
+*.ppt*
+*.xls*
+*.zip
+*.slx
+Thumbs.db
+.DS_Store
