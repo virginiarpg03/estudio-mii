@@ -51,7 +51,7 @@ const pestanas = s => a => `<h1>${s === 'aprender' ? 'Aprendizaje' : pest(a).fin
 /* ---------- Elegir asignatura ---------- */
 function elegir() {
   cabecera(null);
-  main.innerHTML = `<section class="portada"><img class="cupula" src="img/cupula.svg" alt="Dibujo de la cúpula de la Escuela" width="440" height="246"><p class="sobre">Estudio MII</p><h1>¿Qué asignatura quieres estudiar?</h1><p>Cada asignatura guarda su propio progreso.</p>
+  main.innerHTML = `<section class="portada"><img class="cupula" src="img/cupula.svg" alt="Dibujo de una cúpula con linterna y arcos" width="440" height="330"><p class="sobre">Estudio MII</p><h1>¿Qué asignatura quieres estudiar?</h1><p>Cada asignatura guarda su propio progreso.</p>
     <div class="lista-asig">${E.asignaturas.map(a => { const p = E.leer(a.id), f = p.fecha && p.fecha >= E.hoy() ? E.dias(E.hoy(), p.fecha) : null, h = Object.values(p.lec).filter(l => l.hecha).length; return `<a class="tarjeta asig" style="--c:${a.color}" href="#/${a.id}">${icono(a)}<span><b>${esc(a.nombre)}</b><span>${esc(a.descripcion)}</span>${a.enObras ? '<span class="chip">En obras: solo se ve aquí</span> ' : ''}${h ? `<span class="chip ok">${E.plural(h, 'lección hecha', 'lecciones hechas')}</span> ` : ''}${f != null ? `<span class="chip">Examen: ${f ? 'faltan ' + E.plural(f, 'día', 'días') : 'es hoy'}</span>` : ''}</span>${ico('flecha')}</a>`; }).join('') || vacia('Aún no hay asignaturas. Se añaden en datos/asignaturas.js.')}</div></section>`;
 }
 
