@@ -1312,6 +1312,6 @@ TEMA({
     { id: 'df-t3-x12', leccion: 't3-prestamos', paso: 't3-prestamos-paso-3', bloque: 'Pasivo y deuda', tipo: 'una', nivel: 3, correcta: 0, fuente: 'Pregunta propia', texto: 'El 1 de octubre una empresa recibe 72.000 € sin intereses. Los devuelve en 12 plazos trimestrales iguales, el primero el 1 de enero. ¿Cómo está la deuda a 31 de diciembre?',
       opciones: ['24.000 € a corto plazo y 48.000 € a largo', '6.000 € a corto plazo y 66.000 € a largo', '18.000 € a corto plazo y 54.000 € a largo', '72.000 € a largo plazo'],
       porque: ['', 'Cuenta solo el primer plazo. En los doce meses siguientes vencen cuatro.', 'Cuenta tres plazos: olvida enero u octubre.', 'Lo que vence en los doce meses siguientes va a corto.'],
-      explica: '<p>Cada plazo es de 6.000 €. En los doce meses siguientes vencen cuatro: enero, abril, julio y octubre. Son 24.000 €.</p>' }]
+      explica: '<p>Cada plazo es de 6.000 €. En los doce meses siguientes vencen cuatro: enero, abril, julio y octubre. Son 24.000 €.</p>' }].concat(DF_EXAMEN.t3)
 });
 })();

@@ -772,6 +772,6 @@ TEMA({
       explica: '<p>46.000 − 21.500 − 12.300 − 2.400 − 800 − 1.750 = 7.250 €. La amortización acumulada y los gastos anticipados están en el balance. Si las restas, te salen −2.850 €.</p>' },
     { id: 'df-t1-e7', leccion: 't1-valoracion-financiera', paso: 't1-valoracion-financiera-paso-3', bloque: 'Valoración financiera', tipo: 'num', nivel: 2, fuente: 'Pregunta propia', texto: 'Un préstamo de 60.000 € se devuelve de una vez dentro de un año pagando 63.000 €. El banco cobra 600 € de comisión al concederlo. ¿Cuál es su tipo de interés efectivo?',
       valor: 6.06, unidad: '%', tolAbs: 0.02, calc: () => 100 * (63000 / 59400 - 1),
-      explica: '<p>Se reciben 59.400 € y se devuelven 63.000 €: 63.000 / 59.400 − 1 = 6,06 %. Sin la comisión sería el 5 %.</p>' }]
+      explica: '<p>Se reciben 59.400 € y se devuelven 63.000 €: 63.000 / 59.400 − 1 = 6,06 %. Sin la comisión sería el 5 %.</p>' }].concat(DF_EXAMEN.t1)
 });
 })();

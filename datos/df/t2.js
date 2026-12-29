@@ -798,6 +798,6 @@ TEMA({
       explica: '<p>Coste de lo vendido: 7.500 €. Ventas: 7.500 × 1,40 = 10.500 €. Le deben 10.500 − 8.000 = 2.500 €. Si te salen 4.600 €, has aplicado el recargo a todo lo comprado.</p>' },
     { id: 'df-t2-e10', leccion: 't2-consumo', paso: 't2-step-variacion', bloque: 'Existencias y CMV', tipo: 'num', nivel: 2, fuente: 'Pregunta propia', texto: 'Un obrador empieza el año con 6.000 € de harina, compra 31.500 € y consume 34.000 €. ¿Cuánta harina le queda?',
       valor: 3500, unidad: '€', calc: () => 6000 + 31500 - 34000,
-      explica: '<p>6.000 + 31.500 − 34.000 = 3.500 €. Ha consumido más de lo que ha comprado, así que el almacén baja.</p>' }]
+      explica: '<p>6.000 + 31.500 − 34.000 = 3.500 €. Ha consumido más de lo que ha comprado, así que el almacén baja.</p>' }].concat(DF_EXAMEN.t2)
 });
 })();
