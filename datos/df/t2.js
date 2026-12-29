@@ -20,6 +20,7 @@ TEMA({
         <div class="esquema"><div class="tono-a"><b>Balance</b><strong>Una foto</strong><p>Importes que existen en la fecha de cierre.</p></div><div class="tono-n"><b>PyG</b><strong>Una película</strong><p>Actividad acumulada durante el ejercicio.</p></div><div class="tono-c"><b>Caja</b><strong>Otro calendario</strong><p>Entradas y salidas, que pueden ocurrir antes o después.</p></div></div>
         <p>La cuenta de pérdidas y ganancias recoge los ingresos y gastos que corresponden a un periodo. Si los ingresos superan los gastos, existe beneficio; si ocurre lo contrario, hay pérdida. El resultado se incorpora al patrimonio neto del balance, pero no coincide necesariamente con el aumento de bancos. La PyG explica una corriente de actividad; el balance muestra los saldos existentes en una fecha.</p>
         <p>Para resolver una operación, separa tres preguntas: ¿qué se ha generado o consumido?, ¿ha entrado o salido dinero?, ¿queda algún derecho u obligación al cierre? Una venta a crédito afecta al resultado aunque todavía no haya cobro. Un préstamo recibido aumenta la tesorería y la deuda, sin generar un ingreso. Por eso, la cifra de negocios, el beneficio y el efectivo disponible son magnitudes diferentes que deben conectarse, no sustituirse unas por otras.</p>
+        <p>El resultado se calcula con lo devengado, no con lo cobrado:</p>
         <p class="formula"><span>Resultado del periodo = ingresos devengados − gastos devengados</span></p>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
         <p>Una empresa reconoce ingresos de 60.000 € y gastos de 45.000 €. Su resultado es 15.000 €, aunque parte de las ventas siga pendiente de cobro. Para conocer el cambio de caja necesitas los cobros y pagos, además de las inversiones y la financiación.</p>
@@ -40,7 +41,7 @@ TEMA({
         <p>El resultado financiero recoge rendimientos y costes de financiación o inversión financiera, además de otras partidas financieras que procedan. La clasificación depende de la naturaleza económica de la partida. Un dividendo recibido de una inversión es ingreso financiero; el dividendo que la empresa reparte a sus propios socios es distribución de patrimonio, no gasto. Clasificar bien evita atribuir a la actividad comercial una mejora que procede de la financiación o de una operación puntual.</p>
         <table><thead><tr><th>Bloque</th><th>Ejemplos</th></tr></thead><tbody><tr><td>Explotación</td><td>Ventas, consumo, personal, alquileres, amortización</td></tr><tr><td>Financiero</td><td>Intereses, dividendos recibidos y otros resultados financieros</td></tr><tr><td>Distribución a socios</td><td>Dividendos pagados: fuera de la PyG</td></tr></tbody></table>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
-        <p>Una sociedad comercial obtiene 100.000 € de ventas, 2.000 € de comisiones accesorias y 1.500 € de dividendos de sus inversiones. Las dos primeras partidas son de explotación; los dividendos recibidos son financieros. La cifra de negocios no se obtiene sumando automáticamente cualquier ingreso.</p>`,
+        <p>Una papelería obtiene 86.000 € de ventas, 2.600 € de comisiones accesorias y 900 € de dividendos de sus inversiones. Las dos primeras partidas son de explotación; los dividendos recibidos son financieros. La cifra de negocios no se obtiene sumando automáticamente cualquier ingreso.</p>`,
         confusion: 'Los dividendos recibidos y los dividendos pagados no tienen el mismo tratamiento.',
         comprueba: [
           { id: 'df-t2-check-mapa-3', tipo: 'una', correcta: 1,
@@ -85,7 +86,7 @@ TEMA({
         <p>Cuando finalmente se cobra, se sustituye un activo por otro: aumenta bancos y disminuye clientes o deudores. La segunda operación no vuelve a generar ingreso. Para comprobarlo, sigue la historia de una misma venta desde su prestación hasta el cobro, evitando contarla dos veces. En el análisis de una empresa inmobiliaria, una preventa, la entrega reconocida como ingreso y el calendario de cobros tampoco son hechos equivalentes: cada línea de negocio debe leerse según cuándo cumple su actividad.</p>
         <p class="formula"><span>Servicio prestado a crédito → ingreso + derecho de cobro</span></p>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
-        <p>En mayo se termina un proyecto de 5.700 € que se cobrará en junio. Mayo registra ingreso y cliente por 5.700 €. En junio, al cobrar, aumenta bancos y disminuye el cliente; ese cobro no es ingreso nuevo de junio.</p>`,
+        <p>En mayo se termina la web de un cliente por 3.850 €, que se cobrará en junio. Mayo registra ingreso y cliente por 3.850 €. En junio, al cobrar, aumenta bancos y disminuye el cliente; ese cobro no es ingreso nuevo de junio.</p>`,
         confusion: 'La fecha del extracto bancario no decide por sí sola el ejercicio del ingreso.',
         comprueba: [
           { id: 'df-t2-check-ing-1', tipo: 'una', correcta: 0,
@@ -98,11 +99,11 @@ TEMA({
             explica: '<p>Se transforma el derecho de cobro en efectivo. El ingreso ya se registró al prestar el servicio.</p>' }] },
       { id: 't2-step-anticipado', titulo: 'Cobrar por un servicio que todavía debes prestar', montar: DF.relojes(1), html: r`
         <p>Un cobro anterior a la prestación no significa que el ingreso ya se haya ganado. La empresa ha recibido dinero y mantiene una obligación: prestar el servicio pendiente o cumplir las condiciones del contrato. En la periodificación didáctica del tema esa obligación se representa mediante la cuenta 485, Ingresos anticipados. Conforme se presta el servicio, se reduce el pasivo y se reconoce el ingreso que corresponde.</p>
-        <p>Si el servicio cubre varios meses de igual valor, divide el importe total entre los meses del contrato y cuenta los que pertenecen a cada ejercicio. El saldo final de ingresos anticipados representa la parte que queda por prestar, no una reserva ni un gasto. Puede registrarse primero todo como anticipo o ajustar un ingreso inicialmente reconocido: lo importante es que el cierre deje el ingreso devengado y el pasivo pendiente correctos. El material imprime 585 en una diapositiva; la cuenta de periodificación utilizada es 485.</p>
+        <p>Si el servicio cubre varios meses de igual valor, divide el importe total entre los meses del contrato y cuenta los que pertenecen a cada ejercicio. El saldo final de ingresos anticipados representa la parte que queda por prestar, no una reserva ni un gasto. Puede registrarse primero todo como anticipo o ajustar un ingreso inicialmente reconocido: lo importante es que el cierre deje el ingreso devengado y el pasivo pendiente correctos.</p>
         <p class="formula"><span>Ingreso del periodo = cobro anticipado × parte del servicio ya prestada</span></p>
-        <table><thead><tr><th>Magnitud del alquiler de 9.000 €</th><th>Año 1</th><th>Año 2</th></tr></thead><tbody><tr><td>Cobro</td><td>9.000 €</td><td>0 €</td></tr><tr><td>Ingreso</td><td>3.000 €</td><td>6.000 €</td></tr><tr><td>Anticipo pendiente al cierre</td><td>6.000 €</td><td>0 €</td></tr></tbody></table>
+        <table><thead><tr><th>Magnitud del alquiler de 6.000 €</th><th>Año 1</th><th>Año 2</th></tr></thead><tbody><tr><td>Cobro</td><td>6.000 €</td><td>0 €</td></tr><tr><td>Ingreso</td><td>2.400 €</td><td>3.600 €</td></tr><tr><td>Anticipo pendiente al cierre</td><td>3.600 €</td><td>0 €</td></tr></tbody></table>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
-        <p>El 1 de diciembre se cobran 9.000 € por diciembre, enero y febrero, a 3.000 €/mes. En el año 1 hay cobro de 9.000 €, ingreso de 3.000 € y pasivo final de 6.000 €. En el año 2 se reconocerán los 6.000 € restantes, sin nuevo cobro por ese contrato.</p>`,
+        <p>El 1 de noviembre se cobran 6.000 € por cinco meses, de noviembre a marzo, a 1.200 €/mes. En el año 1 hay cobro de 6.000 €, ingreso de 2.400 € y pasivo final de 3.600 €. En el año 2 se reconocerán los 3.600 € restantes, sin nuevo cobro por ese contrato.</p>`,
         confusion: 'La cuenta 485 es pasivo: representa prestación pendiente, no patrimonio neto.',
         comprueba: [
           { id: 'df-t2-check-ing-3', tipo: 'una', correcta: 2,
@@ -147,7 +148,7 @@ TEMA({
         <p>El salario neto es el bruto menos la cuota del trabajador a la Seguridad Social y las retenciones de IRPF, si no hay otras deducciones. La cuota empresarial de Seguridad Social es un gasto adicional de la empresa, no una deducción del salario bruto del trabajador.</p>
         <p class="formula"><span>Deuda final = deuda inicial + gasto devengado − pagos</span></p>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
-        <p>En mayo se pagan 8.000 € por trabajo de abril y 15.000 € por trabajo de mayo; en junio se pagan otros 9.000 € del trabajo de mayo. Gasto salarial de mayo: 24.000 €. Pagos de mayo: 23.000 €. Deuda por mayo al cierre: 9.000 €.</p>`,
+        <p>En abril se pagan 5.200 € por trabajo de marzo y 11.400 € por trabajo de abril; en mayo se pagan otros 6.300 € del trabajo de abril. Gasto salarial de abril: 17.700 €. Pagos de abril: 16.600 €. Deuda por abril al cierre del mes: 6.300 €.</p>`,
         confusion: 'Pagar una factura antigua no hace que el gasto pertenezca al mes del pago.',
         comprueba: [
           { id: 'df-t2-check-gas-1', tipo: 'una', correcta: 3,
@@ -161,11 +162,11 @@ TEMA({
       { id: 't2-step-intereses', titulo: 'Principal e intereses: dos componentes distintos', montar: DF.intereses, html: r`
         <div class="esquema"><div class="tono-c"><b>Cuota pagada</b><strong>Separar</strong><p>Puede contener devolución de capital e intereses.</p></div><div class="tono-p"><b>Principal</b><strong>Balance</strong><p>Reduce la deuda: no es gasto financiero.</p></div><div class="tono-g"><b>Intereses</b><strong>PyG</strong><p>Gasto por financiación y tiempo, según devengo.</p></div></div>
         <p>El principal de un préstamo es el importe de financiación pendiente de devolver. Recibirlo o devolverlo modifica la deuda y la tesorería, pero no constituye ingreso ni gasto. Los intereses son el coste de utilizar esa financiación y sí se reconocen como gasto financiero conforme transcurre el tiempo, aunque el banco los cobre en una fecha posterior.</p>
-        <p>En los ejercicios con interés simple y reparto mensual, utiliza el principal, el tipo anual y la fracción de año devengada. Antes de aplicar una cifra mensual, comprueba si el enunciado dice interés anual, trimestral o total del contrato. El saldo de intereses devengados pendientes es pasivo, separado del principal. Si se trata de una deuda bancaria, la referencia didáctica es 527; 547 se refiere a intereses a cobrar de créditos y no sirve para una deuda de intereses. Sigue el dato del enunciado: en un ejercicio el Excel cambia indebidamente los 300 € trimestrales del PDF.</p>
+        <p>En los ejercicios con interés simple y reparto mensual, utiliza el principal, el tipo anual y la fracción de año devengada. Antes de aplicar una cifra mensual, comprueba si el enunciado dice interés anual, trimestral o total del contrato. El saldo de intereses devengados pendientes es pasivo, separado del principal. Si se trata de una deuda bancaria, la referencia didáctica es 527; 547 se refiere a intereses a cobrar de créditos y no sirve para una deuda de intereses. Si el enunciado da el interés por trimestre, divídelo entre tres para tener el de un mes.</p>
         <p>Si la empresa es quien concede el préstamo, los intereses devengados son un ingreso financiero. Mientras estén pendientes de cobro generan un derecho en el activo, sin aumentar todavía el efectivo.</p>
         <p class="formula"><span>Interés simple del periodo = principal × tipo anual × meses / 12</span></p>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
-        <p>Préstamo de 4.000 € desde el 30 de noviembre, a tres meses y al 9 % anual: diciembre devenga 30 €. Enero y febrero devengan otros 60 €. Al vencimiento se pagan 90 € de intereses y 4.000 € de principal; solo los 90 son gasto financiero del contrato.</p>`,
+        <p>Préstamo de 6.000 € desde el 31 de octubre, a seis meses y al 8 % anual: cada mes devenga 40 €. Noviembre y diciembre suman 80 €; de enero a abril, otros 160 €. Al vencimiento se pagan 240 € de intereses y 6.000 € de principal; solo los 240 son gasto financiero del contrato.</p>`,
         confusion: 'No conviertas el pago del principal en un gasto financiero.',
         comprueba: [
           { id: 'df-t2-check-gas-3', tipo: 'una', correcta: 1,
@@ -181,8 +182,8 @@ TEMA({
         <p>El cálculo exige una línea temporal. Identifica la fecha inicial, la duración total y los meses que corresponden al ejercicio que se está cerrando. Si el servicio tiene valor uniforme, reparte proporcionalmente; si el enunciado no permite esa hipótesis, explica la información que falta. Al cierre distingue tres cifras: el pago total realizado, el gasto del ejercicio y el anticipo pendiente. Para intereses anticipados existen referencias específicas como 567 y 568; no confundas esas periodificaciones financieras con la cuenta 480 de un seguro.</p>
         <p class="formula"><span>Gasto uniforme = importe total × meses consumidos / meses cubiertos</span></p>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
-        <p>Seguro de 18.000 € pagado el 1 de marzo por doce meses: coste mensual de 1.500 €. De marzo a diciembre se consumen diez meses, por lo que el gasto es 15.000 € y el anticipo final es 3.000 €. El pago fue 18.000 €.</p>`,
-        confusion: 'Contar meses bien importa más que recordar una cuenta: marzo a diciembre son diez meses.',
+        <p>Seguro de 4.800 € pagado el 1 de junio por doce meses: coste mensual de 400 €. De junio a diciembre se consumen siete meses, por lo que el gasto es 2.800 € y el anticipo final es 2.000 €. El pago fue 4.800 €.</p>`,
+        confusion: 'Contar meses bien importa más que recordar una cuenta: junio a diciembre son siete meses.',
         comprueba: [
           { id: 'df-t2-check-gas-5', tipo: 'una', correcta: 3,
             texto: 'Un seguro anual de 2.400 € empieza el 1 de octubre. ¿Qué gasto y qué anticipo corresponden al cierre de diciembre?',
@@ -208,9 +209,10 @@ TEMA({
         <p>Las existencias son recursos que todavía pueden generar ingresos futuros. Comprar mercancía no significa haberla consumido toda: una parte puede seguir en el almacén al cierre. El coste de ventas o consumo del periodo se obtiene sumando lo que había al inicio y las compras netas, y restando lo que queda. Todas las cantidades deben estar valoradas con criterios coherentes y expresadas en euros para aplicar la fórmula.</p>
         <p>Las compras netas descuentan devoluciones y descuentos pertinentes e incluyen los costes atribuibles que indique el ejercicio, como el transporte necesario de adquisición. Las ventas netas también descuentan devoluciones o rappels correspondientes. El margen bruto compara ventas netas con el coste de lo vendido: no compara necesariamente cobros de clientes con pagos a proveedores. Antes de calcular, separa unidades físicas, precio de compra y precio de venta; usar el precio de venta para valorar el almacén convertiría una expectativa de beneficio en un activo contabilizado incorrectamente.</p>
         <p>Si el margen bruto se expresa como porcentaje de ventas, CMV = ventas × (1 − margen) y EF = EI + compras netas − CMV. Si un ejercicio pide una estimación por el método minorista, convierte el stock valorado a precio de venta en coste con la proporción coste/venta de la mercancía disponible; es una estimación bajo las hipótesis del enunciado.</p>
+        <p>El coste de lo vendido y el margen se calculan así:</p>
         <p class="formula"><span>CMV = Ei + compras netas − Ef</span><span>Margen bruto = ventas netas − CMV</span></p>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
-        <p>EI de 10.000 €, compras de 73.000 €, devoluciones de compras de 2.000 € y rappels de 1.000 €: compras netas 70.000 €. Con EF de 12.000 €, CMV = 68.000 €. Si las ventas netas son 100.000 €, el margen bruto es 32.000 €.</p>`,
+        <p>EI de 14.000 €, compras de 58.500 €, devoluciones de compras de 1.700 € y rappels de 800 €: compras netas 56.000 €. Con EF de 9.000 €, CMV = 61.000 €. Si las ventas netas son 92.000 €, el margen bruto es 31.000 €.</p>`,
         confusion: 'El precio de venta sirve para los ingresos, no para valorar directamente las existencias al coste.',
         comprueba: [
           { id: 'df-t2-check-stock-1', tipo: 'una', correcta: 2,
@@ -224,12 +226,12 @@ TEMA({
       { id: 't2-step-sistemas', titulo: 'Periódico y perpetuo: distinto momento, mismo objetivo', html: r`
         <div class="esquema"><div><b>Periódico</b><strong>Ajuste al cierre</strong><p>Calcula el consumo al cierre con el inventario final.</p></div><div><b>Permanente</b><strong>Seguimiento</strong><p>Actualiza inventario y coste con cada salida.</p></div><div><b>Misma conciliación</b><strong>Comprobar</strong><p>Coste disponible = coste vendido + stock final, salvo ajustes.</p></div></div>
         <p>En el inventario perpetuo se mantiene actualizado el almacén: al comprar aumenta existencias y, al vender, se registra tanto el ingreso a precio de venta como la salida del stock a coste. En el periódico se registran compras y ventas durante el periodo, y el inventario se regulariza al cierre a partir del recuento y valoración final. Son procedimientos de registro distintos que deben producir un consumo y resultado equivalentes si se aplican la misma asignación de costes y los mismos ajustes a los mismos datos. No confundas esta equivalencia de registro con comparar PMP periódico y PMP móvil: pueden asignar costes diferentes cuando hay compras y ventas intercaladas.</p>
-        <p>En el procedimiento periódico del PGC se distinguen compras, cuenta 600, y variación de existencias, cuenta 610. Al cerrar se elimina el inventario inicial y se incorpora el final. El material emplea también 600 como etiqueta didáctica de consumo en un ejemplo perpetuo: no traslades esa simplificación mezclando procedimientos. Si reconoces el coste en cada venta y después vuelves a reconocerlo íntegro mediante la regularización, duplicarás el gasto. Identifica el sistema antes de formular los asientos y comprueba el inventario final.</p>
+        <p>En el procedimiento periódico del PGC se distinguen compras, cuenta 600, y variación de existencias, cuenta 610. Al cerrar se elimina el inventario inicial y se incorpora el final. En el sistema perpetuo el coste se reconoce con cada venta, así que no hace falta esa regularización. Si reconoces el coste en cada venta y después vuelves a reconocerlo íntegro mediante la regularización, duplicarás el gasto. Identifica el sistema antes de formular los asientos y comprueba el inventario final.</p>
         <p class="formula"><span>Mismo objetivo: medir el consumo. Distinto momento de registro</span></p>
         <table><thead><tr><th>Operación</th><th>Perpetuo</th><th>Periódico</th></tr></thead><tbody><tr><td>Compra</td><td>Aumenta existencias</td><td>Se registra en compras</td></tr><tr><td>Venta</td><td>Ingreso y salida a coste</td><td>Ingreso; coste mediante ajuste final</td></tr><tr><td>Almacén</td><td>Actualizado continuamente</td><td>Se regulariza al cierre</td></tr></tbody></table>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
-        <p>Se compran 100 unidades a 30 € y se venden 10 a 50 €. Las ventas son 500 €, el coste vendido es 300 € y quedan 2.700 € de stock. En periódico, si EI = 0, el gasto neto se obtiene con compras 3.000 menos aumento de existencias 2.700.</p>
-        ${GRAF.partido('Compras de 3.000 €: en qué acaban', [['Vendido (gasto)', 300, 'g'], ['En el almacén (activo)', 2700, 'a']], { u: '€' })}`,
+        <p>Se compran 80 unidades a 25 € y se venden 15 a 42 €. Las ventas son 630 €, el coste vendido es 375 € y quedan 1.625 € de stock. En periódico, si EI = 0, el gasto neto se obtiene con compras 2.000 menos aumento de existencias 1.625.</p>
+        ${GRAF.partido('Compras de 2.000 €: en qué acaban', [['Vendido (gasto)', 375, 'g'], ['En el almacén (activo)', 1625, 'a']], { u: '€' })}`,
         confusion: 'No registres dos veces el coste de ventas por combinar perpetuo y periódico.',
         comprueba: [
           { id: 'df-t2-check-stock-3', tipo: 'una', correcta: 0,
@@ -237,16 +239,16 @@ TEMA({
             opciones: ['La salida del almacén por el coste de las unidades vendidas.', 'La entrada de almacén por el precio de venta.', 'Un segundo ingreso por el coste de compra.', 'Solo una obligación con los socios.'],
             explica: '<p>El perpetuo actualiza el almacén con cada salida y reconoce el coste económico de lo vendido.</p>' },
           { id: 'df-t2-check-stock-4', tipo: 'una', correcta: 3,
-            texto: 'Con EI cero, compras de 3.000 € y EF de 2.700 €, ¿qué gasto neto deja el sistema periódico?',
-            opciones: ['3.000 €.', '2.700 €.', '5.700 €.', '300 €.'],
-            explica: '<p>Las compras se ajustan por la mercancía no consumida: 0 + 3.000 − 2.700 = 300 €.</p>' }] },
+            texto: 'Con EI cero, compras de 4.600 € y EF de 3.900 €, ¿qué gasto neto deja el sistema periódico?',
+            opciones: ['4.600 €.', '3.900 €.', '8.500 €.', '700 €.'],
+            explica: '<p>Las compras se ajustan por la mercancía no consumida: 0 + 4.600 − 3.900 = 700 €.</p>' }] },
       { id: 't2-step-variacion', titulo: 'La variación de existencias: nombra siempre el signo', montar: DF.variacion, html: r`
         <div class="esquema"><div class="tono-x"><b>Definición usada</b><strong>El signo importa</strong><p>Variación = Ef − Ei.</p></div><div class="tono-n"><b>Si aumenta stock</b><strong>CMV ↓</strong><p>Con compras iguales, queda más y se consume menos.</p></div><div class="tono-g"><b>Si disminuye stock</b><strong>CMV ↑</strong><p>Con compras iguales, se consume también stock inicial.</p></div></div>
-        <p>El signo depende de cómo se haya definido la variación. Si se presenta como gasto, se utiliza EI menos EF y se suma a compras para calcular consumo. Si se presenta como ajuste positivo al margen, se utiliza EF menos EI. Las dos expresiones son equivalentes, pero no puedes cambiar el nombre de una y conservar el signo de la otra. El ejemplo del material que suma 300 al margen corresponde a EF menos EI, aunque una etiqueta diga lo contrario.</p>
+        <p>El signo depende de cómo se haya definido la variación. Si se presenta como gasto, se utiliza EI menos EF y se suma a compras para calcular consumo. Si se presenta como ajuste positivo al margen, se utiliza EF menos EI. Las dos expresiones son equivalentes, pero no puedes cambiar el nombre de una y conservar el signo de la otra. Si el almacén crece 700 €, esos 700 € suman al margen: es EF menos EI.</p>
         <p>Si el almacén aumenta, el consumo es inferior a las compras del periodo porque una parte queda sin vender. Si el almacén disminuye, se consume también stock anterior y el consumo supera las compras. Este razonamiento permite detectar errores antes de hacer asientos. En registro periódico, un inventario final sobrevalorado reduce indebidamente el gasto y aumenta el beneficio. Si el error se arrastra como inventario inicial del año siguiente, sin corrección, produce el efecto contrario sobre ese siguiente resultado; no se trata de una regla para ocultar errores materiales.</p>
         <p class="formula"><span>Consumo = compras + (Ei − Ef)</span><span>Margen = ventas − compras + (Ef − Ei)</span></p>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
-        <p>Ventas 9.000 €, compras 5.400 € y aumento de existencias de 300 €: consumo 5.100 € y margen 3.900 €. El +300 que mejora el margen significa EF − EI.</p>`,
+        <p>Ventas 14.200 €, compras 8.600 € y aumento de existencias de 700 €: consumo 7.900 € y margen 6.300 €. El +700 que mejora el margen significa EF − EI.</p>`,
         confusion: 'No memorices que «variación positiva siempre aumenta el gasto»: primero mira su definición.',
         comprueba: [
           { id: 'df-t2-check-stock-5', tipo: 'una', correcta: 2,
@@ -266,7 +268,7 @@ TEMA({
         'PMP pondera cada precio por sus unidades.',
         'CMV más EF debe reconciliar con el coste disponible.',
         'Sistema de registro, asignación de costes y deterioro son decisiones distintas.',
-        'LIFO se estudia solo como contraste conceptual de la fuente.'],
+        'LIFO se estudia solo para comparar: el PGC no lo admite.'],
       pasos: [
       { id: 't2-step-fifo', titulo: 'FIFO: salen primero los costes más antiguos', montar: DF.existencias(0), html: r`
         <p>Cuando se compran unidades intercambiables a precios distintos, hay que repartir el coste disponible entre lo vendido y lo que queda. FIFO asigna a las primeras salidas los costes de las entradas más antiguas. Las existencias finales conservan, por tanto, los costes de las compras más recientes. Es una asignación contable de costes: no exige demostrar que cada unidad física salió exactamente en ese orden.</p>
@@ -286,7 +288,7 @@ TEMA({
             explica: '<p>Quedan cuatro de las cinco unidades del lote más reciente. CMV 130 + EF 120 = coste disponible 250.</p>' }] },
       { id: 't2-step-pmp', titulo: 'PMP y las tres decisiones de inventario', montar: DF.existencias(1), html: r`
         <p>El precio medio ponderado divide el coste total disponible entre el número de unidades disponibles. Debes ponderar por cantidades: la media simple de dos precios solo coincide si cada uno corresponde al mismo número de unidades. En PMP periódico se calcula la media del periodo; en PMP móvil se actualiza al incorporar nuevas entradas. Usa el procedimiento que establezca el ejercicio y evita redondear prematuramente el coste unitario.</p>
-        <p>No mezcles tres decisiones: el sistema periódico o perpetuo determina cuándo se registra el consumo; FIFO o PMP decide qué coste se asigna a la salida; la prueba de deterioro revisa si el stock final puede recuperarse por el importe contabilizado. El material presenta LIFO solo para comparación conceptual y recuerda que no está permitido por el PGC. Una media o FIFO correctamente aplicados pueden dar resultados distintos sin que ninguno sea un error: cambia la distribución del coste entre el gasto del periodo y el activo final.</p>
+        <p>No mezcles tres decisiones: el sistema periódico o perpetuo determina cuándo se registra el consumo; FIFO o PMP decide qué coste se asigna a la salida; la prueba de deterioro revisa si el stock final puede recuperarse por el importe contabilizado. LIFO se ve solo para comparar, porque el PGC no lo permite. Una media o FIFO correctamente aplicados pueden dar resultados distintos sin que ninguno sea un error: cambia la distribución del coste entre el gasto del periodo y el activo final.</p>
         <p>La identificación específica conserva el coste individual de cada unidad identificable: se valora lo que queda y CMV = coste disponible − existencias finales. Como comparación teórica, LIFO asigna primero a las salidas los costes de las últimas entradas y deja los más antiguos en el almacén; no se admite en el PGC.</p>
         \[ PMP = \frac{\text{coste total disponible}}{\text{unidades disponibles}} \]
         <table><thead><tr><th>Decisión</th><th>Pregunta</th></tr></thead><tbody><tr><td>Sistema periódico/perpetuo</td><td>¿Cuándo registro el coste vendido?</td></tr><tr><td>FIFO/PMP</td><td>¿Qué coste asigno a las salidas?</td></tr><tr><td>Deterioro</td><td>¿Es recuperable el valor final?</td></tr></tbody></table>
@@ -334,9 +336,9 @@ TEMA({
         <p>El método lineal reparte la base de manera uniforme por años. La suma de dígitos decrecientes reconoce cuotas mayores al inicio: para n años, la suma de dígitos es n(n + 1)/2 y los coeficientes bajan de n hasta 1. El método por unidades producidas u horas distribuye la base según el uso del periodo respecto al uso total previsto. Cada método debe representar el patrón de consumo que se está modelizando.</p>
         <p>Son alternativas para un mismo activo, no gastos que se sumen. Con la misma base y sin cambios posteriores, todos terminan amortizando el mismo total; lo que cambia es cuándo se lleva a resultados. Un método acelerado reduce más el beneficio inicial, pero deja menos gasto para ejercicios posteriores. Al comprobar una tabla, suma las cuotas y verifica el valor contable de cada cierre. En producción, revisa que las unidades de cada año y las totales previstas sean coherentes; una cifra de ventas no sustituye automáticamente las unidades de uso.</p>
         \[ \text{Cuota por uso} = (\text{coste} - \text{residual})\,\frac{\text{uso del periodo}}{\text{uso total}} \]<p>El uso total es el esperado en toda la vida del activo.</p>
-        <table><thead><tr><th>Año</th><th>Cuota lineal de base 1.000</th><th>Cuota por dígitos decrecientes</th></tr></thead><tbody><tr><td>1</td><td>250 €</td><td>400 €</td></tr><tr><td>2</td><td>250 €</td><td>300 €</td></tr><tr><td>3</td><td>250 €</td><td>200 €</td></tr><tr><td>4</td><td>250 €</td><td>100 €</td></tr></tbody></table>
+        <table><thead><tr><th>Año</th><th>Cuota lineal de base 1.500</th><th>Cuota por dígitos decrecientes</th></tr></thead><tbody><tr><td>1</td><td>300 €</td><td>500 €</td></tr><tr><td>2</td><td>300 €</td><td>400 €</td></tr><tr><td>3</td><td>300 €</td><td>300 €</td></tr><tr><td>4</td><td>300 €</td><td>200 €</td></tr><tr><td>5</td><td>300 €</td><td>100 €</td></tr></tbody></table>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
-        <p>Activo de 1.000 €, residual cero y cuatro años: lineal 250 cada año; dígitos decrecientes 400, 300, 200 y 100. Si se prevén 1.000 unidades de producción y el primer año se producen 300, el gasto por uso es 300 €.</p>`,
+        <p>Activo de 1.500 €, residual cero y cinco años: lineal 300 cada año; dígitos decrecientes 500, 400, 300, 200 y 100. Si se prevén 3.000 horas de uso y el primer año se usa 750, el gasto por uso es 1.500 × 750 / 3.000 = 375 €.</p>`,
         confusion: 'No sumes cuota lineal, acelerada y por uso: resuelven escenarios alternativos.',
         comprueba: [
           { id: 'df-t2-check-am-3', tipo: 'una', correcta: 2,
@@ -352,7 +354,7 @@ TEMA({
         <p>El tema explica tres funciones de la amortización: contable, reflejar consumo; económica, incorporarlo a los costes; y financiera, favorecer retención de recursos si la actividad los genera y cobra. Esa última función no significa que contabilizar una cuota fabrique efectivo o separe dinero en una cuenta bancaria. El pago de la inversión pudo ocurrir antes, a plazos o mediante financiación. Si ves beneficio distinto del movimiento de caja, la amortización puede explicar parte de la diferencia, pero también hay clientes, proveedores, anticipos, inversiones y deuda.</p>
         <p class="formula"><span>Valor contable = coste − amortización acumulada − deterioro acumulado</span></p>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
-        <p>Un avión cuesta 240.000 € y acumula 36.000 € de amortización, sin deterioro. Su valor contable es 204.000 €. Con cuota anual lineal de 12.000 € constante, esa acumulada equivale a tres años de uso bajo la hipótesis del ejercicio.</p>`,
+        <p>Un barco turístico cuesta 320.000 € y acumula 64.000 € de amortización, sin deterioro. Su valor contable es 256.000 €. Si la cuota lineal ha sido siempre de 16.000 € al año, esa acumulada equivale a cuatro años de uso.</p>`,
         confusion: 'Llevar de nuevo toda la acumulada al gasto del año duplicaría cuotas de ejercicios anteriores.',
         comprueba: [
           { id: 'df-t2-check-am-5', tipo: 'una', correcta: 0,
@@ -374,26 +376,27 @@ TEMA({
         'Una provisión es pasivo; el deterioro corrige activo.',
         'Retener beneficio o registrar un gasto sin pago no prueba que haya caja.'],
       pasos: [
-      { id: 't2-step-deterioro-stock', titulo: 'Cuando el stock no recupera su coste', montar: DF.vnr(6000, 6000, 500, 8000), html: r`
-        <div class="esquema"><div class="tono-a"><b>Coste de stock</b><strong>1.000 €</strong><p>Importe previo al deterioro del ejemplo.</p></div><div class="tono-n"><b>VNR</b><strong>800 €</strong><p>Venta estimada menos costes pendientes de terminar y vender.</p></div><div class="tono-g"><b>Deterioro</b><strong>200 €</strong><p>Pérdida de 200 en PyG y reducción del activo neto.</p></div></div>
+      { id: 't2-step-deterioro-stock', titulo: 'Cuando el stock no recupera su coste', montar: DF.vnr(7400, 7000, 400, 8000), html: r`
+        <div class="esquema"><div class="tono-a"><b>Coste de stock</b><strong>900 €</strong><p>Importe previo al deterioro del ejemplo.</p></div><div class="tono-n"><b>VNR</b><strong>750 €</strong><p>Venta estimada menos costes pendientes de terminar y vender.</p></div><div class="tono-g"><b>Deterioro</b><strong>150 €</strong><p>Pérdida de 150 en PyG y reducción del activo neto.</p></div></div>
         <p>Además de repartir costes entre ventas y almacén, al cierre hay que revisar el valor recuperable de las existencias. La referencia general del tema es el valor neto realizable: importe estimado que puede obtenerse por la venta, descontando los costes necesarios para terminar y vender cuando correspondan. Si ese importe queda por debajo del coste contabilizado, la diferencia exige una corrección por deterioro.</p>
-        <p>La pérdida reduce el resultado y el valor neto del activo, sin producir por su registro un pago de tesorería. No cambia la fórmula histórica de asignación FIFO o PMP: es una revisión adicional del valor final. Si desaparecen las causas, una reversión puede aumentar el resultado dentro de los límites aplicables; no es una autorización para revalorizar el stock libremente. La diapositiva con el signo contrario contiene una errata: que el valor recuperable sea mayor que el coste no es la situación que obliga a reconocer esta pérdida.</p>
+        <p>La pérdida reduce el resultado y el valor neto del activo, sin producir por su registro un pago de tesorería. No cambia la fórmula histórica de asignación FIFO o PMP: es una revisión adicional del valor final. Si desaparecen las causas, una reversión puede aumentar el resultado dentro de los límites aplicables; no es una autorización para revalorizar el stock libremente. Si el valor recuperable es mayor que el coste, no hay pérdida que reconocer.</p>
+        <p>La pérdida es lo que falta para recuperar el coste:</p>
         <p class="formula"><span>Deterioro de existencias = máximo entre 0 y (coste − valor neto realizable)</span></p>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
-        <p>Existencias con coste de 6.000 € y VNR de 5.500 €: deterioro de 500 €. El balance muestra valor neto de 5.500 € y la PyG reconoce gasto de 500 €, aunque no se venda ni se pague nada en ese momento.</p>`,
+        <p>Existencias con coste de 7.400 € y VNR de 6.600 €: deterioro de 800 €. El balance muestra valor neto de 6.600 € y la PyG reconoce gasto de 800 €, aunque no se venda ni se pague nada en ese momento.</p>`,
         confusion: 'Para reconocer deterioro, el valor neto realizable es inferior al coste, no superior.',
         comprueba: [
           { id: 'df-t2-check-det-1', tipo: 'una', correcta: 1,
-            texto: 'Un stock cuesta 8.000 € y su VNR es 7.200 €. Sin corrección previa, ¿qué deterioro corresponde?',
-            opciones: ['0 €.', '800 €.', '7.200 €.', '8.000 €.'],
-            explica: '<p>La diferencia no recuperable es 8.000 − 7.200 = 800 €.</p>' },
+            texto: 'Un stock cuesta 5.200 € y su VNR es 4.650 €. Sin corrección previa, ¿qué deterioro corresponde?',
+            opciones: ['0 €.', '550 €.', '4.650 €.', '5.200 €.'],
+            explica: '<p>La diferencia no recuperable es 5.200 − 4.650 = 550 €.</p>' },
           { id: 'df-t2-check-det-2', tipo: 'una', correcta: 0,
             texto: 'Un stock de coste 8.000 € tiene VNR de 8.700 €. Bajo la comparación del tema, ¿qué deterioro se reconoce?',
             opciones: ['0 €.', '700 €.', '8.700 €.', 'Una pérdida de 8.000 €.'],
             explica: '<p>No hay pérdida por deterioro porque el VNR no es inferior al coste. Tampoco se reconoce por ello una revalorización libre de 700 €.</p>' }] },
       { id: 't2-step-clientes-dudosos', titulo: 'Cobro dudoso no es pérdida definitiva', html: r`
         <div class="esquema"><div class="tono-a"><b>Duda de cobro</b><strong>Estimación</strong><p>Evaluar reclasificación y deterioro con la evidencia disponible.</p></div><div class="tono-g"><b>Deterioro</b><strong>Activo neto ↓</strong><p>Reduce el valor neto; no equivale a que el cliente haya pagado menos.</p></div><div class="tono-g"><b>Pérdida definitiva</b><strong>Baja</strong><p>La baja del crédito es distinta de una mera estimación de impago.</p></div></div>
-        <p>Un cliente de cobro dudoso mantiene un derecho de cobro cuyo valor recuperable se ha deteriorado. Se puede reclasificar el crédito para identificarlo y registrar una corrección de valor: el activo bruto sigue existiendo, pero se presenta neto de la pérdida estimada. En el material se utilizan 436 para clientes dudosos, 490 para su corrección y 694 para el gasto por deterioro de créditos.</p>
+        <p>Un cliente de cobro dudoso mantiene un derecho de cobro cuyo valor recuperable se ha deteriorado. Se puede reclasificar el crédito para identificarlo y registrar una corrección de valor: el activo bruto sigue existiendo, pero se presenta neto de la pérdida estimada. Las cuentas son 436 para clientes dudosos, 490 para su corrección y 694 para el gasto por deterioro de créditos.</p>
         <p>La insolvencia definitiva exige reconocer la pérdida y eliminar el derecho que ya no se va a recuperar. La cuenta 650 recoge esa pérdida comercial definitiva en el ejemplo. Reclasificar un cliente como dudoso y deteriorarlo son operaciones diferentes: la primera identifica dónde se presenta el crédito y la segunda reduce su valor neto y el resultado. Ninguna implica una salida de caja en el instante de registrarla. Si ya existe deterioro previo, al actualizar la estimación separa el deterioro total necesario del gasto neto adicional para no corregir dos veces el mismo importe.</p>
         <p>En una estimación por antigüedad de saldos se aplica a cada tramo de créditos su porcentaje de pérdida estimada y se suman las pérdidas de todos los tramos. El ajuste del periodo se obtiene comparando la pérdida requerida al cierre con el deterioro ya contabilizado.</p>
         <p class="formula"><span>Crédito neto = crédito bruto − deterioro total que corresponda</span></p>
@@ -403,13 +406,13 @@ TEMA({
         confusion: 'La cuenta correctora del activo no es lo mismo que la cuenta de gasto que la origina.',
         comprueba: [
           { id: 'df-t2-check-det-3', tipo: 'una', correcta: 3,
-            texto: 'Se estima dudoso el cobro de un crédito de 2.350 € y se corrige íntegramente. ¿Cuál es su valor neto después del ajuste?',
-            opciones: ['2.350 €, porque no hay pago.', '4.700 €, por sumar crédito y corrección.', 'Siempre debe desaparecer de todas las cuentas, como pérdida definitiva.', '0 €, manteniendo el crédito bruto identificado y su corrección.'],
+            texto: 'Se estima dudoso el cobro de un crédito de 1.940 € y se corrige íntegramente. ¿Cuál es su valor neto después del ajuste?',
+            opciones: ['1.940 €, porque no hay pago.', '3.880 €, por sumar crédito y corrección.', 'Siempre debe desaparecer de todas las cuentas, como pérdida definitiva.', '0 €, manteniendo el crédito bruto identificado y su corrección.'],
             explica: '<p>El derecho bruto y la corrección pueden mantenerse por separado. Su importe neto es cero, sin confundirlo con una baja definitiva.</p>' },
           { id: 'df-t2-check-det-4', tipo: 'una', correcta: 2,
-            texto: 'El deterioro total necesario sube de 400 € a 3.200 €. ¿Cuánto reduce el resultado la actualización neta?',
-            opciones: ['3.200 €.', '3.600 €.', '2.800 €.', '400 €.'],
-            explica: '<p>La corrección total pasa a 3.200; como 400 ya estaban reconocidos, el gasto adicional neto es 2.800 €.</p>' }] },
+            texto: 'El deterioro total necesario sube de 650 € a 2.900 €. ¿Cuánto reduce el resultado la actualización neta?',
+            opciones: ['2.900 €.', '3.550 €.', '2.250 €.', '650 €.'],
+            explica: '<p>La corrección total pasa a 2.900; como 650 ya estaban reconocidos, el gasto adicional neto es 2.250 €.</p>' }] },
       { id: 't2-step-provisiones', titulo: 'Provisión, deterioro y autofinanciación', html: r`
         <div class="esquema"><div class="tono-p"><b>Provisión</b><strong>Pasivo</strong><p>Obligación presente con incertidumbre de importe o fecha.</p></div><div class="tono-a"><b>Deterioro</b><strong>Menor activo</strong><p>Corrección del valor de un activo.</p></div><div class="tono-n"><b>Reserva</b><strong>PN</strong><p>Parte del patrimonio neto; no es provisión ni caja apartada.</p></div></div>
         <p>Una provisión es un pasivo estimado por una obligación cuyo importe o fecha de pago es incierto. El deterioro, en cambio, corrige el valor de un activo. La amortización reparte su consumo sistemático, y la pérdida definitiva puede dar lugar a su baja. Las cuatro ideas pueden producir gastos, pero representan realidades diferentes y no deben intercambiarse para hacer cuadrar un balance.</p>
@@ -443,8 +446,9 @@ TEMA({
       { id: 't2-step-margen-ebitda', titulo: 'El porcentaje importa tanto como la cifra absoluta', montar: DF.margen, html: r`
         <div class="esquema"><div class="tono-n"><b>Empresa A</b><strong>Margen 10 %</strong><p>Ventas 1.000; EBITDA 100.</p></div><div class="tono-n"><b>Empresa B</b><strong>Margen 7,5 %</strong><p>Ventas 2.000; EBITDA 150.</p></div><div class="tono-x"><b>Lee ambas cifras</b><strong>Importe ≠ porcentaje</strong><p>B tiene más EBITDA absoluto, pero menor margen.</p></div></div>
         <p>EBITDA son las siglas inglesas de Earnings Before Interest, Taxes, Depreciation and Amortization: resultado antes de intereses, impuestos, depreciación y amortización. BAII significa Beneficio Antes de Intereses e Impuestos; su equivalente inglés es EBIT (Earnings Before Interest and Taxes). BAI es Beneficio Antes de Impuestos, también llamado EBT en inglés. BN es Beneficio Neto y BDI, Beneficio Después de Impuestos. Cada nombre indica qué gastos o bloques se han tenido en cuenta; no identifica un cobro ni el dinero disponible.</p>
-        <p>El EBITDA presenta resultado antes de intereses, impuestos, depreciación y amortización. El material lo muestra antes de determinados deterioros; por eso debes revisar qué se ha excluido en cada fuente. Un EBITDA recurrente ajustado y un EBITDA sin ajustar pueden diferir. Antes de comparar empresas o ejercicios, utiliza la misma definición, periodo y perímetro de negocios.</p>
+        <p>El EBITDA presenta resultado antes de intereses, impuestos, depreciación y amortización. A veces se calcula también antes de determinados deterioros; por eso debes revisar qué se ha excluido en cada fuente. Un EBITDA recurrente ajustado y un EBITDA sin ajustar pueden diferir. Antes de comparar empresas o ejercicios, utiliza la misma definición, periodo y perímetro de negocios.</p>
         <p>El margen EBITDA divide ese resultado entre las ventas y muestra cuánto resultado operativo previo a esos cargos queda por cada euro vendido. Una empresa puede vender más y obtener menos EBITDA si suben costes o cambia la mezcla de productos. Tampoco la diferencia entre el precio de un producto y su coste de fabricación equivale al beneficio neto: faltan investigación, comercialización, estructura, financiación e impuestos. Para analizar una mejora, observa conjuntamente ventas, EBITDA absoluto y margen; maximizar cuota de mercado no es lo mismo que maximizar rentabilidad sobre ingresos.</p>
+        <p>El margen dice cuántos euros de EBITDA quedan de cada 100 de ventas:</p>
         \[ \text{Margen EBITDA} = \frac{\text{EBITDA}}{\text{ventas}} \cdot 100 \]
         <h3>Ejemplo. Un ejemplo resuelto</h3>
         <p>Ventas de 100 y EBITDA de 20: margen 20 %. Al año siguiente, ventas de 120 y EBITDA de 18: ventas +20 %, pero EBITDA menor y margen de 15 %. El aumento comercial no ha mejorado el rendimiento operativo por euro vendido.</p>
@@ -480,7 +484,7 @@ TEMA({
       { id: 't2-step-cobertura', titulo: 'BAII y cobertura de intereses: localizar la alerta', montar: DF.cobertura, html: r`
         <div class="esquema"><div class="tono-n"><b>BAII / EBIT</b><strong>120 €</strong><p>Resultado antes de intereses e impuesto del ejemplo.</p></div><div class="tono-g"><b>Intereses</b><strong>40 €</strong><p>Gasto financiero del mismo periodo.</p></div><div class="tono-x"><b>Cobertura</b><strong>3×</strong><p>120 / 40 = 3 veces. No equivale a caja disponible.</p></div></div>
         <p>El BAII o EBIT, equivalente al resultado de explotación en el esquema del tema, permite estudiar la actividad antes de su financiación y del impuesto. Al dividirlo por los gastos de intereses se obtiene la cobertura de intereses. El cociente indica cuántas veces el resultado operativo del periodo representa ese gasto financiero, sin demostrar por sí solo que se haya cobrado el efectivo necesario.</p>
-        <p>La cascada de clase usa alertas distintas según el escalón negativo: EBITDA, máxima alerta; BAII, alerta general; BAI, alerta especial; y beneficio neto, alerta menor dentro de ese esquema. Son pautas para localizar qué revisar, no una ley que permita ignorar cualquier pérdida neta. Un BAII positivo con BAI negativo dirige la atención hacia financiación y otros resultados financieros; un EBITDA negativo persistente obliga a revisar la operación desde su base. Si no hay intereses, el ratio de cobertura no se calcula con su interpretación ordinaria; si el BAII es negativo, debe explicarse la debilidad que muestra.</p>
+        <p>Una forma práctica de leer la cascada usa alertas distintas según el escalón negativo: EBITDA, máxima alerta; BAII, alerta general; BAI, alerta especial; y beneficio neto, alerta menor dentro de ese esquema. Son pautas para localizar qué revisar, no una ley que permita ignorar cualquier pérdida neta. Un BAII positivo con BAI negativo dirige la atención hacia financiación y otros resultados financieros; un EBITDA negativo persistente obliga a revisar la operación desde su base. Si no hay intereses, el ratio de cobertura no se calcula con su interpretación ordinaria; si el BAII es negativo, debe explicarse la debilidad que muestra.</p>
         \[ \text{Cobertura de intereses} = \frac{\text{BAII}}{\text{gastos por intereses}} \]
         <h3>Ejemplo. Un ejemplo resuelto</h3>
         <p>BAII de 30.000 € y gasto por intereses de 10.000 €: cobertura de 3 veces. Si el BAII se mantiene y los intereses suben a 15.000 €, la cobertura baja a 2. Nada de esto determina cuándo se cobran los clientes.</p>
@@ -511,7 +515,7 @@ TEMA({
         <div class="esquema"><div class="tono-g"><b>Gasto por impuesto</b><strong>Devengo</strong><p>Importe reconocido en PyG según las reglas fiscales y contables.</p></div><div class="tono-c"><b>Pago de impuesto</b><strong>Caja</strong><p>Puede incluir anticipos y liquidaciones de otros periodos.</p></div><div class="tono-n"><b>NOPAT</b><strong>Resultado operativo</strong><p>EBIT × (1 − t), bajo hipótesis simplificadas expresas.</p></div></div>
         <p>NOPAT significa Net Operating Profit After Taxes: resultado operativo después de impuestos. En el modelo simplificado se calcula aplicando al BAII/EBIT el impuesto operativo teórico: NOPAT = BAII × (1 − t). Se mantiene antes del efecto de la financiación; por eso no equivale en general al beneficio neto, que sí incorpora el resultado financiero.</p>
         <p>El resultado financiero se suma al BAII para obtener el BAI. Incluye ingresos y gastos financieros y otras partidas de esa naturaleza que correspondan. Después se reconoce el impuesto sobre beneficios para llegar al resultado neto de operaciones continuadas. El impuesto contable no es necesariamente el impuesto pagado en ese momento: puede quedar una deuda que figure en el balance y se pague en el ejercicio siguiente.</p>
-        <p>En los problemas, utiliza el tipo que indique el enunciado y sus simplificaciones. No lo reemplaces por un tipo legal actual ni supongas que una tasa efectiva deducida de dos cifras agregadas explica toda la fiscalidad de una multinacional. También distingue NOPAT de BAI: NOPAT es resultado operativo después de impuestos, y en el modelo simple se obtiene aplicando al BAII uno menos el tipo. La diapositiva que lo llama resultado antes de impuestos contiene una errata. NOPAT tampoco incorpora automáticamente el efecto de la financiación como el beneficio neto de la empresa.</p>
+        <p>En los problemas, utiliza el tipo que indique el enunciado y sus simplificaciones. No lo reemplaces por un tipo legal actual ni supongas que una tasa efectiva deducida de dos cifras agregadas explica toda la fiscalidad de una multinacional. También distingue NOPAT de BAI: NOPAT es resultado operativo después de impuestos, y en el modelo simple se obtiene aplicando al BAII uno menos el tipo. NOPAT tampoco incorpora automáticamente el efecto de la financiación como el beneficio neto de la empresa.</p>
         <p class="formula"><span>BN = BAI − impuesto</span></p>\[ \text{NOPAT simple} = \text{BAII}\,(1 - t) \]
         <h3>Ejemplo. Un ejemplo resuelto</h3>
         <p>BAII 100.000 €, resultado financiero −20.000 € y tipo del ejercicio 25 %: BAI 80.000 €, impuesto 20.000 € y BN 60.000 €. NOPAT simple = 100.000 × 75 % = 75.000 €, diferente del beneficio neto.</p>
@@ -529,10 +533,10 @@ TEMA({
       { id: 't2-step-recurrente', titulo: 'Lo que puede repetirse y lo que es puntual', html: r`
         <div class="esquema"><div><b>Recurrente</b><strong>Continuidad</strong><p>Analizar qué puede sostenerse con la actividad habitual.</p></div><div><b>Puntual</b><strong>Separar efecto</strong><p>Una venta de un edificio puede elevar el beneficio sin repetirse.</p></div><div><b>Ajustado</b><strong>Definición</strong><p>Revisar qué se excluye y cómo se concilia con el resultado publicado.</p></div></div>
         <p>La calidad del resultado exige identificar qué parte procede de operaciones que pueden repetirse y qué parte responde a hechos puntuales. Una ganancia por vender un activo puede ser contablemente correcta y mejorar el beneficio, pero no demuestra que el negocio habitual venda más o genere un margen sostenible. Lo recurrente y lo no recurrente son distinciones de análisis; las partidas de la PyG se presentan según su naturaleza.</p>
-        <p>El esquema final de clase menciona resultados extraordinarios, pero la PyG actual no contiene un bloque general autónomo con ese nombre. Además, las actividades interrumpidas, cuando cumplen sus condiciones, se presentan separadas y netas del efecto impositivo. No son lo mismo que cualquier venta ocasional de una máquina. Si comparas el beneficio total de dos años con composiciones distintas, puedes atribuir indebidamente al negocio habitual una mejora puntual. Recorre la cascada y pregunta qué elementos seguirán existiendo en el siguiente periodo y cuáles necesitan explicarse por separado.</p>
+        <p>A veces se habla de resultados extraordinarios, pero la PyG actual no contiene un bloque general autónomo con ese nombre. Además, las actividades interrumpidas, cuando cumplen sus condiciones, se presentan separadas y netas del efecto impositivo. No son lo mismo que cualquier venta ocasional de una máquina. Si comparas el beneficio total de dos años con composiciones distintas, puedes atribuir indebidamente al negocio habitual una mejora puntual. Recorre la cascada y pregunta qué elementos seguirán existiendo en el siguiente periodo y cuáles necesitan explicarse por separado.</p>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
-        <p>En el ejemplo histórico del tema, un resultado consolidado aproximado de 329 millones incluye unos 120 de actividades interrumpidas. La parte continuada es aproximadamente 209 millones. Comparar únicamente 329 con 220 de otro año no prueba una mejora de la actividad continuada.</p>
-        ${GRAF.partido('Resultado de unos 329 millones', [['Actividad que continúa', 209, 'n'], ['Actividades interrumpidas', 120, 'x']], { u: 'millones' })}`,
+        <p>Un grupo inventado gana 260 millones, pero 85 vienen de actividades interrumpidas. La parte continuada es 175 millones. Si el año anterior ganó 190, todos de actividad continuada, el total ha subido y el negocio que sigue ha bajado.</p>
+        ${GRAF.partido('Resultado de 260 millones', [['Actividad que continúa', 175, 'n'], ['Actividades interrumpidas', 85, 'x']], { u: 'millones' })}`,
         confusion: 'Un beneficio total mayor puede convivir con una evolución más débil de la actividad habitual.',
         comprueba: [
           { id: 'df-t2-check-cal-3', tipo: 'una', correcta: 0,
@@ -549,8 +553,8 @@ TEMA({
         <p>Para los accionistas de la dominante resulta relevante su beneficio atribuible: no deben apropiarse analíticamente de todo el resultado consolidado. Antes de comparar beneficios, mira si los dos datos hablan de resultado total del grupo o de la parte atribuible a su propietaria principal. También comprueba si se han separado operaciones continuadas e interrumpidas y si el perímetro de empresas es comparable. La lectura de una noticia financiera puede cambiar mucho cuando el titular usa una cifra agregada y el cuerpo del texto ofrece otra descomposición: no son necesariamente cifras contradictorias, sino niveles de atribución distintos.</p>
         <p class="formula"><span>Resultado consolidado = atribuible a la dominante + atribuible a no dominantes</span></p>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
-        <p>El ejemplo del tema reparte aproximadamente 335 millones entre 307,2 atribuibles a la dominante y 27,8 a otros socios. El resultado consolidado es la suma; los accionistas de la dominante no tienen atribuida automáticamente toda la cifra de 335.</p>
-        ${GRAF.partido('Resultado consolidado de unos 335 millones', [['Dominante', 307.2, 'n'], ['Otros socios', 27.8, 'x']], { u: 'millones' })}`,
+        <p>Un grupo inventado reparte 240 millones entre 222 atribuibles a la dominante y 18 a otros socios. El resultado consolidado es la suma; los accionistas de la dominante no tienen atribuida automáticamente toda la cifra de 240.</p>
+        ${GRAF.partido('Resultado consolidado de 240 millones', [['Dominante', 222, 'n'], ['Otros socios', 18, 'x']], { u: 'millones' })}`,
         confusion: 'Control y propiedad del 100 % son condiciones diferentes.',
         comprueba: [
           { id: 'df-t2-check-cal-5', tipo: 'una', correcta: 2,
@@ -578,10 +582,11 @@ TEMA({
         <p>El diario registra operaciones por fecha; el mayor reúne los movimientos de cada cuenta. Activos y gastos aumentan normalmente en el Debe; pasivos, patrimonio neto e ingresos, en el Haber. Cada asiento debe equilibrarse. El balance de comprobación verifica sumas y saldos, pero sus totales no equivalen al activo del balance de situación: todavía pueden contener cuentas de ingresos y gastos y correcciones con saldo acreedor.</p>
         <p>Al cierre, aplica los ajustes de devengo, inventario, amortización, deterioro e impuesto que correspondan. Elabora después la PyG por naturaleza y comprueba que el beneficio calculado coincide con ingresos menos gastos. La regularización salda las cuentas de ingresos y gastos contra la cuenta 129, Resultado del ejercicio, que se incorpora al patrimonio neto. Presenta amortización acumulada y deterioros restando del activo que corrigen, no como deudas. El control final es Activo = Patrimonio neto + Pasivo; un asiento formal de cierre no crea otro beneficio ni cambia la situación económica ya calculada.</p>
         <p>Cargar significa anotar en el Debe y abonar, en el Haber. El saldo es deudor si el Debe supera al Haber y acreedor en el caso contrario: activos y gastos tienen normalmente saldo deudor; pasivos, PN e ingresos, acreedor, con excepciones como las cuentas correctoras del activo. Que el balance de comprobación cuadre no descarta omisiones completas ni errores de cuenta o importes equivocados anotados por igual en Debe y Haber.</p>
+        <p>Al cerrar, estas dos igualdades tienen que cumplirse:</p>
         <p class="formula"><span>Ingresos − gastos = saldo de resultado</span><span>Activo = PN + pasivo</span></p>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
-        <p>En LIMA, ingresos 403.500 € y gastos con impuesto 312.500 € dejan beneficio de 91.000 €. Capital de 200.000 € más resultado de 91.000 € dan PN de 291.000 €. Con pasivo de 259.000 €, el activo de 550.000 € cuadra.</p>
-        ${GRAF.columnas('El balance de LIMA, a escala', [['Activo', [['Activo', 550000, 'a']]], ['Financiación', [['Capital', 200000, 'n'], ['Resultado', 91000, 'n'], ['Pasivo', 259000, 'p']]]], { u: '€' })}`,
+        <p>Una tienda de bicicletas tiene ingresos de 252.000 € y gastos, con el impuesto incluido, de 207.000 €: gana 45.000 €. Su capital de 120.000 € más ese resultado dan un PN de 165.000 €. Con un pasivo de 135.000 €, el activo de 300.000 € cuadra.</p>
+        ${GRAF.columnas('El balance de la tienda, a escala', [['Activo', [['Activo', 300000, 'a']]], ['Financiación', [['Capital', 120000, 'n'], ['Resultado', 45000, 'n'], ['Pasivo', 135000, 'p']]]], { u: '€' })}`,
         confusion: 'No clasifiques la amortización acumulada como pasivo solo porque tenga saldo acreedor.',
         comprueba: [
           { id: 'df-t2-check-met-1', tipo: 'una', correcta: 0,
@@ -595,12 +600,13 @@ TEMA({
       { id: 't2-step-cuatro-columnas', titulo: 'Cuatro columnas y una hipótesis explícita', bloque: 'Devengo y periodificación', html: r`
         <div class="esquema"><div class="tono-n"><b>Ingreso / gasto</b><strong>Devengo</strong><p>¿Se ha prestado o consumido algo en este periodo?</p></div><div class="tono-c"><b>Cobro / pago</b><strong>Tesorería</strong><p>¿Se mueve dinero ahora?</p></div><div class="tono-a"><b>Balance</b><strong>Saldo</strong><p>¿Queda un derecho, recurso u obligación al cierre?</p></div></div>
         <p>Para cada operación, anota gasto, pago, ingreso y cobro. A continuación identifica el saldo que queda en el balance: cliente, proveedor, anticipo, interés pendiente u otro. Este procedimiento evita que una entrada o salida bancaria se convierta por automatismo en resultado. También obliga a diferenciar un flujo del periodo de un saldo acumulado: beneficio, aumento del banco y banco final pueden ser tres cifras distintas.</p>
-        <p>Cuando el enunciado y la solución difieren, sigue los datos del enunciado que estés resolviendo y muestra los cálculos. Si una condición falta y afecta al resultado, no la escondas: indica una hipótesis o expresa la respuesta en función del dato desconocido. En el material, un apartado llama materiales a una compra que el Excel transforma en maquinaria. La naturaleza cambia el posible consumo y la amortización; no son versiones intercambiables. Del mismo modo, un interés mensual de 100 se deduce de 300 trimestrales: no debe sustituirse por otra cifra tomada de una hoja con datos cambiados.</p>
+        <p>Cuando el enunciado y la solución difieren, sigue los datos del enunciado que estés resolviendo y muestra los cálculos. Si una condición falta y afecta al resultado, no la escondas: indica una hipótesis o expresa la respuesta en función del dato desconocido. Fíjate también en qué se compra: los materiales se consumen y una máquina se amortiza, así que el gasto del año no es el mismo. Y comprueba el periodo de cada dato: un interés de 450 € al trimestre son 150 € al mes.</p>
+        <p>El saldo del banco solo cambia con cobros y pagos:</p>
         <p class="formula"><span>Banco final = banco inicial + cobros − pagos</span></p>
         <table><thead><tr><th>Magnitud</th><th>Pregunta</th></tr></thead><tbody><tr><td>Ingreso</td><td>¿Qué he generado este periodo?</td></tr><tr><td>Cobro</td><td>¿Qué dinero ha entrado?</td></tr><tr><td>Gasto</td><td>¿Qué se ha consumido o perdido?</td></tr><tr><td>Pago</td><td>¿Qué dinero ha salido?</td></tr></tbody></table>
         <h3>Ejemplo. Un ejemplo resuelto</h3>
-        <p>En LIMA, beneficio 91.000 €, aumento de bancos 180.200 € y saldo bancario final 190.200 €. El banco inicial era 10.000 €. Las diferencias se explican por saldos iniciales, devengo, inversiones y financiación; no son un error por el mero hecho de ser distintas.</p>
-        ${GRAF.barras('LIMA: tres cifras distintas', [['Beneficio', 91000, 'n'], ['Aumento de bancos', 180200, 'c'], ['Banco final', 190200, 'c']], { u: '€' })}`,
+        <p>La tienda de bicicletas del paso anterior gana 45.000 €, pero su banco aumenta 82.000 € y termina con 96.000 €. El banco inicial era 14.000 €. Las diferencias se explican por saldos iniciales, devengo, inversiones y financiación; no son un error por el mero hecho de ser distintas.</p>
+        ${GRAF.barras('Tres cifras distintas de la misma empresa', [['Beneficio', 45000, 'n'], ['Aumento de bancos', 82000, 'c'], ['Banco final', 96000, 'c']], { u: '€' })}`,
         confusion: 'Si faltan consumo, fechas o saldo inicial, no inventes el dato para alcanzar una cifra única.',
         comprueba: [
           { id: 'df-t2-check-met-3', tipo: 'una', correcta: 2,
@@ -608,7 +614,7 @@ TEMA({
             opciones: ['30.000 €.', '58.000 €.', '22.000 €.', '12.000 €.'],
             explica: '<p>Banco final = 10.000 + 30.000 − 18.000 = 22.000. Los 12.000 son el aumento, no el saldo final.</p>' },
           { id: 'df-t2-check-met-4', tipo: 'una', correcta: 1,
-            texto: 'Se compran materiales por 12.000 € y no se indica cuánto se consume. ¿Qué debes evitar?',
+            texto: 'Se compran materiales por 6.400 € y no se indica cuánto se consume. ¿Qué debes evitar?',
             opciones: ['Dejar el resultado como función del consumo desconocido.', 'Dar por hecho que todo es gasto o que todo es inmovilizado sin una condición adicional.', 'Separar compra y consumo.', 'Explicar el dato que falta.'],
             explica: '<p>La compra no determina por sí sola el consumo. Una respuesta rigurosa declara la información o hipótesis necesaria.</p>' }] },
       { id: 't2-step-noticia', titulo: 'De las cifras del titular a una explicación financiera', bloque: 'Análisis de noticias', html: r`

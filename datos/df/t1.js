@@ -15,7 +15,7 @@ TEMA({
         'Liquidez, solvencia y rentabilidad son conceptos relacionados, pero distintos.',
         'En la matriz de dos signos el orden es (PE, PF); en planificación es (PC, PE, PF).',
         'El crecimiento puede requerir caja antes de producir cobros y causar overtrading.',
-        'Las trayectorias y etiquetas de clase no son diagnósticos jurídicos automáticos.'],
+        'Las trayectorias y etiquetas no son diagnósticos jurídicos automáticos.'],
       pasos: [
       { id: 't1-posiciones-paso-1', titulo: 'Tres preguntas para mirar el mismo negocio', html: r`
         <div class="esquema"><div class="tono-n"><b>Económica</b><strong>PyG</strong><p>¿La actividad genera resultado?</p></div><div class="tono-a"><b>Financiera</b><strong>Balance</strong><p>¿Con qué recursos y obligaciones contamos?</p></div><div class="tono-c"><b>Tesorería</b><strong>EFE</strong><p>¿Cuándo entra y sale el efectivo?</p></div></div>
@@ -38,8 +38,8 @@ TEMA({
       { id: 't1-posiciones-paso-2', titulo: 'Leer la matriz sin confundir sus ejes', montar: DF.posiciones, html: r`
         <div class="esquema"><div class="tono-n"><b>Beneficio + caja</b><strong>Dos señales</strong><p>La actividad gana y hay efectivo: aún hay que revisar vencimientos.</p></div><div class="tono-g"><b>Beneficio sin caja</b><strong>No son sinónimos</strong><p>Ventas pendientes de cobro pueden crear tensión de pagos.</p></div><div class="tono-c"><b>Caja sin beneficio</b><strong>Mira el origen</strong><p>Un préstamo puede dar liquidez mientras la actividad pierde.</p></div></div>
         <p>En la matriz del tema, el par siempre se lee como (posición económica, posición financiera): PE ocupa el eje vertical y PF el horizontal. (+,+) es el escenario deseable: se genera resultado y existe una situación financiera que lo sostiene. (+,−) advierte de una actividad económicamente positiva con dificultades financieras. (−,+) indica que aún existe respaldo financiero, pero las pérdidas pueden consumirlo. (−,−) reúne ambas debilidades.</p>
-        <p>La tabla de planificación añade una tercera dimensión, la posición comercial. Aquí el orden cambia a (PC, PE, PF). PC significa posición comercial en esta tabla, no pasivo corriente. El objetivo es vender de una forma que deje margen y pueda financiarse. Una buena cartera comercial no compensa indefinidamente precios insuficientes o vencimientos imposibles de atender. Las etiquetas de clase ayudan a recordar combinaciones, pero no equivalen a un diagnóstico jurídico ni sustituyen examinar balance, resultados, flujos y evolución temporal.</p>
-        <table><thead><tr><th>(PC, PE, PF)</th><th>Etiqueta de clase</th></tr></thead><tbody><tr><td>(+,+,+)</td><td>Óptima</td></tr><tr><td>(+,+,−)</td><td>Superable</td></tr><tr><td>(+,−,−)</td><td>Peligrosa</td></tr><tr><td>(−,+,+)</td><td>Amenaza</td></tr><tr><td>(−,−,+)</td><td>Colapso</td></tr><tr><td>(−,−,−)</td><td>Mortal</td></tr></tbody></table>
+        <p>La tabla de planificación añade una tercera dimensión, la posición comercial. Aquí el orden cambia a (PC, PE, PF). PC significa posición comercial en esta tabla, no pasivo corriente. El objetivo es vender de una forma que deje margen y pueda financiarse. Una buena cartera comercial no compensa indefinidamente precios insuficientes o vencimientos imposibles de atender. Las etiquetas ayudan a recordar combinaciones, pero no equivalen a un diagnóstico jurídico ni sustituyen examinar balance, resultados, flujos y evolución temporal.</p>
+        <table><thead><tr><th>(PC, PE, PF)</th><th>Etiqueta</th></tr></thead><tbody><tr><td>(+,+,+)</td><td>Óptima</td></tr><tr><td>(+,+,−)</td><td>Superable</td></tr><tr><td>(+,−,−)</td><td>Peligrosa</td></tr><tr><td>(−,+,+)</td><td>Amenaza</td></tr><tr><td>(−,−,+)</td><td>Colapso</td></tr><tr><td>(−,−,−)</td><td>Mortal</td></tr></tbody></table>
         <h3>Ejemplo. Vender mucho tampoco basta</h3>
         <p>La combinación comercial positiva, económica positiva y financiera negativa es (+,+,−), denominada «superable» en la tabla: hay actividad y resultado, pero debe corregirse la financiación que permite sostenerlos.</p>`,
         confusion: 'Comprueba primero si estás leyendo dos signos (PE, PF) o tres (PC, PE, PF).',
@@ -82,7 +82,7 @@ TEMA({
       { id: 't1-informacion-principios-paso-1', titulo: 'Qué informa la contabilidad y qué no puede prometer', html: r`
         <div class="esquema"><div><b>Relevancia</b><strong>Decisión</strong><p>Información útil para decidir.</p></div><div><b>Fiabilidad</b><strong>Representación</strong><p>Representar los hechos sin errores materiales ni sesgos.</p></div><div><b>Límites</b><strong>Juicio</strong><p>Las estimaciones no son certeza ni el valor contable es el precio de la empresa.</p></div></div>
         <p>La contabilidad recoge, clasifica y resume hechos de la empresa expresables en unidades monetarias. Permite conocer patrimonio, situación financiera y resultados, comparar periodos y apoyar decisiones. Para analizarla se utilizan cuentas anuales y memoria, información complementaria de la empresa, datos del sector y del entorno e informes de analistas cuando existan. Conviene separar siempre resultados históricos ya cerrados de previsiones futuras: una estimación de ventas no es una venta realizada ni una promesa de cobro garantizada.</p>
-        <p>No todo lo relevante se convierte automáticamente en una partida contable. La reputación, el talento o un cambio de dirección pueden alterar las expectativas sin que aparezca un activo por su supuesto valor de mercado. Además, las cifras incorporan criterios y estimaciones. Las normas comunes buscan comparabilidad: PGC es el marco español; NIC/IAS y NIIF/IFRS designan normas internacionales; IASB es el organismo emisor internacional. En la cronología corregida de los apuntes, IASC nace en 1973 e IASB en 2001. El objetivo que importa es armonizar criterios y favorecer una lectura crítica.</p>
+        <p>No todo lo relevante se convierte automáticamente en una partida contable. La reputación, el talento o un cambio de dirección pueden alterar las expectativas sin que aparezca un activo por su supuesto valor de mercado. Además, las cifras incorporan criterios y estimaciones. Las normas comunes buscan comparabilidad: PGC es el marco español; NIC/IAS y NIIF/IFRS designan normas internacionales; IASB es el organismo emisor internacional. El organismo anterior, el IASC, nació en 1973; el IASB lo sustituyó en 2001. El objetivo que importa es armonizar criterios y favorecer una lectura crítica.</p>
         <h3>Ejemplo. Expectativa frente a hecho reconocido</h3>
         <p>La cotización sube tras anunciarse una nueva directora. Eso muestra una reacción de mercado a expectativas; no autoriza por sí solo a registrar un ingreso equivalente a la subida ni un activo llamado «nueva dirección».</p>`,
         confusion: 'Una cifra publicada o una cotización no sustituyen comprobar el reconocimiento y el criterio contable aplicable.',
@@ -92,9 +92,9 @@ TEMA({
             opciones: ['Ya debe sumarse íntegramente al beneficio del ejercicio actual.', 'Es una estimación futura, no un ingreso ya devengado.', 'Ya ha entrado un millón de euros en bancos.', 'Debe reconocerse automáticamente como capital social.'],
             explica: '<p>La previsión sirve para planificar. El reconocimiento de ingresos exige que ocurra la operación económica y se cumplan sus condiciones.</p>' },
           { id: 'df-t1-check-008', tipo: 'una', correcta: 0,
-            texto: '¿Qué pareja de fechas corrige la confusión histórica del material?',
+            texto: '¿En qué año nació cada organismo de normas contables internacionales?',
             opciones: ['IASC: 1973; IASB: 2001.', 'IASC: 2001; IASB: 1973.', 'IASC e IASB se crearon ambos en 1973.', 'IASC e IASB son cuentas del balance y no organismos.'],
-            explica: '<p>Los apuntes distinguen el organismo predecesor IASC del IASB. La finalidad conceptual es la armonización y comparabilidad de las normas.</p>' }] },
+            explica: '<p>El IASC se creó en 1973 y el IASB lo sustituyó en 2001. La finalidad conceptual es la armonización y comparabilidad de las normas.</p>' }] },
       { id: 't1-informacion-principios-paso-2', titulo: 'Continuidad, devengo y uniformidad', html: r`
         <div class="esquema"><div><b>Continuidad</b><strong>Horizonte</strong><p>Se presume que la actividad continúa, salvo evidencia contraria.</p></div><div><b>Devengo</b><strong>Periodo</strong><p>Ingreso y gasto siguen al hecho económico, no al dinero.</p></div><div><b>Uniformidad</b><strong>Comparación</strong><p>Mantener criterios si no cambian sus circunstancias.</p></div></div>
         <p>Los principios persiguen que las cuentas expresen la imagen fiel del patrimonio, la situación financiera y los resultados. Empresa en funcionamiento presume que la actividad continuará: no se valoran todos los bienes como si hubiera que liquidarlos inmediatamente. Se aplican las reglas de valoración correspondientes al negocio en marcha. Esta presunción permite interpretar una máquina como un recurso que se utilizará durante varios ejercicios, aunque existan normas específicas que revisen su valor.</p>
@@ -114,7 +114,7 @@ TEMA({
             explica: '<p>El criterio debe mantenerse mientras persistan las condiciones que lo motivaron. La conveniencia fiscal aislada no justifica manipular el resultado.</p>' }] },
       { id: 't1-informacion-principios-paso-3', titulo: 'Prudencia, no compensación e importancia relativa', html: r`
         <div class="esquema"><div><b>Prudencia</b><strong>Estimaciones</strong><p>Evaluar con cautela las incertidumbres, sin crear reservas ocultas.</p></div><div><b>No compensación</b><strong>Separación</strong><p>No ocultar activos con pasivos ni gastos con ingresos, salvo norma.</p></div><div><b>Importancia relativa</b><strong>Contexto</strong><p>Valorar el efecto material en la imagen fiel.</p></div></div>
-        <p>Prudencia exige cautela al formular estimaciones bajo incertidumbre. Se reconocen riesgos y pérdidas cuando procede, sin anticipar beneficios meramente esperados. La frase de clase sobre beneficios realizados y pérdidas conocidas sirve de recordatorio, pero convive con reglas específicas, como determinados cambios de valor razonable que pueden afectar al resultado antes de la venta. Ser prudente no autoriza a crear pérdidas ficticias o a ignorar una regla de valoración para presentar el resultado que se desea.</p>
+        <p>Prudencia exige cautela al formular estimaciones bajo incertidumbre. Se reconocen riesgos y pérdidas cuando procede, sin anticipar beneficios meramente esperados. La frase habitual sobre beneficios realizados y pérdidas conocidas sirve de recordatorio, pero convive con reglas específicas, como determinados cambios de valor razonable que pueden afectar al resultado antes de la venta. Ser prudente no autoriza a crear pérdidas ficticias o a ignorar una regla de valoración para presentar el resultado que se desea.</p>
         <p>No compensación pide presentar por separado activos y pasivos, ingresos y gastos, salvo los supuestos permitidos. Si una persona debe dinero a la empresa y esta le debe por otra operación, no se netean ambas cifras automáticamente. Importancia relativa permite cierta flexibilidad si el efecto es poco significativo y no altera la imagen fiel; la relevancia depende tanto del importe como de la naturaleza y el contexto. No existe un umbral universal que transforme cualquier omisión pequeña en correcta. La imagen fiel es el objetivo común de los seis principios.</p>
         <h3>Ejemplo. Dos saldos frente a un tercero</h3>
         <p>Un tercero nos debe 1.000 € y nosotros le debemos 600 €. Como regla general se presentan un derecho de 1.000 y una obligación de 600, no simplemente un activo de 400, salvo que se cumplan las condiciones para compensar.</p>
@@ -264,8 +264,8 @@ TEMA({
         <p>En un pasivo, el coste inicial parte de la contrapartida recibida, con las precisiones del criterio de valoración correspondiente. El coste actual o de reposición pregunta cuánto costaría adquirir o producir hoy un activo equivalente, y no cuánto costó originalmente. Ambos importes pueden diferir por precios, tecnología o condiciones de mercado. La tabla de criterios ayuda a identificar la pregunta que responde cada cifra; no implica que todos los activos deban sustituir su coste histórico por el valor que más convenga cada cierre.</p>
         <p>Las mejoras que aumentan capacidad, productividad o vida útil y cumplen los criterios de reconocimiento se incorporan al activo; el mantenimiento ordinario es gasto. El IVA no recuperable se incorpora al coste correspondiente; el IVA deducible no forma parte de ese coste.</p>
         <p class="formula"><span>Coste de adquisición = precio − descuentos + costes directamente necesarios</span></p>
-        <h3>Ejemplo. El camión de las diapositivas</h3>
-        <p>Precio 12.000 €, descuento del 5 % y matriculación necesaria de 800 €. Coste = 12.000 × 0,95 + 800 = 12.200 €. No son 12.800 porque primero se descuenta la rebaja comercial.</p>`,
+        <h3>Ejemplo. Cuánto cuesta un torno</h3>
+        <p>Precio 18.500 €, descuento del 4 % y transporte y montaje necesarios por 640 €. Coste = 18.500 × 0,96 + 640 = 18.400 €. No son 19.140 porque primero se descuenta la rebaja comercial.</p>`,
         confusion: 'Un aumento del precio actual de reposición no autoriza por sí solo a revalorizar todos los activos del balance.',
         comprueba: [
           { id: 'df-t1-check-025', tipo: 'una', correcta: 3,
@@ -282,7 +282,7 @@ TEMA({
         <p>El valor residual estima lo que se recuperaría al final de la vida útil, una vez deducidos los costes de venta. Se utiliza para determinar la base amortizable. La vida útil es el tiempo o uso que la empresa espera aprovechar; la vida económica puede incluir la utilización por distintos usuarios y ser más larga. La amortización lineal reparte la base durante la vida útil y se ajusta al tiempo utilizado en el periodo. Una estimación residual no se suma a la caja actual: es una previsión para un momento futuro.</p>
         <p class="formula"><span>Valor contable = coste − amortización acumulada − deterioro acumulado</span></p>\[ \text{Cuota lineal} = \frac{\text{coste} - \text{residual}}{\text{vida útil}} \]
         <h3>Ejemplo. Medio año de uso</h3>
-        <p>Vehículo: coste 790.000 €, residual 70.000 €, vida útil 6 años. Base 720.000 y cuota anual 120.000. Si está disponible y se utiliza medio año según el supuesto, se amortizan 60.000 y su valor contable final es 730.000, sin deterioro.</p>`,
+        <p>Una imprenta compra una máquina: coste 92.000 €, residual 12.000 € y vida útil 8 años. Base 80.000 y cuota anual 10.000. Si se utiliza medio año, se amortizan 5.000 y su valor contable final es 87.000, sin deterioro.</p>`,
         confusion: 'El valor residual no se vuelve a restar al valor contable si ya se conoce la amortización acumulada efectiva.',
         comprueba: [
           { id: 'df-t1-check-027', tipo: 'una', correcta: 1,
@@ -293,23 +293,23 @@ TEMA({
             texto: 'Un equipo cuesta 12.000 €, tiene residual de 2.000 y vida útil de 5 años completos. ¿Cuál es la cuota lineal anual?',
             opciones: ['2.000 €.', '2.400 €.', '2.800 €.', '10.000 €.'],
             explica: '<p>La base amortizable es 12.000 − 2.000 = 10.000. Repartida entre 5 años da 2.000 € anuales.</p>' }] },
-      { id: 't1-valoracion-costes-paso-3', titulo: 'VNR y valor razonable: parecidos, pero distintos', montar: DF.vnr(150, 130, 20, 200), html: r`
+      { id: 't1-valoracion-costes-paso-3', titulo: 'VNR y valor razonable: parecidos, pero distintos', montar: DF.vnr(84, 90, 15, 120), html: r`
         <div class="esquema"><div class="tono-c"><b>Valor razonable</b><strong>Mercado</strong><p>Perspectiva de mercado entre participantes en una transacción ordenada.</p></div><div class="tono-n"><b>VNR</b><strong>Existencias</strong><p>Venta estimada menos costes de terminar y vender.</p></div><div class="tono-a"><b>Valor contable</b><strong>Balance</strong><p>Importe que figura en cuentas; puede diferir de ambos.</p></div></div>
         <p>El valor neto realizable, VNR, estima el importe que la empresa obtendría por una venta ordinaria, una vez restados los costes necesarios para terminar el producto y venderlo. En existencias, el esquema general compara coste y VNR y conserva el menor. Si VNR baja por debajo del coste, se reconoce la corrección correspondiente; si lo supera, no se convierte automáticamente la diferencia en beneficio ni se revalorizan esas existencias a su precio esperado de venta.</p>
         <p>El valor razonable utiliza una referencia de mercado en una operación independiente entre participantes informados. Si hay mercado activo, la cotización es una referencia fundamental; en otros casos se emplean técnicas de valoración. Su utilización depende del tipo de activo o pasivo y de la norma aplicable. En las acciones para negociar del ejemplo, la variación de cotización afecta al resultado aunque no se vendan. Esto no contradice mecánicamente la prudencia: es una regla específica. Antes de comparar importes, comprueba además que estén expresados en la misma moneda.</p>
         <p class="formula"><span>VNR = venta estimada − costes de terminación − costes de venta</span></p>
         <h3>Ejemplo. Dos aplicaciones distintas</h3>
-        <p>Existencias con coste 150 y venta estimada 130 menos preparación de 20: VNR 110 y deterioro 40. Por otra parte, 1.000 acciones para negociar pasan de 26,05 a 26,45 €: valor razonable 26.450 y aumento de 400 en el supuesto del ejemplo.</p>`,
+        <p>Existencias con coste 84 y venta estimada 90 menos preparación de 15: VNR 75 y deterioro 9. Por otra parte, 600 acciones para negociar pasan de 14,20 a 14,75 €: su valor razonable pasa de 8.520 a 8.850 y aumenta 330.</p>`,
         confusion: 'VNR no es el precio bruto de venta; tampoco todo activo se actualiza cada año a su cotización o valor de mercado.',
         comprueba: [
           { id: 'df-t1-check-029', tipo: 'una', correcta: 3,
-            texto: 'Un producto cuesta 150 €, se estima vender por 130 y requiere 20 de preparación para venderlo. ¿Qué valor neto corresponde al cierre con la regla coste/VNR?',
-            opciones: ['150 €.', '130 €.', '170 €.', '110 €.'],
-            explica: '<p>VNR = 130 − 20 = 110. Como es inferior al coste de 150, la corrección es 40 y el valor neto queda en 110.</p>' },
+            texto: 'Un producto cuesta 62 €, se estima vender por 70 y requiere 14 de preparación para venderlo. ¿Qué valor neto corresponde al cierre con la regla coste/VNR?',
+            opciones: ['62 €.', '70 €.', '76 €.', '56 €.'],
+            explica: '<p>VNR = 70 − 14 = 56. Como es inferior al coste de 62, la corrección es 6 y el valor neto queda en 56.</p>' },
           { id: 'df-t1-check-030', tipo: 'una', correcta: 2,
-            texto: 'En el supuesto de acciones para negociar, 1.000 títulos pasan de 26,05 a 26,45 €. ¿Cuál es el cambio de valoración?',
-            opciones: ['Un aumento de 40.000 €.', 'Una pérdida de 400 €.', 'Un aumento de 400 €.', 'Ningún cambio puede reconocerse nunca antes de vender.'],
-            explica: '<p>La diferencia es 0,40 por título; 1.000 × 0,40 = 400 €. En la categoría del ejemplo se refleja en resultados sin exigir una venta previa.</p>' }] }
+            texto: 'En el supuesto de acciones para negociar, 800 títulos pasan de 9,30 a 9,85 €. ¿Cuál es el cambio de valoración?',
+            opciones: ['Un aumento de 7.880 €.', 'Una pérdida de 440 €.', 'Un aumento de 440 €.', 'Ningún cambio puede reconocerse nunca antes de vender.'],
+            explica: '<p>La diferencia es 0,55 por título; 800 × 0,55 = 440 €. En las acciones para negociar se refleja en resultados sin exigir una venta previa.</p>' }] }
       ] },
 
     { id: 't1-valoracion-financiera', titulo: 'Valoración II: el dinero en el tiempo', minutos: 15, bloque: 'Valoración financiera', fuente: 'Apuntes T1, pp. 11–12',
@@ -322,11 +322,12 @@ TEMA({
         'El TIE incorpora costes de la operación; la cuota no equivale íntegramente a gasto financiero.'],
       pasos: [
       { id: 't1-valoracion-financiera-paso-1', titulo: 'Capitalizar y descontar: elegir una misma fecha', montar: DF.descuento, html: r`
-        <p>Dos importes situados en fechas diferentes no se comparan directamente. Capitalizar lleva un capital presente al futuro aplicando un tipo durante un número de periodos. Con interés compuesto, cada periodo remunera el capital acumulado, incluidos los intereses anteriores. Descontar hace el camino inverso: calcula cuánto vale hoy un cobro o pago futuro. Utiliza el tipo en tanto por uno y periodos coherentes: un 4 % anual es 0,04 aplicado a años, no 4 ni 0,04 mensual.</p>
-        <p>Si hay varios flujos futuros, se descuenta cada uno desde su propia fecha y después se suman sus valores presentes. No basta con sumar nominales ni descontar toda la suma como si se recibiera en la misma fecha. Los apuntes presentan tres cobros de 3.000 € al final de cada año, al 4 %: cada flujo tiene una potencia diferente. Conviene conservar precisión durante el cálculo y redondear el total al final, porque sumar cifras ya redondeadas puede introducir una diferencia de un céntimo.</p>
+        <p>Dos importes situados en fechas diferentes no se comparan directamente. Capitalizar lleva un capital presente al futuro aplicando un tipo durante un número de periodos. Con interés compuesto, cada periodo remunera el capital acumulado, incluidos los intereses anteriores. Descontar hace el camino inverso: calcula cuánto vale hoy un cobro o pago futuro. Utiliza el tipo en tanto por uno y periodos coherentes: un 6 % anual es 0,06 aplicado a años, no 6 ni 0,06 mensual.</p>
+        <p>Si hay varios flujos futuros, se descuenta cada uno desde su propia fecha y después se suman sus valores presentes. No basta con sumar nominales ni descontar toda la suma como si se recibiera en la misma fecha. Imagina tres cobros de 2.500 € al final de cada año, al 6 %: cada flujo tiene una potencia diferente. Conviene conservar precisión durante el cálculo y redondear el total al final, porque sumar cifras ya redondeadas puede introducir una diferencia de un céntimo.</p>
+        <p>Estas son las fórmulas para ir al futuro, volver al presente y sumar varios cobros:</p>
         \[ C_n = C_0\,(1+r)^n \qquad C_0 = \frac{C_n}{(1+r)^n} \]\[ VA = \sum_t \frac{C_t}{(1+r)^t} \]
         <h3>Ejemplo. Tres cobros en fechas distintas</h3>
-        <p>3.000/1,04 + 3.000/1,04² + 3.000/1,04³ = 8.325,27 €. El nominal total es 9.000, pero su valor presente es menor al descontar a un tipo positivo.</p>`,
+        <p>2.500/1,06 + 2.500/1,06² + 2.500/1,06³ = 6.682,53 €. El nominal total es 7.500, pero su valor presente es menor al descontar a un tipo positivo.</p>`,
         confusion: 'No multipliques por (1+r)^n si te preguntan por el presente ni dividas si te piden el futuro.',
         comprueba: [
           { id: 'df-t1-check-031', tipo: 'una', correcta: 1,
@@ -342,14 +343,14 @@ TEMA({
         <p>El valor en uso es el valor actual de los flujos que se espera obtener utilizando un activo y, cuando corresponda, al disponer de él al final. Toma como referencia el aprovechamiento previsto para la empresa, no la cotización de mercado de una operación actual. Se utiliza en el análisis de deterioro del inmovilizado, intangibles e inversiones inmobiliarias. Para plantearlo hay que identificar cada importe, su fecha y el tipo de descuento aplicable, antes de hacer ninguna suma.</p>
         <p>Cuando al final se prevé vender el activo, el último flujo incorpora tanto el rendimiento de ese periodo como el importe de disposición indicado en el caso. Omitir la venta final infravalora el valor en uso; colocarla en una fecha equivocada también altera el cálculo. No se debe confundir este valor con el coste histórico, con el valor contable neto ni con el precio que otro comprador pagaría hoy. Que el valor en uso supere el coste no supone, por sí solo, una revalorización contable automática del activo.</p>
         <p class="formula"><span>Valor en uso = suma de flujos esperados del uso y disposición, descontados a hoy</span></p>
-        <h3>Ejemplo. El camión alquilado</h3>
-        <p>Alquileres previstos al final de tres años: 5.000, 6.000 y 7.000 €. Venta final del año 3: 38.000 €. Con descuento del 3 %, el flujo final es 45.000 y el valor en uso es 5.000/1,03 + 6.000/1,03² + 45.000/1,03³ = 51.691,32 €.</p>`,
+        <h3>Ejemplo. La grúa alquilada</h3>
+        <p>Alquileres previstos al final de tres años: 8.000, 7.500 y 7.000 €. Venta final del año 3: 21.000 €. Con descuento del 5 %, el flujo final es 28.000 y el valor en uso es 8.000/1,05 + 7.500/1,05² + 28.000/1,05³ = 38.609,22 €.</p>`,
         confusion: 'La venta final y el último alquiler se suman antes de descontar si ocurren en la misma fecha.',
         comprueba: [
           { id: 'df-t1-check-033', tipo: 'una', correcta: 3,
-            texto: 'Un camión generará 7.000 € de alquiler el año 3 y se venderá al final de ese mismo año por 38.000 €. ¿Qué flujo final se descuenta en el ejemplo?',
-            opciones: ['38.000 €.', '7.000 €.', '31.000 €.', '45.000 €.'],
-            explica: '<p>El último flujo contiene alquiler y disposición: 7.000 + 38.000 = 45.000 €, ambos en el final del tercer año.</p>' },
+            texto: 'Una furgoneta generará 3.200 € de alquiler el año 3 y se venderá al final de ese mismo año por 9.500 €. ¿Qué flujo final se descuenta?',
+            opciones: ['9.500 €.', '3.200 €.', '6.300 €.', '12.700 €.'],
+            explica: '<p>El último flujo contiene alquiler y disposición: 3.200 + 9.500 = 12.700 €, ambos en el final del tercer año.</p>' },
           { id: 'df-t1-check-034', tipo: 'una', correcta: 2,
             texto: 'El valor en uso estimado de un activo supera su coste histórico. ¿Qué conclusión es correcta?',
             opciones: ['Se reconoce siempre como beneficio la diferencia completa.', 'Debe elevarse la caja por esa diferencia.', 'No se deduce una revalorización contable automática por ese hecho.', 'El activo deja de amortizarse necesariamente.'],
@@ -357,21 +358,21 @@ TEMA({
       { id: 't1-valoracion-financiera-paso-3', titulo: 'Coste amortizado y tipo de interés efectivo', montar: DF.costeAmortizado, html: r`
         <div class="esquema"><div class="tono-p"><b>Saldo inicial</b><strong>Inicio</strong><p>Importe reconocido según el criterio aplicable.</p></div><div class="tono-g"><b>Interés efectivo</b><strong>+ Interés</strong><p>Se calcula sobre el saldo contable pendiente.</p></div><div class="tono-c"><b>Cobro o pago</b><strong>− Flujo</strong><p>Reduce el saldo cuando corresponde.</p></div></div>
         <p>En el esquema del tema, el coste amortizado de un instrumento financiero se interpreta como el valor de los flujos pendientes descontados al tipo de interés efectivo, TIE. Ese tipo iguala el importe inicial neto con los pagos o cobros futuros e incorpora los costes relevantes de la operación. Por ello puede diferir del interés nominal anunciado. La palabra «amortizado» no significa aquí repartir el desgaste de una máquina: se refiere a la evolución contable de un instrumento financiero.</p>
-        <p>Para la deuda del ejemplo, se parte del saldo contable inicial, se suma el interés efectivo devengado y se resta el pago. Los pagos incluyen tanto coste financiero como devolución del saldo, y el cuadro permite separar ambos. Un préstamo nominal de 500.000 € con gastos de formalización del 1 % deja un efectivo neto inicial de 495.000 €. Al comparar ese importe con las tres cuotas de 183.604,28 €, resulta un TIE aproximado del 5,5382 %, superior al nominal del 5 %. Los cálculos mantienen el tipo sin redondear para evitar diferencias acumuladas.</p>
+        <p>Para la deuda del ejemplo, se parte del saldo contable inicial, se suma el interés efectivo devengado y se resta el pago. Los pagos incluyen tanto coste financiero como devolución del saldo, y el cuadro permite separar ambos. Un préstamo nominal de 200.000 € con gastos de formalización del 1,5 % deja un efectivo neto inicial de 197.000 €. Al comparar ese importe con las tres cuotas de 74.821,96 €, resulta un TIE aproximado del 6,8211 %, superior al nominal del 6 %. Los cálculos mantienen el tipo sin redondear para evitar diferencias acumuladas.</p>
         <p>Los créditos y débitos comerciales de hasta un año sin interés contractual pueden valorarse por su nominal si no actualizar no tiene un efecto significativo.</p>
         <p class="formula"><span>Saldo final = saldo inicial + interés efectivo devengado − pago</span></p>
         <h3>Ejemplo. Primer año del préstamo</h3>
-        <p>Saldo inicial 495.000 €, interés efectivo 27.414,09 € y pago 183.604,28 €. Saldo final = 495.000 + 27.414,09 − 183.604,28 = 338.809,81 €. El gasto por interés no es toda la cuota.</p>`,
+        <p>Saldo inicial 197.000 €, interés efectivo 13.437,59 € y pago 74.821,96 €. Saldo final = 197.000 + 13.437,59 − 74.821,96 = 135.615,63 €. El gasto por interés no es toda la cuota.</p>`,
         confusion: 'No uses automáticamente el nominal como TIE cuando hay costes de formalización que cambian el importe neto de la operación.',
         comprueba: [
           { id: 'df-t1-check-035', tipo: 'una', correcta: 1,
-            texto: 'Un préstamo nominal de 500.000 € tiene gastos de formalización de 5.000 € según el ejemplo. ¿Qué efectivo neto inicial recibe la empresa?',
-            opciones: ['500.000 €.', '495.000 €.', '505.000 €.', '5.000 €.'],
-            explica: '<p>El importe neto es 500.000 − 5.000 = 495.000 €. Esa cifra se compara con los pagos futuros para hallar el TIE.</p>' },
+            texto: 'Un préstamo nominal de 80.000 € tiene gastos de formalización de 1.200 €. ¿Qué efectivo neto inicial recibe la empresa?',
+            opciones: ['80.000 €.', '78.800 €.', '81.200 €.', '1.200 €.'],
+            explica: '<p>El importe neto es 80.000 − 1.200 = 78.800 €. Esa cifra se compara con los pagos futuros para hallar el TIE.</p>' },
           { id: 'df-t1-check-036', tipo: 'una', correcta: 0,
-            texto: 'Saldo inicial 495.000 €, interés efectivo 27.414,09 € y pago 183.604,28 €. ¿Qué saldo final resulta?',
-            opciones: ['338.809,81 €.', '311.395,72 €.', '706.018,37 €.', '27.414,09 €.'],
-            explica: '<p>Se suma el gasto financiero efectivo al saldo y después se resta el pago: 495.000 + 27.414,09 − 183.604,28 = 338.809,81 €.</p>' }] }
+            texto: 'Saldo inicial 60.000 €, interés efectivo 3.900 € y pago 22.500 €. ¿Qué saldo final resulta?',
+            opciones: ['41.400 €.', '37.500 €.', '86.400 €.', '3.900 €.'],
+            explica: '<p>Se suma el gasto financiero efectivo al saldo y después se resta el pago: 60.000 + 3.900 − 22.500 = 41.400 €.</p>' }] }
       ] },
 
     { id: 't1-balance-cuentas', titulo: 'Cuentas anuales y estructura del balance', minutos: 15, bloque: 'Balance y patrimonio', fuente: 'Apuntes T1, pp. 13–14 y 18',
@@ -390,7 +391,7 @@ TEMA({
         <p>Para iniciar el registro de una empresa con patrimonio se identifica y valora su inventario de bienes, derechos y obligaciones y se forma el balance inicial. Las cuentas anuales se elaboran, con carácter general, con una periodicidad de doce meses.</p>
         <table><thead><tr><th>Documento</th><th>Qué explica</th></tr></thead><tbody><tr><td>Balance</td><td>Situación patrimonial en una fecha</td></tr><tr><td>PyG</td><td>Ingresos, gastos y resultado del periodo</td></tr><tr><td>Cambios en PN</td><td>Movimientos del patrimonio neto</td></tr><tr><td>Flujos de efectivo</td><td>Origen y aplicación del efectivo</td></tr><tr><td>Memoria</td><td>Criterios, desgloses y explicaciones</td></tr></tbody></table>
         <h3>Ejemplo. Tres cifras compatibles</h3>
-        <p>En el ejemplo final del tema hay beneficio de 800 €, flujo operativo de 900 € y caja final de 16.700 €. No son cifras contradictorias: cada documento responde a una pregunta y el EFE incluye también inversión y financiación.</p>`,
+        <p>Un taller de cerámica cierra su primer mes con un beneficio de 1.400 €, un flujo operativo de 1.550 € y una caja final de 11.950 €. No son cifras contradictorias: cada documento responde a una pregunta y el EFE incluye también inversión y financiación.</p>`,
         confusion: 'No compares el saldo final de caja con las ventas anuales como si fueran la misma clase de magnitud.',
         comprueba: [
           { id: 'df-t1-check-037', tipo: 'una', correcta: 3,
@@ -405,7 +406,7 @@ TEMA({
         ${DF.mapa}
         <div class="esquema"><div class="tono-a"><b>No corriente</b><strong>Uso duradero</strong><p>Ejemplo: máquina destinada al uso duradero. No basta con mirar su nombre.</p></div><div class="tono-a"><b>Corriente</b><strong>Ciclo o plazo</strong><p>Existencias y clientes del ciclo normal; también partidas realizables dentro del año siguiente.</p></div><div class="tono-c"><b>Efectivo</b><strong>Disponible</strong><p>Caja y bancos disponibles, con las precisiones de la norma.</p></div></div>
         <p>El activo no corriente comprende recursos destinados a servir de forma duradera a la empresa. Incluye inmovilizado material, intangibles reconocidos, inversiones inmobiliarias y financieras a largo plazo. El activo corriente reúne los recursos del ciclo normal de explotación, los que se espera realizar a corto plazo y el efectivo. La regla básica de los ejercicios sitúa el corto plazo hasta un año inclusive, pero la función y el ciclo normal también importan; no basta con mirar si el objeto es físico.</p>
-        <p>Una mesa utilizada durante años en la oficina es inmovilizado; la misma mesa adquirida por una tienda para venderla es una existencia. Las existencias abarcan mercaderías, materias primas y productos en curso y terminados. El disponible es el dinero de caja y bancos a la vista. Los derechos de cobro forman parte de los recursos que se convertirán en dinero. El término «realizable» aparece con alcance amplio en las diapositivas e incluye existencias; conviene comprobar qué definición utiliza cada tabla antes de sumar conceptos y evitar contar el almacén dos veces.</p>
+        <p>Una mesa utilizada durante años en la oficina es inmovilizado; la misma mesa adquirida por una tienda para venderla es una existencia. Las existencias abarcan mercaderías, materias primas y productos en curso y terminados. El disponible es el dinero de caja y bancos a la vista. Los derechos de cobro forman parte de los recursos que se convertirán en dinero. El término «realizable» se usa a veces con un alcance amplio que incluye las existencias; conviene comprobar qué definición utiliza cada tabla antes de sumar conceptos y evitar contar el almacén dos veces.</p>
         <p>En el modelo español, el activo se ordena de menor a mayor liquidez: primero el no corriente y después el corriente, que termina normalmente con el efectivo.</p>
         <p class="formula"><span>Activo total = activo no corriente + activo corriente</span></p>
         <h3>Ejemplo. La función cambia la clasificación</h3>
@@ -485,7 +486,7 @@ TEMA({
       { id: 't1-clasificacion-paso-3', titulo: 'Créditos concedidos y deudas recibidas: el método completo', html: r`
         <div class="esquema"><div class="tono-a"><b>Crédito concedido</b><strong>Derecho → activo</strong><p>Otro debe devolver dinero a nuestra empresa.</p></div><div class="tono-p"><b>Deuda recibida</b><strong>Obligación → pasivo</strong><p>Nuestra empresa debe devolver dinero a otro.</p></div><div class="tono-x"><b>Después, el plazo</b><strong>Clasificar</strong><p>Distingue corriente/no corriente según ciclo y vencimiento.</p></div></div>
         <p>Un crédito concedido por nuestra empresa representa dinero que otro debe devolvernos: es activo. El préstamo recibido representa dinero que nosotros debemos devolver: es pasivo. Los ejemplos utilizan 252 para créditos a largo plazo y 542 a corto, frente a 170 para deudas a largo con entidades de crédito y 520 a corto. Por la compra de inmovilizado se distinguen deudas a largo (173) y a corto (523). El vencimiento ayuda a elegir la masa y la cuenta, sin alterar quién es deudor y quién acreedor.</p>
-        <p>Para clasificar, sigue una secuencia estable. Primero pregunta quién debe a quién. Si se trata de un bien, decide si se usará duraderamente o se venderá. Después verifica el plazo, distingue operación habitual, accesoria o compra de inmovilizado y observa si el saldo se formalizó en un efecto. Los códigos orientan la respuesta, pero el concepto debe justificarla. En los apuntes se corrige la solución que usa 171 para una deuda bancaria a largo: la cuenta específica que se trabaja es 170.</p>
+        <p>Para clasificar, sigue una secuencia estable. Primero pregunta quién debe a quién. Si se trata de un bien, decide si se usará duraderamente o se venderá. Después verifica el plazo, distingue operación habitual, accesoria o compra de inmovilizado y observa si el saldo se formalizó en un efecto. Los códigos orientan la respuesta, pero el concepto debe justificarla. Una deuda a largo plazo con un banco va a la cuenta 170; la 171 recoge otras deudas a largo plazo.</p>
         <p>Un anticipo entregado a un proveedor para recibir mercancías es un derecho del activo: se carga el anticipo y se abona el efectivo. Una fianza recuperable es activo para quien la entrega y pasivo para quien debe devolverla.</p>
         <h3>Ejemplo. La palabra «préstamo» no decide el lado</h3>
         <p>Si la empresa presta 3.000 € a un empleado y espera recuperarlos, nace un activo financiero. Si un banco presta esos 3.000 € a la empresa, nace una obligación del pasivo. En ambos casos puede haber intereses, que se analizarán aparte.</p>`,
@@ -513,7 +514,7 @@ TEMA({
       { id: 't1-resultados-paso-1', titulo: 'De las ventas al resultado de explotación', montar: DF.resultados, html: r`
         <p>EBITDA son las siglas inglesas de Earnings Before Interest, Taxes, Depreciation and Amortization: resultado antes de intereses, impuestos, depreciación y amortización. BAII significa Beneficio Antes de Intereses e Impuestos; su equivalente inglés es EBIT (Earnings Before Interest and Taxes). BAI es Beneficio Antes de Impuestos, también llamado EBT en inglés. BN es Beneficio Neto y BDI, Beneficio Después de Impuestos. Cada nombre indica qué gastos o bloques se han tenido en cuenta; no identifica un cobro ni el dinero disponible.</p>
         <p>La cuenta de pérdidas y ganancias reúne ingresos y gastos devengados durante un ejercicio. En el esquema analítico sencillo, ventas menos coste de las ventas da el margen bruto. Después se descuentan otros gastos operativos para llegar al EBITDA, antes de la amortización y de los ajustes que la definición del caso excluya. Al incorporar amortización y las demás partidas de explotación pertinentes se llega al BAII o EBIT, resultado antes de intereses e impuestos.</p>
-        <p>El orden permite interpretar por qué el negocio mejora o empeora: pueden aumentar ventas sin mejorar el margen, o subir el margen y quedar absorbido por otros gastos. Explotación no se limita a la venta principal: en el ejemplo del tema también incluye alquileres y asesoramiento accesorios. Sueldos, suministros y amortización son gastos de explotación. En cuentas reales pueden existir deterioros y ajustes adicionales, por lo que no debe aplicarse una escalera incompleta de memoria. EBITDA y resultado de explotación no son sinónimos y el EBITDA tampoco representa dinero cobrado.</p>
+        <p>El orden permite interpretar por qué el negocio mejora o empeora: pueden aumentar ventas sin mejorar el margen, o subir el margen y quedar absorbido por otros gastos. Explotación no se limita a la venta principal: también incluye ingresos accesorios, como alquilar una sala que sobra. Sueldos, suministros y amortización son gastos de explotación. En cuentas reales pueden existir deterioros y ajustes adicionales, por lo que no debe aplicarse una escalera incompleta de memoria. EBITDA y resultado de explotación no son sinónimos y el EBITDA tampoco representa dinero cobrado.</p>
         <p class="formula"><span>Ventas − coste de ventas = margen bruto</span><span>EBITDA − amortización y ajustes excluidos = BAII, en el esquema simple</span></p>
         <h3>Ejemplo. Recorrer una escalera sencilla</h3>
         <p>Ventas 10.000 €, coste de ventas 6.000 €, otros gastos operativos 1.000 € y amortización 500 €. Sin más ajustes, margen bruto 4.000, EBITDA 3.000 y BAII 2.500. Cada cifra descuenta conceptos distintos.</p>
@@ -531,16 +532,17 @@ TEMA({
       { id: 't1-resultados-paso-2', titulo: 'Resultado financiero, BAI e impuesto', montar: DF.resultados, html: r`
         <p>Los ingresos y gastos financieros se separan de la explotación. Son ejemplos los intereses de préstamos recibidos, los rendimientos de depósitos, los dividendos recibidos de inversiones y los intereses de créditos concedidos. El resultado financiero es su diferencia. Puede ser negativo sin convertir necesariamente en pérdida el resultado total, porque una explotación positiva puede compensarlo. Hay que mantener los signos: sumar un resultado financiero negativo equivale a restar su importe absoluto, no a volver a restar una cifra que ya lleva signo menos.</p>
         <p>El resultado antes de impuestos, BAI, suma explotación y resultado financiero en el esquema del tema. Después se incorpora el gasto por impuesto sobre beneficios para obtener el beneficio neto, dentro del modelo simplificado de operaciones continuadas. Si un ejercicio proporciona un tipo sin ajustes, se aplica a la base que indique; si aporta el gasto fiscal ya calculado, utiliza ese dato. No deduzcas automáticamente que el tipo efectivo observado coincide con un tipo legal universal ni que el gasto fiscal coincide con lo pagado en efectivo durante ese periodo.</p>
+        <p>Así se baja del resultado de explotación al beneficio neto:</p>
         <p class="formula"><span>BAI = resultado de explotación + resultado financiero</span><span>BN = BAI − impuesto</span></p>
         <h3>Ejemplo. Conservar el signo evita duplicar la pérdida</h3>
-        <p>En el ejercicio del tema, explotación 36.700 € y financiero −4.580 € dan BAI 32.120 €. Con impuesto de 9.540 €, el resultado neto es 22.580 €. Es 36.700 + (−4.580), no 36.700 − (−4.580).</p>
+        <p>Una empresa tiene un resultado de explotación de 52.400 € y uno financiero de −6.900 €: BAI 45.500 €. Con impuesto de 11.375 €, el resultado neto es 34.125 €. Es 52.400 + (−6.900), no 52.400 − (−6.900).</p>
         ${DF.siglas}`,
         confusion: 'El gasto por impuesto afecta al resultado; su pago puede producirse en otro momento y dejar una obligación pendiente.',
         comprueba: [
           { id: 'df-t1-check-051', tipo: 'una', correcta: 1,
-            texto: 'Explotación 36.700 € y resultado financiero −4.580 €. ¿Cuál es el BAI?',
-            opciones: ['41.280 €.', '32.120 €.', '−32.120 €.', '36.700 €, porque el financiero siempre se omite.'],
-            explica: '<p>Se suma el resultado financiero con su signo: 36.700 − 4.580 = 32.120 €.</p>' },
+            texto: 'Explotación 28.300 € y resultado financiero −3.700 €. ¿Cuál es el BAI?',
+            opciones: ['32.000 €.', '24.600 €.', '−24.600 €.', '28.300 €, porque el financiero siempre se omite.'],
+            explica: '<p>Se suma el resultado financiero con su signo: 28.300 − 3.700 = 24.600 €.</p>' },
           { id: 'df-t1-check-052', tipo: 'una', correcta: 0,
             texto: 'El BAI de un caso sin ajustes es 25.000 € y el impuesto se calcula al 20 %. ¿Qué beneficio neto resulta?',
             opciones: ['20.000 €.', '5.000 €.', '25.000 €.', '30.000 €.'],
@@ -550,6 +552,7 @@ TEMA({
         <p>El beneficio neto del periodo se incorpora al PN como resultado del ejercicio. Después, el acuerdo correspondiente puede destinarlo a reservas o distribuirlo como dividendos. La reserva conserva beneficios dentro de la empresa; el dividendo los asigna a los propietarios. Ninguno es un gasto para calcular de nuevo el mismo beneficio. Cambiar la denominación interna de resultado a reservas tampoco crea por sí solo un activo nuevo ni aumenta dos veces el total del patrimonio.</p>
         <p>El estado de cambios en el PN permite separar resultado, aportaciones, distribuciones y otros movimientos reconocidos directamente en él. Una aportación de socios puede aumentar PN sin que exista beneficio, y una distribución puede reducirlo sin que exista un nuevo gasto de explotación. Al decidir repartir dividendos también importa la caja: disponer de reservas o presentar beneficio no garantiza que el dinero esté libre en el banco. Puede estar invertido en inmovilizado, existencias o derechos pendientes de cobro. Antes de fijar un reparto conviene valorar capacidad de pago, necesidades del negocio y financiación.</p>
         <p>Un beneficio presenta saldo acreedor en la cuenta 129, Resultado del ejercicio. Al aplicarlo a reservas o dividendos se carga esa cuenta: repartir el beneficio no genera un nuevo gasto.</p>
+        <p>El patrimonio neto cambia de un cierre al siguiente así:</p>
         <p class="formula"><span>PN final = PN inicial + resultado + aportaciones − distribuciones ± otros cambios</span></p>
         <h3>Ejemplo. Resultado positivo con poco dinero</h3>
         <p>Una empresa obtiene 8.000 € de beneficio, pero la mayoría de las ventas continúa pendiente de cobro. Puede reconocer ese resultado y, a la vez, no disponer todavía de caja suficiente para pagarlo íntegramente a los socios.</p>`,
@@ -595,11 +598,11 @@ TEMA({
       { id: 't1-amortizacion-flujos-paso-2', titulo: 'EFE: explotación, inversión y financiación', html: r`
         <div class="esquema"><div><b>Explotación</b><strong>Actividad</strong><p>Cobros de clientes y pagos operativos, entre otros.</p></div><div><b>Inversión</b><strong>Recursos duraderos</strong><p>Comprar o vender inmovilizado y determinadas inversiones.</p></div><div><b>Financiación</b><strong>Fondos</strong><p>Aportaciones de socios y obtención o devolución de deuda.</p></div></div>
         <p>El estado de flujos de efectivo clasifica movimientos reales de dinero en explotación, inversión y financiación. La explotación recoge los flujos de la actividad ordinaria del esquema, como cobrar servicios o pagar gastos operativos. La inversión incluye adquisiciones y ventas de inmovilizado y otros recursos de inversión. La financiación recoge entradas de capital y flujos vinculados a financiar la empresa, como recibir o devolver principal de préstamos. Solo existe flujo en ese momento si se mueve efectivo.</p>
-        <p>Una compra de máquina aplazada puede modificar activo y deuda sin producir todavía un pago en el EFE. Una ampliación de capital cobrada aporta caja sin ser ingreso de la PyG. Para conectar los movimientos con el saldo final hay que sumar flujos netos de las tres categorías a la caja inicial. No se deben mezclar cobros brutos, flujos netos y saldos. El ejemplo del tema demuestra que una empresa puede aumentar mucho su caja por financiación aunque su flujo operativo sea pequeño: la fuente del dinero importa tanto como el saldo total.</p>
+        <p>Una compra de máquina aplazada puede modificar activo y deuda sin producir todavía un pago en el EFE. Una ampliación de capital cobrada aporta caja sin ser ingreso de la PyG. Para conectar los movimientos con el saldo final hay que sumar flujos netos de las tres categorías a la caja inicial. No se deben mezclar cobros brutos, flujos netos y saldos. Una empresa puede aumentar mucho su caja por financiación aunque su flujo operativo sea pequeño, como en el ejemplo. La fuente del dinero importa tanto como el saldo total.</p>
         <p class="formula"><span>Caja final = caja inicial + flujo de explotación + flujo de inversión + flujo de financiación</span></p>
-        <h3>Ejemplo. El ejemplo del 20 al 31 de enero</h3>
-        <p>Cobros por reparaciones 2.200 y pagos de gastos 1.300 → explotación +900. Compras de terreno, edificio y herramientas menos cobro por venta de herramientas → inversión −64.200. Emisión de acciones cobrada → financiación +80.000. Con caja inicial 0, la final es 16.700.</p>
-        ${GRAF.cascada('De la caja inicial a la final', [['Explotación', 900], ['Inversión', -64200], ['Financiación', 80000], ['Caja final', 0, 'total']], { u: '€', total: 'c' })}`,
+        <h3>Ejemplo. El primer mes de un taller de cerámica</h3>
+        <p>Cobra 3.600 por sus clases y paga 2.050 de gastos → explotación +1.550. Compra un horno por 18.000 y mesas por 4.500, y vende por 900 unas mesas que le sobran → inversión −21.600. Los socios ponen el capital → financiación +32.000. Con caja inicial 0, la final es 11.950.</p>
+        ${GRAF.cascada('De la caja inicial a la final', [['Explotación', 1550], ['Inversión', -21600], ['Financiación', 32000], ['Caja final', 0, 'total']], { u: '€', total: 'c' })}`,
         confusion: 'Un flujo positivo de financiación no es beneficio, y una compra a crédito no genera un pago hasta que se liquide.',
         comprueba: [
           { id: 'df-t1-check-057', tipo: 'una', correcta: 3,
@@ -607,27 +610,27 @@ TEMA({
             opciones: ['Un pago de inversión por todo el precio ya realizado.', 'Un ingreso de explotación.', 'Una entrada de capital de los socios.', 'Ninguno todavía, aunque cambien activo y deuda.'],
             explica: '<p>El EFE recoge efectivo. La adquisición a crédito afecta al balance, pero el flujo de pago llegará al liquidar la deuda.</p>' },
           { id: 'df-t1-check-058', tipo: 'una', correcta: 2,
-            texto: 'Con caja inicial 0, explotación +900, inversión −64.200 y financiación +80.000, ¿cuál es la caja final?',
-            opciones: ['80.900 €.', '−63.300 €.', '16.700 €.', '145.100 €.'],
-            explica: '<p>0 + 900 − 64.200 + 80.000 = 16.700 €. Deben conservarse los signos de las tres categorías.</p>' }] },
+            texto: 'Con caja inicial 0, explotación +1.550, inversión −21.600 y financiación +32.000, ¿cuál es la caja final?',
+            opciones: ['33.550 €.', '−20.050 €.', '11.950 €.', '55.150 €.'],
+            explica: '<p>0 + 1.550 − 21.600 + 32.000 = 11.950 €. Deben conservarse los signos de las tres categorías.</p>' }] },
       { id: 't1-amortizacion-flujos-paso-3', titulo: 'Comprobar los enlaces, no buscar que todas las cifras sean iguales', html: r`
         <div class="esquema"><div class="tono-n"><b>PyG → balance</b><strong>Resultado</strong><p>El resultado se incorpora al patrimonio neto.</p></div><div class="tono-c"><b>EFE → bancos</b><strong>Caja</strong><p>El flujo neto concilia el efectivo inicial y final.</p></div><div class="tono-a"><b>Balance</b><strong>Control</strong><p>La igualdad A = PN + P debe mantenerse.</p></div></div>
         <p>Los estados se conectan mediante relaciones concretas. El resultado de la PyG se presenta dentro del PN del balance. La caja final obtenida en el EFE coincide con el efectivo de cierre del balance para el mismo perímetro y definición. El estado de cambios en el PN explica resultado, aportaciones y distribuciones, entre otros movimientos. La memoria aclara bases de elaboración, normas de valoración, desgloses y datos complementarios que permiten interpretar esos enlaces y las limitaciones de la información.</p>
-        <p>En el ejemplo de cierre del tema, ingresos de 2.200 y gastos de 1.400 producen beneficio de 800, mientras el flujo operativo es 900 y la caja final 16.700. No hay que forzar que coincidan, sino explicar qué mide cada uno. El balance suma inmovilizado 99.900, deudores 1.200 y caja 16.700: activo 117.800. Se financia con capital 80.000, resultado 800 y pasivos 37.000. Para revisar un caso completo, comprueba equilibrio patrimonial, resultado en PN y reconciliación de caja, sin deducir causas concretas de una diferencia si el enunciado no las aporta.</p>
-        <p class="formula"><span>117.800 = 99.900 + 1.200 + 16.700 = 80.000 + 800 + 37.000</span></p>
+        <p>En el taller de cerámica, ingresos de 4.300 y gastos de 2.900 producen beneficio de 1.400, mientras el flujo operativo es 1.550 y la caja final 11.950. Para simplificar, el primer mes no se ha amortizado nada. No hay que forzar que coincidan, sino explicar qué mide cada uno. El balance suma inmovilizado 21.600, clientes que aún deben 700 y caja 11.950: activo 34.250. Se financia con capital 32.000, resultado 1.400 y 850 de gastos sin pagar. Para revisar un caso completo, comprueba equilibrio patrimonial, resultado en PN y reconciliación de caja, sin deducir causas concretas de una diferencia si el enunciado no las aporta.</p>
+        <p class="formula"><span>34.250 = 21.600 + 700 + 11.950 = 32.000 + 1.400 + 850</span></p>
         <h3>Ejemplo. Tres controles del mismo cierre</h3>
-        <p>1) Ingresos 2.200 − gastos 1.400 = resultado 800. 2) Ese 800 está en PN. 3) La caja final del EFE es 16.700 y coincide con bancos/caja del balance del ejemplo. Ninguna comprobación exige que beneficio y caja sean iguales.</p>
-        ${GRAF.columnas('El balance del ejemplo, a escala', [['Activo: 117.800 €', [['Inmovilizado', 99900, 'a'], ['Deudores', 1200, 'a'], ['Caja', 16700, 'c']]], ['Financiación: 117.800 €', [['Capital', 80000, 'n'], ['Resultado', 800, 'n'], ['Pasivo', 37000, 'p']]]], { u: '€' })}`,
+        <p>1) Ingresos 4.300 − gastos 2.900 = resultado 1.400. 2) Esos 1.400 están en PN. 3) La caja final del EFE es 11.950 y coincide con la caja del balance. Ninguna comprobación exige que beneficio y caja sean iguales.</p>
+        ${GRAF.columnas('El balance del taller, a escala', [['Activo: 34.250 €', [['Inmovilizado', 21600, 'a'], ['Clientes', 700, 'a'], ['Caja', 11950, 'c']]], ['Financiación: 34.250 €', [['Capital', 32000, 'n'], ['Resultado', 1400, 'n'], ['Pasivo', 850, 'p']]]], { u: '€' })}`,
         confusion: 'Que el balance cuadre no prueba por sí solo la valoración o clasificación correcta de cada partida; hay que revisar también criterios y conexiones.',
         comprueba: [
           { id: 'df-t1-check-059', tipo: 'una', correcta: 1,
-            texto: 'En el ejemplo, el beneficio es 800 €, el flujo operativo 900 € y la caja final 16.700 €. ¿Qué conclusión es correcta?',
-            opciones: ['Debe cambiarse el beneficio a 16.700 € para que cuadre.', 'Pueden ser compatibles porque miden conceptos distintos.', 'Debe eliminarse la financiación del EFE.', 'Una diferencia entre las tres cifras demuestra siempre un error.'],
+            texto: 'En el taller de cerámica, el beneficio es 1.400 €, el flujo operativo 1.550 € y la caja final 11.950 €. ¿Qué conclusión es correcta?',
+            opciones: ['Debe cambiarse el beneficio a 11.950 € para que cuadre.', 'Pueden ser compatibles porque miden conceptos distintos.', 'Debe eliminarse la financiación del EFE.', 'Una diferencia entre las tres cifras demuestra siempre un error.'],
             explica: '<p>Resultado, flujo operativo y saldo de efectivo responden a preguntas distintas. El EFE también incorpora inversión, financiación y caja inicial.</p>' },
           { id: 'df-t1-check-060', tipo: 'una', correcta: 0,
-            texto: 'Un balance del caso muestra activo 117.800 €, capital 80.000 € y resultado 800 €. Si no hay otras partidas de PN, ¿qué pasivo total cuadra?',
-            opciones: ['37.000 €.', '117.800 €.', '80.800 €.', '38.600 €.'],
-            explica: '<p>PN = 80.000 + 800 = 80.800. Pasivo = activo − PN = 117.800 − 80.800 = 37.000 €.</p>' }] }
+            texto: 'Un balance muestra activo 46.500 €, capital 25.000 € y resultado 3.200 €. Si no hay otras partidas de PN, ¿qué pasivo total cuadra?',
+            opciones: ['18.300 €.', '46.500 €.', '28.200 €.', '24.700 €.'],
+            explica: '<p>PN = 25.000 + 3.200 = 28.200. Pasivo = activo − PN = 46.500 − 28.200 = 18.300 €.</p>' }] }
       ] }
   ],
 
