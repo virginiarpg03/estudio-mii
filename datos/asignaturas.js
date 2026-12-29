@@ -15,9 +15,8 @@ ASIGNATURA({
 ASIGNATURA({
   id: 'mot', nombre: 'Máquinas y Motores Térmicos', corto: 'Motores', siglas: 'MT', icono: 'llama', color: '#b3202c',
   descripcion: 'Fundamentos, motores alternativos y turbomáquinas térmicas.',
-  archivos: ['comun.js', 'comun2.js', 't1.js', 't2.js', 'portada.js'],
-  privados: ['privado/t1.js', 'privado/t2.js'],
-  pendiente: 'el Tema 3',
+  archivos: ['comun.js', 'comun2.js', 'comun3.js', 't1.js', 't2.js', 't3.js', 'portada.js'],
+  privados: ['privado/t1.js', 'privado/t2.js', 'privado/t3.js'],
   evaluacion: `<p>Hay dos pruebas de evaluación continua y cada una vale la mitad de la nota. La primera entra de los Temas 1 y 2, y la segunda de los Temas 1 y 3, así que <b>el Tema 1 cae en las dos</b>.</p>
     <table><thead><tr><th>Parte</th><th>Peso</th><th>Nota mínima</th></tr></thead><tbody><tr><td>Teoría, tipo test</td><td>2/3</td><td>3</td></tr><tr><td>Problemas, tipo test</td><td>1/3</td><td>3</td></tr></tbody></table>
     <p>En cada prueba hace falta al menos un 4. La media puede subir un 5 % si sacas 5 o más en las dos, y hasta un 10 % por la participación en clase. En el examen final y en el extraordinario entra todo y hace falta un 5.</p>
