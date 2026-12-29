@@ -29,7 +29,7 @@ L.push({ id: 'mt1-maquinas', titulo: 'Máquina de fluido, máquina térmica y mo
       ${MOT.maquina}
       <h3>El balance</h3>
       <p>En régimen estacionario, lo que entra es igual a lo que sale:</p>
-      <p class="formula">\[ \dot E_{in} = \dot E_{out} + \dot W_e + \dot Q_{loss} \]</p>
+      <p>\[ \dot E_{in} = \dot E_{out} + \dot W_e + \dot Q_{loss} \]</p>
       <p>Si la máquina es generadora, el trabajo entra y su signo cambia. Si se desprecia el calor perdido, la máquina es <b>adiabática</b>. Una máquina térmica puede serlo o no.</p>`,
       comprueba: num('c3', 2, 'Por una turbina pasan 8 kg/s de gas. Entra con 1.400 kJ/kg y sale con 900 kJ/kg. Pierde 200 kW de calor. ¿Qué potencia da en el eje?', 3800, 'kW', () => 8 * (1400 - 900) - 200, 'El gas cede 8 · (1.400 − 900) = 4.000 kW. De ellos, 200 kW se van como calor y 3.800 kW salen por el eje.') },
     { id: 'mt1-maquinas-motor', titulo: 'El motor térmico', fuente: D('6', '2 y 3'), html: r`
@@ -185,7 +185,7 @@ L.push({ id: 'mt1-potencia', titulo: 'Rendimiento, potencia y empuje', minutos: 
       comprueba: num('c18', 2, 'Un motor de gas gasta 0,02 kg/s de metano (Hc = 50.000 kJ/kg) y da 420 kW. ¿Cuál es su rendimiento, en %?', 42, '%', () => 100 * 420 / (.02 * 50000), 'El combustible aporta 0,02 · 50.000 = 1.000 kW. El rendimiento es 420 / 1.000 = 42 %.') },
     { id: 'mt1-potencia-eje', titulo: 'Potencia en un eje', fuente: D('18', '8'), montar: MOT.parmotor, html: r`
       <p>La potencia de un eje es el par por la velocidad angular:</p>
-      <p class="formula">\[ \dot W_e = M_e\,\omega = M_e\,2\pi n \]</p>
+      <p>\[ \dot W_e = M_e\,\omega = M_e\,2\pi n \]</p>
       <p>Con el par en N·m y \( \omega \) en rad/s, sale en vatios. En la fórmula, \(n\) va en <b>vueltas por segundo</b>. Si te lo dan en rpm, divide entre 60.</p>
       <h3>Ejemplo</h3>
       <p>Un motor da 250 N·m a 3.000 rpm. Son 50 vueltas por segundo, es decir, 314,2 rad/s. La potencia es 250 · 314,2 = 78.540 W, unos <b>78,5 kW</b>.</p>`,
@@ -203,7 +203,7 @@ L.push({ id: 'mt1-potencia', titulo: 'Rendimiento, potencia y empuje', minutos: 
     { id: 'mt1-potencia-aire', titulo: 'Más aire, menos chorro', fuente: 'Desarrollo propio a partir de ' + D('18 y 35', 8), montar: MOT.empuje, html: r`
       <p>El mismo empuje se consigue de dos maneras: acelerar mucho un caudal pequeño o acelerar poco uno grande.</p>
       <p>La segunda deja menos energía en el aire. Si el aire entra a la velocidad del avión, la parte aprovechada es:</p>
-      <p class="formula">\[ \frac{\dot W_p}{\dot W_e} = \frac{2V_0}{V_s + V_0} \]</p>
+      <p>\[ \frac{\dot W_p}{\dot W_e} = \frac{2V_0}{V_s + V_0} \]</p>
       <p>Este cociente no está en los apuntes: sale de dividir las dos fórmulas del paso anterior con \(V_e = V_0\). Explica por qué el turbofán, que mueve mucho aire, gasta menos que el turborreactor a velocidades intermedias.</p>`,
       comprueba: una('c21', 3, 'Dos motores dan el mismo empuje a la misma velocidad. El A mueve el triple de aire que el B. ¿Cuál aprovecha mejor la energía?', [['El A, porque acelera menos el aire.', 0], ['El B, porque su chorro sale más deprisa.', 'Un chorro más rápido deja más energía atrás.'], ['Igual, porque el empuje es el mismo.', 'La energía gastada no es la misma.']], 'El empuje depende de ṁ·ΔV, pero la energía crece con el cuadrado de la velocidad. Sale mejor mover más aire y acelerarlo menos.') }],
   cierre: ['Rendimiento: trabajo entre calor recibido (externa) o entre ṁf·Hc (interna).', 'En motores se usa el poder calorífico inferior.', 'Eje: par por velocidad angular, con las rpm divididas entre 60.', 'Reacción: el empuje es ṁ·(Vs − Ve) y la potencia propulsiva, empuje por velocidad.', 'Mover más aire y acelerarlo menos aprovecha mejor la energía.'] });
@@ -363,7 +363,7 @@ L.push({ id: 'mt1-calor', titulo: 'Ciclo combinado y cogeneración', minutos: 16
       ${MOT.combinado}
       <h3>Rendimiento</h3>
       <p>Se suman los dos trabajos y se divide entre el único combustible que entra:</p>
-      <p class="formula">\[ \eta_t = \frac{\dot W_{MCI} + \dot W_{MCE}}{\dot m_f H_c} \]</p>
+      <p>\[ \eta_t = \frac{\dot W_{MCI} + \dot W_{MCE}}{\dot m_f H_c} \]</p>
       <p>Es alto porque junta un foco caliente a mucha temperatura, la combustión de la turbina de gas, con un foco frío a poca, el condensador de la de vapor.</p>`,
       comprueba: una('c36', 1, '¿Qué combustible quema la caldera de recuperación de un ciclo combinado?', [['Gas natural.', 'Lo quema la turbina de gas.'], ['Ninguno: usa los gases de escape.', 0], ['Carbón.', 'No hay hogar en esa caldera.']], 'Es un intercambiador: enfría los gases de la turbina de gas y evapora agua.', undefined, { matiz: 'Hay plantas reales con quemadores de apoyo en la caldera, pero no salen en los apuntes.' }) },
     { id: 'mt1-calor-cuentas', titulo: 'Las cuentas', fuente: 'Desarrollo propio a partir de ' + D('42 y 43', '18 y 19'), montar: MOT.recupera, html: r`
@@ -373,10 +373,10 @@ L.push({ id: 'mt1-calor', titulo: 'Ciclo combinado y cogeneración', minutos: 16
       <p>El simulador usa la misma cadena con el escape a 560 ºC, el ambiente a 20 ºC, una turbina de vapor del 32 % y una caldera de referencia del 90 %.</p>
       <h3>La temperatura de los gases</h3>
       <p>Con el caudal y el calor específico, la energía del escape da su temperatura. Se mide desde la del ambiente:</p>
-      <p class="formula">\[ \dot Q_{esc} = \dot m\,c_p\,(T_{esc} - T_{amb}) \]</p>
+      <p>\[ \dot Q_{esc} = \dot m\,c_p\,(T_{esc} - T_{amb}) \]</p>
       <h3>Rendimiento de la caldera</h3>
       <p>La caldera enfría los gases hasta la temperatura de chimenea. Recupera esta parte de lo que se podría aprovechar:</p>
-      <p class="formula">\[ \eta_{CRC} = \frac{T_{esc} - T_{chim}}{T_{esc} - T_{amb}} \]</p>`,
+      <p>\[ \eta_{CRC} = \frac{T_{esc} - T_{chim}}{T_{esc} - T_{amb}} \]</p>`,
       confusion: 'La turbina de vapor no recibe todo el escape: primero pasa por la caldera, que tiene su rendimiento.',
       comprueba: num('c37', 2, 'Los gases salen de la turbina a 520 ºC y de la caldera a 120 ºC. El ambiente está a 20 ºC. ¿Qué rendimiento tiene la caldera, en %?', 80, '%', () => 100 * 400 / 500, 'Se enfrían 400 grados de los 500 posibles: 400 / 500 = 80 %.') },
     { id: 'mt1-calor-cogeneracion', titulo: 'Cogeneración', fuente: D('43', '18 y 19'), html: r`
@@ -390,9 +390,9 @@ L.push({ id: 'mt1-calor', titulo: 'Ciclo combinado y cogeneración', minutos: 16
       comprueba: una('c38', 2, '¿En qué planta baja el trabajo al empezar a cogenerar?', [['En una turbina de gas.', 'El calor sale del escape, que ya se perdía.'], ['En un motor diésel.', 'Usa el calor del escape y de la refrigeración.'], ['En una turbina de vapor.', 0]], 'Hay que condensar a mayor presión y temperatura, y la expansión se acorta.') },
     { id: 'mt1-calor-rendimientos', titulo: 'Dos rendimientos', fuente: D('43', '19'), montar: MOT.equivalente, html: r`
       <p>El <b>rendimiento global</b> suma trabajo y calor. Sale muy alto porque trata igual dos energías de distinto valor: con trabajo se puede hacer casi todo; con calor, no.</p>
-      <p class="formula">\[ \eta_t = \frac{\dot W_t + \dot Q_{pi}}{\dot m_f H_c} \]</p>
+      <p>\[ \eta_t = \frac{\dot W_t + \dot Q_{pi}}{\dot m_f H_c} \]</p>
       <p>El <b>rendimiento eléctrico equivalente</b> descuenta el combustible que habría gastado una caldera para dar ese mismo calor. Así se compara con una central normal:</p>
-      <p class="formula">\[ \eta_{tee} = \frac{\dot W_t}{\dot m_f H_c - \dfrac{\dot Q_{pi}}{\eta_c}} \]</p>
+      <p>\[ \eta_{tee} = \frac{\dot W_t}{\dot m_f H_c - \dfrac{\dot Q_{pi}}{\eta_c}} \]</p>
       <h3>Ejemplo</h3>
       <p>Un motor recibe 5.000 kW de combustible, da 2.100 kW de electricidad y 2.000 kW de calor útil. El global es 4.100 / 5.000 = 82 %.</p>
       <p>Con una caldera de referencia del 90 %, ese calor habría costado 2.222 kW. El equivalente es 2.100 / (5.000 − 2.222) = <b>75,6 %</b>.</p>`,
@@ -421,7 +421,7 @@ L.push({ id: 'mt1-dosado', titulo: 'Combustión y dosado', minutos: 18, bloque: 
       comprueba: una('c40', 2, 'Un motor de gasolina con bujía quema una mezcla ya preparada. ¿Qué combustión es?', [['De difusión.', 'La mezcla ya estaba hecha.'], ['Una deflagración.', 0], ['Una detonación.', 'No se usa en motores: es supersónica.']], 'La chispa inicia un frente de llama subsónico que recorre la mezcla.') },
     { id: 'mt1-dosado-reaccion', titulo: 'La reacción completa', fuente: D('46 y 47', '20 y 21'), html: r`
       <p>Un hidrocarburo sin oxígeno arde así, si no falta ni sobra nada:</p>
-      <p class="formula">\[ C_xH_y + a\,(O_2 + 3{,}76\,N_2) \rightarrow x\,CO_2 + \tfrac{y}{2}\,H_2O + 3{,}76a\,N_2 \]</p>
+      <p>\[ C_xH_y + a\,(O_2 + 3{,}76\,N_2) \rightarrow x\,CO_2 + \tfrac{y}{2}\,H_2O + 3{,}76a\,N_2 \]</p>
       <p>El oxígeno se reparte entre el carbono y el hidrógeno, y de ahí sale \( a = x + \dfrac{y}{4} \). El 3,76 son los moles de nitrógeno que acompañan a cada mol de oxígeno en el aire.</p>
       <h3>Ejemplo: un mol de metano</h3>
       <p>En CH₄, x = 1 e y = 4, así que a = 2. Entran 16 g de metano y 2 · 137,28 = 274,56 g de aire. Salen 44 g de CO₂, 36 g de agua y 210,56 g de nitrógeno. A los dos lados hay 290,56 g.</p>
@@ -431,7 +431,7 @@ L.push({ id: 'mt1-dosado', titulo: 'Combustión y dosado', minutos: 18, bloque: 
       <p>El <b>dosado</b> compara masas de combustible y de aire. Hay cuatro formas de darlo:</p>
       <table><thead><tr><th>Nombre</th><th>Qué es</th></tr></thead><tbody><tr><td><b>Absoluto</b></td><td>\( F = \dot m_f / \dot m_a \), el que tienes</td></tr><tr><td><b>Estequiométrico</b></td><td>\( F_e \), el justo: no sobra nada</td></tr><tr><td><b>Relativo</b></td><td>\( F_R = F / F_e \)</td></tr><tr><td><b>Lambda</b></td><td>\( \lambda = 1 / F_R \)</td></tr></tbody></table>
       <p>El estequiométrico sale de la reacción:</p>
-      <p class="formula">\[ F_e = \frac{12x + y}{137{,}28\,\left(x + \dfrac{y}{4}\right)} \]</p>
+      <p>\[ F_e = \frac{12x + y}{137{,}28\,\left(x + \dfrac{y}{4}\right)} \]</p>
       <div class="esquema"><div class="tono-a"><b>Mezcla pobre</b><strong>Sobra aire</strong><p>FR menor que 1; λ mayor que 1.</p></div><div class="tono-c"><b>Mezcla rica</b><strong>Sobra combustible</strong><p>FR mayor que 1; λ menor que 1.</p></div></div>`,
       confusion: 'Pobre y rica se refieren al combustible. λ va al revés que FR: con λ = 2 la mezcla es pobre.',
       comprueba: num('c42', 2, 'Una turbina quema metano (Fe = 0,0583) con 25 kg de aire por cada 0,4 kg de combustible. ¿Cuál es el dosado relativo?', 0.2744, '', () => (.4 / 25) / .0583, 'F = 0,4 / 25 = 0,016. Entre 0,0583 da 0,27: mezcla pobre.') },
@@ -445,7 +445,7 @@ L.push({ id: 'mt1-dosado', titulo: 'Combustión y dosado', minutos: 18, bloque: 
       comprueba: num('c43', 2, 'Un motor gasta 0,05 kg/s de combustible con F = 0,04. ¿Cuánto aire toma, en kg/s?', 1.25, 'kg/s', () => .05 / .04, 'El aire es el combustible entre el dosado: 0,05 / 0,04 = 1,25 kg/s.') },
     { id: 'mt1-dosado-co2', titulo: 'El CO₂', fuente: D('47', '21'), montar: MOT.co2, html: r`
       <p>Si el combustible lleva carbono, al arder da CO₂. La cantidad por kilo solo depende de su composición:</p>
-      <p class="formula">\[ E_{CO_2} = \frac{44}{12 + y/x} \quad \text{kg de CO}_2 \text{ por kg de combustible} \]</p>
+      <p>\[ E_{CO_2} = \frac{44}{12 + y/x} \quad \text{kg de CO}_2 \text{ por kg de combustible} \]</p>
       <p>En una central se da por <b>kWh producido</b>, y ahí sí cuenta el rendimiento del motor.</p>
       <h3>Ejemplo con metano</h3>
       <p>Cada kilo da 44 / 16 = 2,75 kg de CO₂. En un motor del 40 %, un kilo produce 0,4 · 50.000 = 20.000 kJ, que son 5,56 kWh. Resultado: 2,75 / 5,56 = <b>0,495 kg por kWh</b>.</p>`,
