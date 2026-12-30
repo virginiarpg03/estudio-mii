@@ -5,12 +5,17 @@
    simulacro.puntos: lo que suma cada respuesta; mal: 'opciones' resta 1/(n - 1) y nada en los problemas. Si no se sabe con seguridad, dilo en simulacro.supuesto y en trabajo/<id>.md. */
 ASIGNATURA({
   id: 'df', nombre: 'Dirección Financiera', corto: 'Finanzas', siglas: 'DF', icono: 'billete', color: '#3f51c4',
-  descripcion: 'Contabilidad, cuentas anuales y análisis de noticias financieras.',
-  archivos: ['comun.js', 'comun3.js', 'examenes.js', 't1.js', 't2.js', 't3.js', 'noticias.js', 'guia.js', 'portada.js'],
-  privados: ['privado/t1.js', 'privado/t2.js', 'privado/t3.js', 'privado/examenes.js'],
-  pendiente: 'los temas que vayan después del Tema 3',
+  descripcion: 'Contabilidad, cuentas anuales, ratios, financiación y análisis de noticias financieras.',
+  archivos: ['comun.js', 'comun3.js', 'comun4.js', 'comun5.js', 'examenes.js', 't1.js', 't2.js', 't3.js', 't4.js', 't5.js', 'noticias.js', 'guia.js', 'portada.js'],
+  privados: ['privado/t1.js', 'privado/t2.js', 'privado/t3.js', 'privado/t4.js', 'privado/t5.js', 'privado/examenes.js'],
+  pendiente: 'el coste de capital (Tema 6)',
+  evaluacion: `<p>Todo es obligatorio y cada parte tiene su propia nota mínima. No basta con que la media salga aprobada.</p>
+    <table><thead><tr><th>Parte</th><th>Peso</th><th>Nota mínima</th></tr></thead><tbody><tr><td>Primera prueba (PE1), 10 de noviembre de 2026</td><td>25 %</td><td>4</td></tr><tr><td>Segunda prueba (PE2), 25 de enero de 2027</td><td>35 %</td><td>4</td></tr><tr><td>Competición en el simulador GMC, en grupo</td><td>30 %</td><td>6</td></tr><tr><td>Trabajo ligado al simulador</td><td>10 %</td><td>6</td></tr></tbody></table>
+    <p>En lugar de las dos pruebas se puede hacer un examen final, que vale el 60 % y pide un 5. Las fechas son el 25 de enero y el 24 de junio de 2027. Quien no llegue al mínimo de los exámenes tendrá un 4,5 en el acta.</p>
+    <p>La competición no se puede recuperar. El trabajo, sí, en la convocatoria de julio.</p>
+    <p>Los datos son de la presentación de la asignatura del curso 2026-27. No dice qué temas entran en cada prueba: pregúntalo en clase.</p>`,
   simulacro: { preguntas: 20, minutos: 30, puntos: { bien: 1, mal: 0, blanco: 0 }, problemas: true,
-    supuesto: 'No tenemos confirmado cómo es el examen ni cuánto resta un fallo. Ajusta aquí las preguntas, el tiempo y la penalización.' }
+    supuesto: 'La presentación de la asignatura no dice cuántas preguntas tiene el examen ni cuánto resta un fallo. Ajusta aquí las preguntas, el tiempo y la penalización.' }
 });
 ASIGNATURA({
   id: 'mot', nombre: 'Máquinas y Motores Térmicos', corto: 'Motores', siglas: 'MT', icono: 'llama', color: '#b3202c',
