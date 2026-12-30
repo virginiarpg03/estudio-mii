@@ -30,9 +30,9 @@ ASIGNATURA({
 });
 ASIGNATURA({
   id: 'ac', nombre: 'Automatización y Control', corto: 'Control', siglas: 'AC', icono: 'regulador', color: '#0f766e',
-  descripcion: 'Modelado de procesos, identificación y control. De momento, el Tema 2.',
-  archivos: ['comun.js', 't2.js', 'portada.js'],
-  privados: ['privado/t2.js'],
+  descripcion: 'Modelado de procesos, identificación y control. De momento, los Temas 2 y 3.',
+  archivos: ['comun.js', 'comun3.js', 't2.js', 't3.js', 'portada.js'],
+  privados: ['privado/t2.js', 'privado/t3.js'],
   evaluacion: `<p>La asignatura tiene dos módulos: Automatización y Control. Cada uno tiene su prueba y su nota mínima.</p>
     <table><thead><tr><th>Parte</th><th>Peso</th><th>Nota mínima</th></tr></thead><tbody><tr><td>Primera prueba: Automatización</td><td>30 %</td><td>3</td></tr><tr><td>Segunda prueba: Control</td><td>60 %</td><td>3</td></tr><tr><td>Pruebas cortas</td><td>10 %</td><td>No tiene</td></tr></tbody></table>
     <p>También hay una evaluación global con todo el temario. Vale el 100 % y pide un 5. La recuperación es en julio y también pide un 5.</p>
