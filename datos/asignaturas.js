@@ -28,3 +28,15 @@ ASIGNATURA({
   simulacro: { preguntas: 20, minutos: 20, puntos: { bien: 1, mal: 'opciones', blanco: 0 }, problemas: false,
     supuesto: 'Imita la parte de teoría. Las 20 preguntas, los 20 minutos y lo que resta un fallo son los de una prueba de 2020. La guía docente de este curso no los da: confírmalos con el profesor.' }
 });
+ASIGNATURA({
+  id: 'ac', nombre: 'Automatización y Control', corto: 'Control', siglas: 'AC', icono: 'regulador', color: '#0f766e',
+  descripcion: 'Modelado de procesos, identificación y control. De momento, el Tema 2.',
+  archivos: ['comun.js', 't2.js', 'portada.js'],
+  privados: ['privado/t2.js'],
+  evaluacion: `<p>La asignatura tiene dos módulos: Automatización y Control. Cada uno tiene su prueba y su nota mínima.</p>
+    <table><thead><tr><th>Parte</th><th>Peso</th><th>Nota mínima</th></tr></thead><tbody><tr><td>Primera prueba: Automatización</td><td>30 %</td><td>3</td></tr><tr><td>Segunda prueba: Control</td><td>60 %</td><td>3</td></tr><tr><td>Pruebas cortas</td><td>10 %</td><td>No tiene</td></tr></tbody></table>
+    <p>También hay una evaluación global con todo el temario. Vale el 100 % y pide un 5. La recuperación es en julio y también pide un 5.</p>
+    <p>Los datos son de la presentación de la asignatura del curso 2026-27. No da la fecha de la evaluación global ni el formato del examen.</p>`,
+  simulacro: { preguntas: 15, minutos: 30, puntos: { bien: 1, mal: 0, blanco: 0 }, problemas: true,
+    supuesto: 'Los exámenes de otros años son de problemas, en papel o con Simulink, y no de tipo test. Usa este simulacro para repasar la teoría. El número de preguntas y el tiempo son una suposición.' }
+});
